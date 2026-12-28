@@ -1,0 +1,22 @@
+[
+  {
+    "id": "w1",
+    "sector": "words1000",
+    "en": "the",
+    "tr": "belirli tanımlık",
+    "synonyms": [],
+    "exEn": "The bus is on time today.",
+    "exTr": "Otobüs bugün tam zamanında.",
+    "memo": "En sık 1000 kelime — #1"
+  },
+  {
+    "id": "w2",
+    "sector": "words1000",
+    "en": "flat",
+    "tr": "daire",
+    "synonyms": ["apartment"],
+    "exEn": "I rent a one-bedroom flat.",
+    "exTr": "1+1 daire kiralıyorum.",
+    "memo": "UK/İskoçya kullanımı — #2"
+  }
+]
