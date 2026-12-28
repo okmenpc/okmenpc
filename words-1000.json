@@ -19,4 +19,84 @@
     "exTr": "1+1 daire kiralıyorum.",
     "memo": "UK/İskoçya kullanımı — #2"
   }
+,{
+    "id": "w3",
+    "sector": "words1000",
+    "en": "bill",
+    "tr": "fatura",
+    "synonyms": ["invoice", "statement"],
+    "exEn": "I need to pay my electricity bill today.",
+    "exTr": "Bugün elektrik faturamı ödemem lazım.",
+    "memo": "Kira ve fatura görüşmelerinde sık geçer."
+  },
+  {
+    "id": "w4",
+    "sector": "words1000",
+    "en": "rent",
+    "tr": "kira",
+    "synonyms": ["lease"],
+    "exEn": "Is council tax included in the rent?",
+    "exTr": "Belediye vergisi kiraya dahil mi?",
+    "memo": "UK ev kiralamada council tax ayrı sorulur."
+  },
+  {
+    "id": "w5",
+    "sector": "words1000",
+    "en": "appointment",
+    "tr": "randevu",
+    "synonyms": ["booking"],
+    "exEn": "I have a GP appointment at nine.",
+    "exTr": "Dokuzda aile hekimi randevum var.",
+    "memo": "Klinik ve resmi kurumlarda temel kelime."
+  },
+  {
+    "id": "w6",
+    "sector": "words1000",
+    "en": "receipt",
+    "tr": "fiş / makbuz",
+    "synonyms": ["ticket"],
+    "exEn": "Keep the receipt in case you return it.",
+    "exTr": "İade ihtimaline karşı fişi sakla.",
+    "memo": "Okunuşta 'p' sessizdir."
+  },
+  {
+    "id": "w7",
+    "sector": "words1000",
+    "en": "refund",
+    "tr": "iade / geri ödeme",
+    "synonyms": ["reimbursement"],
+    "exEn": "Can I get a refund for this item?",
+    "exTr": "Bu ürün için iade alabilir miyim?",
+    "memo": "Mağaza ve online alışverişte kritik."
+  },
+  {
+    "id": "w8",
+    "sector": "words1000",
+    "en": "queue",
+    "tr": "sıra / kuyruk",
+    "synonyms": ["line"],
+    "exEn": "There is a long queue at the post office.",
+    "exTr": "Postanede uzun bir kuyruk var.",
+    "memo": "UK İngilizcesinde yaygın; telaffuzu 'kyu'."
+  },
+  {
+    "id": "w9",
+    "sector": "words1000",
+    "en": "delay",
+    "tr": "gecikme",
+    "synonyms": ["hold up"],
+    "exEn": "Expect a short delay on the bus route.",
+    "exTr": "Otobüs hattında kısa bir gecikme bekle.",
+    "memo": "Ulaşım duyurularında sık çıkar."
+  },
+  {
+    "id": "w10",
+    "sector": "words1000",
+    "en": "available",
+    "tr": "müsait / mevcut",
+    "synonyms": ["free"],
+    "exEn": "Is this flat still available next month?",
+    "exTr": "Bu daire gelecek ay hâlâ müsait mi?",
+    "memo": "Emlak, iş ve randevu sorularında çok işe yarar."
+  }
 ]
