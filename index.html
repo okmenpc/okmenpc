@@ -69,7 +69,7 @@
         <option value="a2">A2 Seviyesi (Günlük Akıcı)</option>
         <option value="b1">B1 Seviyesi (Orta)</option>
         <option value="b2">B2 Seviyesi (Üst-Orta)</option>
-        <option value="memrise">Memrise Kalıplar & Deyimler</option>
+        <option value="phrases">Kalıplar & Deyimler</option>
         <option value="words1000">1000 Kelime Havuzu (Min 1000)</option>
         <option value="dialogues">Diyaloglar</option>
         <option value="traffic">Trafik & Ehliyet</option>
@@ -131,11 +131,11 @@
       <button class="btn btn-slate" onclick="document.getElementById('import-file').click()">⬆️ Geri Yükle</button>
       <input type="file" id="import-file" accept=".json" class="hidden" onchange="importProgress(event)">
     </div>
-    <div class="footer-note">okmen pc • A1–B2, Memrise kalıplar ve 1000 kelime havuzu</div>
+    <div class="footer-note">okmen pc • A1–B2, kalıplar & deyimler ve 1000 kelime havuzu</div>
   </div>
   <script>
-    const LEVEL_PROGRESSION = ["a1", "a2", "b1", "b2", "memrise", "words1000"];
-    const SECTOR_LABELS = { a1:"A1 Temel", a2:"A2 Seviye", b1:"B1 Orta", b2:"B2 Üst-Orta", memrise:"Memrise Kalıp", words1000:"1000 Kelime", dialogues:"Diyalog", traffic:"Trafik", housing:"Konut", health:"Sağlık", finance:"Banka" };
+    const LEVEL_PROGRESSION = ["a1", "a2", "b1", "b2", "phrases", "words1000"];
+    const SECTOR_LABELS = { a1:"A1 Temel", a2:"A2 Seviye", b1:"B1 Orta", b2:"B2 Üst-Orta", phrases:"Kalıplar", words1000:"1000 Kelime", dialogues:"Diyalog", traffic:"Trafik", housing:"Konut", health:"Sağlık", finance:"Banka" };
     const sectorEntries = [
       { id:"a1_1", sector:"a1", en:"My name is...", tr:"Benim adım...", exEn:"My name is Saban, nice to meet you.", exTr:"Adım Şaban, memnun oldum.", memo:"A1 tanışma." },
       { id:"a1_2", sector:"a1", en:"Where are you from?", tr:"Nerelisin?", exEn:"I am from Turkey, living in Scotland.", exTr:"Türkiyeliyim, İskoçya'da yaşıyorum.", memo:"Köken sorusu." },
@@ -148,10 +148,10 @@
       { id:"b1_2", sector:"b1", en:"depend on", tr:"-e bağlı olmak", exEn:"It depends on the total cost.", exTr:"Toplam maliyete bağlı.", memo:"Sık kalıp." },
       { id:"b2_1", sector:"b2", en:"weigh the pros and cons", tr:"artılarını eksilerini tartmak", exEn:"Weigh the pros and cons first.", exTr:"Önce artılarını eksilerini tart.", memo:"Karar kalıbı." },
       { id:"b2_2", sector:"b2", en:"in hindsight", tr:"geriye dönüp bakınca", exEn:"In hindsight, we should check.", exTr:"Geriye dönüp bakınca kontrol etmeliydik.", memo:"İleri seviye." },
-      { id:"m1", sector:"memrise", en:"pick up a language", tr:"dili pratikle kapmak", exEn:"You pick up phrases at work.", exTr:"İşte kalıpları kaparsın.", memo:"Memrise kalıp." },
-      { id:"m2", sector:"memrise", en:"get used to", tr:"alışmak", exEn:"Get used to driving on the left.", exTr:"Soldan sürmeye alış.", memo:"UK/İskoçya notu." },
-      { id:"m3", sector:"memrise", en:"make ends meet", tr:"ay sonunu getirmek", exEn:"Tracking bills helps make ends meet.", exTr:"Faturalar ay sonunu getirir.", memo:"Bütçe deyimi." },
-      { id:"m4", sector:"memrise", en:"rule out", tr:"ihtimal dışı bırakmak", exEn:"We cannot rule out a delay.", exTr:"Gecikmeyi dışlayamayız.", memo:"Resmi ifade." },
+      { id:"m1", sector:"phrases", en:"pick up a language", tr:"dili pratikle kapmak", exEn:"You pick up phrases at work.", exTr:"İşte kalıpları kaparsın.", memo:"Günlük kalıp." },
+      { id:"m2", sector:"phrases", en:"get used to", tr:"alışmak", exEn:"Get used to driving on the left.", exTr:"Soldan sürmeye alış.", memo:"UK/İskoçya notu." },
+      { id:"m3", sector:"phrases", en:"make ends meet", tr:"ay sonunu getirmek", exEn:"Tracking bills helps make ends meet.", exTr:"Faturalar ay sonunu getirir.", memo:"Bütçe deyimi." },
+      { id:"m4", sector:"phrases", en:"rule out", tr:"ihtimal dışı bırakmak", exEn:"We cannot rule out a delay.", exTr:"Gecikmeyi dışlayamayız.", memo:"Resmi ifade." },
       { id:"t1", sector:"traffic", en:"roundabout", tr:"döner kavşak", exEn:"Take the second exit.", exTr:"İkinci çıkıştan çık.", memo:"UK kavşak." },
       { id:"ho1", sector:"housing", en:"council tax", tr:"belediye vergisi", exEn:"Is council tax included?", exTr:"Belediye vergisi dahil mi?", memo:"UK kira notu." },
       { id:"h1", sector:"health", en:"prescription", tr:"reçete", exEn:"I have a prescription.", exTr:"Reçetem var.", memo:"Eczane." },
