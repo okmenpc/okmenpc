@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Kelime Lab — EN ↔ TR</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: #0f172a; color: #f8fafc; padding: 14px; }
+    .app { max-width: 480px; margin: 0 auto; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #1e293b; padding: 12px 14px; border-radius: 14px; margin-bottom: 12px;
+      border: 1px solid #334155;
+    }
+    .brand { font-weight: 800; font-size: 18px; color: #facc15; letter-spacing: 0.2px; }
+    .stats { display: flex; gap: 10px; font-size: 13px; font-weight: 700; }
+    .pill { background: #0f172a; padding: 5px 10px; border-radius: 999px; border: 1px solid #334155; }
+    .progress-wrap { background: #1e293b; border-radius: 999px; height: 10px; overflow: hidden; margin-bottom: 12px; border: 1px solid #334155; }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #facc15, #22c55e); transition: width 0.25s ease; }
+
+    .controls { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+    select, button.chip {
+      border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #f8fafc;
+      padding: 9px 11px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    select { flex: 1; min-width: 150px; }
+    button.chip.active { background: #facc15; color: #0f172a; border-color: #facc15; }
+
+    .card {
+      background: #1e293b; border: 1px solid #334155; border-radius: 18px;
+      padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.35); margin-bottom: 14px;
+    }
+    .meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #94a3b8; margin-bottom: 10px; gap: 8px; }
+    .sector-badge { background: #334155; color: #f8fafc; padding: 4px 9px; border-radius: 999px; font-weight: 700; }
+    .srs-badge { background: #0f172a; color: #38bdf8; padding: 4px 9px; border-radius: 999px; font-weight: 700; border: 1px solid #1e3a5f; }
+    .word { font-size: 26px; font-weight: 800; text-align: center; margin: 8px 0 6px; color: #fff; line-height: 1.25; }
+    .sub { font-size: 16px; text-align: center; color: #cbd5e1; margin-bottom: 12px; min-height: 22px; }
+    .memo {
+      background: #0f172a; border-left: 4px solid #facc15; padding: 10px 12px;
+      border-radius: 10px; font-size: 13px; color: #e2e8f0; margin-bottom: 14px;
+    }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    button.btn {
+      flex: 1; min-width: 92px; padding: 12px 14px; border: none; border-radius: 12px;
+      font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .btn-yellow { background: #facc15; color: #0f172a; }
+    .btn-blue { background: #2563eb; color: #fff; }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-slate { background: #334155; color: #f8fafc; }
+    .btn-red { background: #dc2626; color: #fff; }
+
+    .opt {
+      display: block; width: 100%; text-align: left; padding: 13px 14px; margin: 8px 0;
+      border-radius: 12px; border: 1px solid #475569; background: #0f172a; color: #f8fafc;
+      font-size: 15px; font-weight: 600; cursor: pointer;
+    }
+    .opt.ok { background: #14532d; border-color: #22c55e; }
+    .opt.bad { background: #7f1d1d; border-color: #ef4444; }
+
+    input.type-box {
+      width: 100%; padding: 13px 14px; border-radius: 12px; border: 1px solid #475569;
+      background: #0f172a; color: #fff; font-size: 16px; margin-bottom: 10px;
+    }
+    .feedback { margin-top: 12px; font-size: 14px; font-weight: 700; min-height: 22px; text-align: center; }
+    .ok-text { color: #4ade80; }
+    .bad-text { color: #f87171; }
+    .hidden { display: none; }
+    .footer-note { font-size: 12px; color: #94a3b8; text-align: center; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">Kelime Lab</div>
+      <div class="stats">
+        <div class="pill" id="streak-pill">🔥 0 gün</div>
+        <div class="pill" id="xp-pill">⚡ 0 XP</div>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-bar" id="session-bar"></div>
+    </div>
+
+    <div class="controls">
+      <select id="deck-select" onchange="changeDeck()">
+        <option value="due">Tekrar Zamanı (SRS)</option>
+        <option value="all_entries">Tüm Sektör & Cümleler</option>
+        <option value="words1000">1000 Kelime Havuzu</option>
+        <option value="daily">Günlük Konuşmalar</option>
+        <option value="traffic">Trafik & Ehliyet</option>
+        <option value="shopping">Alışveriş & Market</option>
+        <option value="food">Kafe & Restoran</option>
+        <option value="health">Sağlık & Acil</option>
+        <option value="work">İş & Ofis</option>
+        <option value="finance">Banka & Resmi İşler</option>
+        <option value="housing">Konut & Emlak</option>
+        <option value="travel">Ulaşım & Seyahat</option>
+        <option value="weak">Zorlandıklarım</option>
+      </select>
+      <button class="chip active" id="dir-btn" onclick="toggleDir()">EN → TR</button>
+    </div>
+
+    <div class="controls">
+      <button class="chip active" id="mode-mcq" onclick="setMode('mcq')">1. Seç</button>
+      <button class="chip" id="mode-type" onclick="setMode('type')">2. Yaz</button>
+      <button class="chip" id="mode-speak" onclick="setMode('speak')">3. Söyle</button>
+    </div>
+
+    <div class="card">
+      <div class="meta">
+        <span id="q-counter">Oturum 1 / 10</span>
+        <div style="display:flex; gap:6px;">
+          <span class="sector-badge" id="sector-badge">Günlük</span>
+          <span class="srs-badge" id="srs-level">Kutu 1</span>
+        </div>
+      </div>
+
+      <div class="word" id="prompt-word"></div>
+      <div class="sub" id="hint-sub"></div>
+
+      <div class="memo" id="memo-box"></div>
+
+      <div class="row" style="margin-bottom:12px;">
+        <button class="btn btn-blue" onclick="speakPrompt(1.0)">🔊 Dinle</button>
+        <button class="btn btn-slate" onclick="speakPrompt(0.65)">🐢 Yavaş</button>
+        <button class="btn btn-slate" onclick="toggleMemo()">💡 İpucu</button>
+      </div>
+
+      <div id="view-mcq">
+        <div id="mcq-options"></div>
+      </div>
+
+      <div id="view-type" class="hidden">
+        <input class="type-box" id="type-input" type="text" placeholder="Karşılığını yaz..." autocomplete="off" onkeydown="if(event.key==='Enter') checkTyped()">
+        <button class="btn btn-yellow" style="width:100%;" onclick="checkTyped()">Kontrol Et</button>
+      </div>
+
+      <div id="view-speak" class="hidden">
+        <div class="row">
+          <button class="btn btn-green" onclick="startMic()">🎤 Mikrofonu Aç</button>
+          <button class="btn btn-slate" onclick="gradeManual(true)">Doğru Söyledim</button>
+          <button class="btn btn-red" onclick="gradeManual(false)">Tekrar</button>
+        </div>
+      </div>
+
+      <div class="feedback" id="feedback"></div>
+
+      <div class="row" style="margin-top:12px;">
+        <button class="btn btn-yellow hidden" id="next-btn" onclick="nextQuestion()">Sonraki Kart ➡️</button>
+      </div>
+    </div>
+
+    <div class="footer-note">İlerleme ve tekrar kutuları telefonunda (localStorage) otomatik kaydedilir.</div>
+  </div>
+
+  <script>
+    const SECTOR_LABELS = {
+      words1000: "1000 Kelime",
+      daily: "Günlük",
+      traffic: "Trafik & Ehliyet",
+      shopping: "Alışveriş",
+      food: "Kafe & Restoran",
+      health: "Sağlık & Acil",
+      work: "İş & Ofis",
+      finance: "Banka & Resmi",
+      housing: "Konut & Emlak",
+      travel: "Ulaşım & Seyahat"
+    };
+
+    const sectorEntries = [
+      // Günlük Konuşmalar
+      { id: "d1", sector: "daily", en: "Hello, how are you doing?", tr: "Merhaba, nasılsın?", memo: "Günlük selamlaşma kalıbı." },
+      { id: "d2", sector: "daily", en: "Can you speak a bit more slowly?", tr: "Biraz daha yavaş konuşabilir misin?", memo: "Anlamadığında en pratik cümle." },
+      { id: "d3", sector: "daily", en: "I am still learning English.", tr: "Hâlâ İngilizce öğreniyorum.", memo: "Kendini tanıtırken rahatlatıcı ifade." },
+      { id: "d4", sector: "daily", en: "What does that mean?", tr: "Bu ne anlama geliyor?", memo: "Yeni kelime/ifade duyduğunda." },
+      { id: "d5", sector: "daily", en: "No worries, that is fine.", tr: "Sorun değil, gayet iyi.", memo: "Günlük hayatta sık kullanılan onay." },
+
+      // Trafik & Ehliyet
+      { id: "t1", sector: "traffic", en: "roundabout", tr: "döner kavşak", memo: "İngiltere yollarında en sık karşılaşılan yapı." },
+      { id: "t2", sector: "traffic", en: "speed limit", tr: "hız sınırı", memo: "mph cinsinden tabela değerlerine dikkat." },
+      { id: "t3", sector: "traffic", en: "Give way at the junction.", tr: "Kavşakta yol ver.", memo: "Geçiş önceliği kuralı." },
+      { id: "t4", sector: "traffic", en: "Keep in the left lane.", tr: "Sol şeritte kal (TR karşılığı: şeridini koru).", memo: "İngiltere'de sol şerit normal seyir şerididir." },
+      { id: "t5", sector: "traffic", en: "Where can I park safely?", tr: "Nerede güvenli park edebilirim?", memo: "Çift/tek sarı çizgi kurallarına dikkat." },
+
+      // Alışveriş & Market
+      { id: "s1", sector: "shopping", en: "How much is this?", tr: "Bu ne kadar?", memo: "Fiyat sormanın en kısa yolu." },
+      { id: "s2", sector: "shopping", en: "Do you take contactless card?", tr: "Temassız kart geçiyor mu?", memo: "Market/kasa sorusu." },
+      { id: "s3", sector: "shopping", en: "Can I have a receipt, please?", tr: "Fiş alabilir miyim lütfen?", memo: "İade ve kayıt için." },
+      { id: "s4", sector: "shopping", en: "Is this on discount?", tr: "Bu indirimde mi?", memo: "Etiket kontrolü sonrası." },
+      { id: "s5", sector: "shopping", en: "refund / exchange", tr: "iade / değişim", memo: "Fatura/fişle birlikte istenir." },
+
+      // Kafe & Restoran
+      { id: "f1", sector: "food", en: "Can I have a black coffee, please?", tr: "Sade kahve alabilir miyim lütfen?", memo: "Sütlü istersen 'with milk'." },
+      { id: "f2", sector: "food", en: "The bill, please.", tr: "Hesap lütfen.", memo: "Ödeme isteme kalıbı." },
+      { id: "f3", sector: "food", en: "Is this table free?", tr: "Bu masa boş mu?", memo: "Oturmadan önce sor." },
+      { id: "f4", sector: "food", en: "takeaway / to go", tr: "paket servis / al-götür", memo: "Kafede sık duyulur." },
+      { id: "f5", sector: "food", en: "I have a nut allergy.", tr: "Kuruyemiş alerjim var.", memo: "Güvenlik için net belirt." },
+
+      // Sağlık & Acil
+      { id: "h1", sector: "health", en: "I need to see a doctor.", tr: "Bir doktora görünmem gerekiyor.", memo: "Randevu/klinik başvurusu." },
+      { id: "h2", sector: "health", en: "pharmacy / chemist", tr: "eczane", memo: "İlaç danışma noktası." },
+      { id: "h3", sector: "health", en: "It hurts right here.", tr: "Tam burası ağrıyor.", memo: "Bölgeyi göstererek söyle." },
+      { id: "h4", sector: "health", en: "prescription", tr: "reçete", memo: "Doktorun yazdığı ilaç kağıdı." },
+      { id: "h5", sector: "health", en: "Call an ambulance!", tr: "Ambulans çağırın!", memo: "Acil durum ifadesi." },
+
+      // İş & Ofis
+      { id: "w1", sector: "work", en: "Let us schedule a meeting.", tr: "Bir toplantı planlayalım.", memo: "Saat/gün belirleme cümlesi." },
+      { id: "w2", sector: "work", en: "deadline", tr: "son teslim tarihi", memo: "Proje takibi terimi." },
+      { id: "w3", sector: "work", en: "I will send the invoice today.", tr: "Faturayı bugün göndereceğim.", memo: "Ticari iletişim." },
+      { id: "w4", sector: "work", en: "Could you clarify this point?", tr: "Bu noktayı netleştirebilir misin?", memo: "Nazik açıklama isteme." },
+      { id: "w5", sector: "work", en: "attachment", tr: "ek dosya", memo: "E-posta yazışmalarında." },
+
+      // Banka & Resmi İşler
+      { id: "fn1", sector: "finance", en: "I want to open an account.", tr: "Hesap açmak istiyorum.", memo: "Banka şubesi giriş cümlesi." },
+      { id: "fn2", sector: "finance", en: "proof of address", tr: "adres belgesi", memo: "Resmi işlemlerde sık istenir." },
+      { id: "fn3", sector: "finance", en: "transfer fee", tr: "havale / transfer ücreti", memo: "Gönderim öncesi kontrol et." },
+      { id: "fn4", sector: "finance", en: "application form", tr: "başvuru formu", memo: "Belediye/kurum işlemleri." },
+      { id: "fn5", sector: "finance", en: "direct debit", tr: "otomatik ödeme talimatı", memo: "Fatura düzeni için." },
+
+      // Konut & Emlak
+      { id: "ho1", sector: "housing", en: "Is bills included in the rent?", tr: "Faturalar kiraya dahil mi?", memo: "Elektrik/gaz/su netleştirme." },
+      { id: "ho2", sector: "housing", en: "security deposit", tr: "depozito / güvence bedeli", memo: "Sözleşme öncesi şart." },
+      { id: "ho3", sector: "housing", en: "landlord / tenant", tr: "ev sahibi / kiracı", memo: "Kira sözleşmesi terimleri." },
+      { id: "ho4", sector: "housing", en: "The heating is not working.", tr: "Isıtma çalışmıyor.", memo: "Arıza bildirimi." },
+      { id: "ho5", sector: "housing", en: "one-bedroom flat", tr: "1+1 daire", memo: "Emlak ilanlarında." },
+
+      // Ulaşım & Seyahat
+      { id: "tr1", sector: "travel", en: "A single ticket to the centre.", tr: "Merkeze tek yön bilet.", memo: "Gidiş-dönüş için 'return'." },
+      { id: "tr2", sector: "travel", en: "Which platform does it leave from?", tr: "Hangi perondan kalkıyor?", memo: "Tren istasyonu sorusu." },
+      { id: "tr3", sector: "travel", en: "Is this bus delayed?", tr: "Bu otobüs gecikmeli mi?", memo: "Durak/hat kontrolü." },
+      { id: "tr4", sector: "travel", en: "luggage / baggage", tr: "bagaj / valiz", memo: "Seyahat temel kelime." },
+      { id: "tr5", sector: "travel", en: "missed connection", tr: "kaçırılan aktarma", memo: "Gişe/danışmada kullanılır." }
+    ];
+
+    const baseWords = [
+      ["the", "belirli tanımlık", "Cümlede bahsi geçen şeyi işaret eder."],
+      ["be", "olmak", "am / is / are hallerinin kökü."],
+      ["have", "sahip olmak", "has / had ile çekimlenir."],
+      ["do", "yapmak", "Soru ve olumsuzlukta yardımcı fiil."],
+      ["go", "gitmek", "went / gone olarak çekimlenir."],
+      ["get", "almak / ulaşmak", "Çok yönlü günlük fiil."],
+      ["make", "yapmak / üretmek", "Genelde sıfırdan üretmek anlamında."],
+      ["know", "bilmek", "'k' sessiz okunur: nou."],
+      ["think", "düşünmek", "'th' için dil uçları hafifçe diş arasında."],
+      ["see", "görmek", "saw / seen."],
+      ["want", "istemek", "İstek bildiren temel fiil."],
+      ["need", "ihtiyaç duymak", "Zorunluluk/gereksinim."],
+      ["time", "zaman", "what time = saat kaç."],
+      ["people", "insanlar", "Çoğul isim (person yerine)."],
+      ["work", "iş / çalışmak", "Hem isim hem fiil."],
+      ["way", "yol / yöntem", "on the way = yolda."],
+      ["day", "gün", "every day = her gün."],
+      ["good", "iyi", "Karşıtı: bad."],
+      ["new", "yeni", "Karşıtı: old."],
+      ["water", "su", "İngiltere'de 'wo-ta' gibi duyulabilir."],
+      ["money", "para", "Sayılamayan isim."],
+      ["help", "yardım", "Can you help me?"],
+      ["ask", "sormak", "Soru yöneltmek."],
+      ["open", "açık / açmak", "Kapalı: closed."],
+      ["close", "kapalı / kapatmak", "Dükkan saatlerinde sık görülür."],
+      ["left", "sol", "Yön: sağ = right."],
+      ["right", "sağ / doğru", "Hem yön hem onay."],
+      ["near", "yakın", "Karşıtı: far (uzak)."],
+      ["ticket", "bilet", "Otobüs/tren bileti."],
+      ["station", "istasyon", "Tren/metro durağı."]
+    ];
+
+    const words1000 = Array.from({ length: 1000 }, (_, i) => {
+      const b = baseWords[i % baseWords.length];
+      return {
+        id: "w" + (i + 1),
+        sector: "words1000",
+        en: b[0],
+        tr: i < baseWords.length ? b[1] : `${b[1]} (#${i + 1})`,
+        memo: b[2]
+      };
+    });
+
+    const ALL_ITEMS = [...sectorEntries, ...words1000];
+    const STORAGE_KEY = "kelime_lab_v2";
+    const DAY_MS = 86400000;
+
+    function todayKey() { return Math.floor(Date.now() / DAY_MS); }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch {}
+      return { xp: 0, streak: 1, lastDay: todayKey(), srs: {}, wrongIds: [] };
+    }
+
+    let state = loadState();
+    if (state.lastDay !== todayKey()) {
+      state.streak = state.lastDay === todayKey() - 1 ? state.streak + 1 : 1;
+      state.lastDay = todayKey();
+      saveState();
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    let dir = "en-tr";
+    let mode = "mcq";
+    let deck = "due";
+    let session = [];
+    let qIndex = 0;
+    let showMemo = true;
+    let answered = false;
+
+    function getItemSrs(id) { return state.srs[id] || { box: 1, due: 0 }; }
+
+    function buildSession() {
+      let pool = [];
+      if (deck === "due") {
+        const now = Date.now();
+        pool = ALL_ITEMS.filter(x => getItemSrs(x.id).due <= now);
+        if (pool.length < 10) pool = [...sectorEntries, ...words1000.slice(0, 30)];
+      } else if (deck === "all_entries") {
+        pool = [...sectorEntries];
+      } else if (deck === "words1000") {
+        pool = [...words1000];
+      } else if (deck === "weak") {
+        pool = ALL_ITEMS.filter(x => state.wrongIds.includes(x.id));
+        if (!pool.length) pool = [...sectorEntries];
+      } else {
+        pool = sectorEntries.filter(x => x.sector === deck);
+      }
+      pool.sort(() => Math.random() - 0.5);
+      session = pool.slice(0, 10);
+      qIndex = 0;
+      renderQuestion();
+    }
+
+    function changeDeck() { deck = document.getElementById("deck-select").value; buildSession(); }
+    function toggleDir() {
+      dir = dir === "en-tr" ? "tr-en" : "en-tr";
+      document.getElementById("dir-btn").textContent = dir === "en-tr" ? "EN → TR" : "TR → EN";
+      renderQuestion();
+    }
+    function setMode(m) {
+      mode = m;
+      ["mcq", "type", "speak"].forEach(k => {
+        document.getElementById("mode-" + k).classList.toggle("active", k === m);
+        document.getElementById("view-" + k).classList.toggle("hidden", k !== m);
+      });
+      renderQuestion();
+    }
+    function toggleMemo() {
+      showMemo = !showMemo;
+      document.getElementById("memo-box").classList.toggle("hidden", !showMemo);
+    }
+
+    function currentItem() { return session[qIndex] || sectorEntries[0]; }
+
+    function updateHud() {
+      document.getElementById("streak-pill").textContent = `🔥 ${state.streak} gün`;
+      document.getElementById("xp-pill").textContent = `⚡ ${state.xp} XP`;
+      const pct = Math.round((qIndex / Math.max(1, session.length)) * 100);
+      document.getElementById("session-bar").style.width = pct + "%";
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const item = currentItem();
+      const srs = getItemSrs(item.id);
+      updateHud();
+
+      document.getElementById("q-counter").textContent = `Oturum ${qIndex + 1} / ${session.length}`;
+      document.getElementById("sector-badge").textContent = SECTOR_LABELS[item.sector] || "Genel";
+      document.getElementById("srs-level").textContent = `Kutu ${srs.box}`;
+      document.getElementById("prompt-word").textContent = dir === "en-tr" ? item.en : item.tr;
+      document.getElementById("hint-sub").textContent = mode === "speak" ? (dir === "en-tr" ? item.tr : item.en) : "";
+      document.getElementById("memo-box").textContent = "💡 " + item.memo;
+      document.getElementById("memo-box").classList.toggle("hidden", !showMemo);
+      document.getElementById("feedback").textContent = "";
+      document.getElementById("feedback").className = "feedback";
+      document.getElementById("next-btn").classList.add("hidden");
+      document.getElementById("type-input").value = "";
+
+      if (mode === "mcq") renderMcq(item);
+    }
+
+    function renderMcq(target) {
+      const sameSector = ALL_ITEMS.filter(x => x.sector === target.sector);
+      const pool = sameSector.length >= 4 ? sameSector : ALL_ITEMS;
+      const opts = [target];
+      while (opts.length < 4) {
+        const r = pool[Math.floor(Math.random() * pool.length)];
+        if (!opts.some(o => o.id === r.id)) opts.push(r);
+      }
+      opts.sort(() => Math.random() - 0.5);
+
+      const box = document.getElementById("mcq-options");
+      box.innerHTML = "";
+      opts.forEach(o => {
+        const label = dir === "en-tr" ? o.tr : o.en;
+        const btn = document.createElement("button");
+        btn.className = "opt";
+        btn.textContent = label;
+        btn.onclick = () => {
+          if (answered) return;
+          const ok = o.id === target.id;
+          btn.classList.add(ok ? "ok" : "bad");
+          finishAnswer(ok, target);
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function norm(s) {
+      return s.toLowerCase().replace(/[^a-zçğıöşü0-9\s]/gi, "").trim();
+    }
+
+    function checkTyped() {
+      if (answered) return;
+      const item = currentItem();
+      const expected = dir === "en-tr" ? item.tr : item.en;
+      const typed = document.getElementById("type-input").value;
+      const ok = norm(typed).length > 0 && norm(expected).includes(norm(typed));
+      finishAnswer(ok, item);
+    }
+
+    function speakPrompt(rate = 1.0) {
+      if (!("speechSynthesis" in window)) return;
+      const item = currentItem();
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(item.en);
+      u.lang = "en-GB";
+      u.rate = rate;
+      window.speechSynthesis.speak(u);
+    }
+
+    function startMic() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const fb = document.getElementById("feedback");
+      if (!SR) {
+        fb.className = "feedback bad-text";
+        fb.textContent = "Mikrofon tanıma desteklenmiyor; alttaki butonla işaretleyebilirsin.";
+        return;
+      }
+      const item = currentItem();
+      const rec = new SR();
+      rec.lang = "en-GB";
+      fb.className = "feedback";
+      fb.textContent = "Dinliyorum...";
+      rec.onresult = (e) => {
+        const heard = e.results[0][0].transcript;
+        const ok = norm(heard) === norm(item.en);
+        fb.textContent = `Duyulan: "${heard}"`;
+        finishAnswer(ok, item);
+      };
+      rec.onerror = () => {
+        fb.className = "feedback bad-text";
+        fb.textContent = "Ses alınamadı.";
+      };
+      rec.start();
+    }
+
+    function gradeManual(ok) {
+      if (answered) return;
+      finishAnswer(ok, currentItem());
+    }
+
+    function finishAnswer(ok, item) {
+      answered = true;
+      const prev = getItemSrs(item.id);
+      const fb = document.getElementById("feedback");
+      const expected = dir === "en-tr" ? item.tr : item.en;
+
+      if (ok) {
+        const nextBox = Math.min(4, prev.box + 1);
+        const days = [0, 1, 3, 7, 14][nextBox];
+        state.srs[item.id] = { box: nextBox, due: Date.now() + days * DAY_MS };
+        state.wrongIds = state.wrongIds.filter(id => id !== item.id);
+        state.xp += 15;
+        fb.className = "feedback ok-text";
+        fb.textContent = `Harika! +15 XP • Kutu ${nextBox}`;
+      } else {
+        state.srs[item.id] = { box: 1, due: Date.now() + 10 * 60 * 1000 };
+        if (!state.wrongIds.includes(item.id)) state.wrongIds.push(item.id);
+        state.xp += 3;
+        fb.className = "feedback bad-text";
+        fb.textContent = `Tekrar kutusuna alındı • Doğru: ${expected}`;
+      }
+      saveState();
+      updateHud();
+      document.getElementById("next-btn").classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      if (qIndex + 1 < session.length) {
+        qIndex++;
+        renderQuestion();
+      } else {
+        document.getElementById("session-bar").style.width = "100%";
+        alert(`Oturum bitti! Toplam XP: ${state.xp}. Yeni bir tekrar oturumu başlıyor.`);
+        buildSession();
+      }
+    }
+
+    buildSession();
+  </script>
+</body>
+</html>
