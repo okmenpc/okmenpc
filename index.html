@@ -41,7 +41,7 @@
     .opt.ok { background: #14532d; border-color: #22c55e; color: #dcfce7; }
     .opt.bad { background: #7f1d1d; border-color: #ef4444; color: #fee2e2; }
     input.type-box { width: 100%; padding: 12px 13px; border-radius: 12px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 15px; margin-bottom: 9px; }
-    .build-slot { min-height: 50px; padding: 10px; border-radius: 12px; background: #0f172a; border: 1px dashed #475569; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 9px; }
+    .build-slot { min-height: 54px; padding: 10px; border-radius: 12px; background: #0f172a; border: 1px dashed #475569; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 9px; }
     .build-pool { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
     .tile-btn { border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; padding: 8px 11px; font-size: 14px; font-weight: 700; cursor: pointer; }
     .tile-btn.used { opacity: 0.35; pointer-events: none; }
@@ -128,7 +128,7 @@
       </div>
       <div id="view-build" class="hidden">
         <div class="row" style="margin-bottom:8px;">
-          <button class="btn btn-blue" onclick="speakPrompt(0.85)">🎧 Sesi Dinle ve Birleştir</button>
+          <button class="btn btn-blue" onclick="speakPrompt(0.85)">🎧 Cümleyi Dinle ve Birleştir</button>
           <button class="btn btn-slate" onclick="clearBuiltTiles()">Temizle</button>
         </div>
         <div id="build-slot" class="build-slot"></div>
@@ -157,29 +157,29 @@
         .trim();
     }
     const sectorEntries = [
-      { id:"a1_1", sector:"a1", en:"My name is...", tr:"Benim adım...", synonyms:["adım"], exEn:"My name is Saban, nice to meet you.", exTr:"Adım Şaban, memnun oldum.", memo:"A1 tanışma." },
+      { id:"a1_1", sector:"a1", en:"My name is...", tr:"Benim adım...", synonyms:["adım"], exEn:"My name is Saban and I live in Scotland.", exTr:"Adım Şaban ve İskoçya'da yaşıyorum.", memo:"A1 tanışma." },
       { id:"a1_2", sector:"a1", en:"Where are you from?", tr:"Nerelisin?", synonyms:["nerelisiniz"], exEn:"I am from Turkey, living in Scotland.", exTr:"Türkiyeliyim, İskoçya'da yaşıyorum.", memo:"Köken sorusu." },
-      { id:"a1_3", sector:"a1", en:"What time is it?", tr:"Saat kaç?", synonyms:["saat kacta"], exEn:"What time is the next bus?", exTr:"Sonraki otobüs saat kaçta?", memo:"Saat sorma." },
-      { id:"a1_4", sector:"a1", en:"Can I pay by card?", tr:"Kartla ödeyebilir miyim?", synonyms:["kart gecer mi"], exEn:"Can I pay by card here?", exTr:"Burada kartla ödeyebilir miyim?", memo:"Kasa sorusu." },
-      { id:"a2_1", sector:"a2", en:"I would like to book an appointment.", tr:"Randevu almak istiyorum.", synonyms:["randevu istiyorum"], exEn:"Book an appointment for tomorrow.", exTr:"Yarın için randevu al.", memo:"Klinik/kurum." },
-      { id:"a2_2", sector:"a2", en:"Could you repeat that?", tr:"Tekrar edebilir misin?", synonyms:["tekrarlar misin"], exEn:"Could you repeat that slowly?", exTr:"Yavaşça tekrar eder misin?", memo:"Anlama desteği." },
-      { id:"a2_3", sector:"a2", en:"There is a problem with the bill.", tr:"Faturada sorun var.", synonyms:["fatura hatali"], exEn:"There is a problem with my bill.", exTr:"Faturamda sorun var.", memo:"İtiraz kalıbı." },
-      { id:"b1_1", sector:"b1", en:"sort out", tr:"çözmek / halletmek", synonyms:["duzenlemek"], exEn:"I will sort out the contract.", exTr:"Sözleşmeyi halledeceğim.", memo:"Phrasal verb." },
-      { id:"b1_2", sector:"b1", en:"depend on", tr:"-e bağlı olmak", synonyms:["bagli olmak"], exEn:"It depends on the total cost.", exTr:"Toplam maliyete bağlı.", memo:"Sık kalıp." },
-      { id:"b2_1", sector:"b2", en:"weigh the pros and cons", tr:"artılarını eksilerini tartmak", synonyms:["avantaj dezavantaj"], exEn:"Weigh the pros and cons first.", exTr:"Önce artılarını eksilerini tart.", memo:"Karar kalıbı." },
-      { id:"b2_2", sector:"b2", en:"in hindsight", tr:"geriye dönüp bakınca", synonyms:["sonradan bakinca"], exEn:"In hindsight, we should check.", exTr:"Geriye dönüp bakınca kontrol etmeliydik.", memo:"İleri seviye." },
-      { id:"m1", sector:"phrases", en:"pick up a language", tr:"dili pratikle kapmak", synonyms:["ogrenmek"], exEn:"You pick up phrases at work.", exTr:"İşte kalıpları kaparsın.", memo:"Günlük kalıp." },
-      { id:"m2", sector:"phrases", en:"get used to", tr:"alışmak", synonyms:["adapte olmak"], exEn:"Get used to driving on the left.", exTr:"Soldan sürmeye alış.", memo:"UK/İskoçya notu." },
-      { id:"m3", sector:"phrases", en:"make ends meet", tr:"ay sonunu getirmek", synonyms:["gecinmek"], exEn:"Tracking bills helps make ends meet.", exTr:"Faturalar ay sonunu getirir.", memo:"Bütçe deyimi." },
-      { id:"m4", sector:"phrases", en:"rule out", tr:"ihtimal dışı bırakmak", synonyms:["elemek"], exEn:"We cannot rule out a delay.", exTr:"Gecikmeyi dışlayamayız.", memo:"Resmi ifade." },
-      { id:"dl1", sector:"dialogues", en:"A: Licence and insurance, please. B: Here you are.", tr:"A: Ehliyet ve sigorta lütfen. B: Buyurun.", synonyms:["ehliyet kontrolu"], exEn:"A: Routine stop. B: My driving licence is here.", exTr:"A: Rutin kontrol. B: Ehliyetim burada.", memo:"Senaryo: Trafik çevirmesi." },
-      { id:"dl2", sector:"dialogues", en:"A: Are bills included? B: Only water is included.", tr:"A: Faturalar dahil mi? B: Sadece su dahil.", synonyms:["kira fatura"], exEn:"A: What about council tax? B: That is separate.", exTr:"A: Belediye vergisi? B: O ayrı.", memo:"Senaryo: Ev kiralama." },
-      { id:"dl3", sector:"dialogues", en:"A: Any allergies? B: No, just a sore throat.", tr:"A: Alerji var mı? B: Hayır, sadece boğaz ağrısı.", synonyms:["eczane doktor"], exEn:"A: Take this twice a day. B: Thank you.", exTr:"A: Günde iki kez al. B: Teşekkürler.", memo:"Senaryo: Sağlık/eczane." },
-      { id:"dl4", sector:"dialogues", en:"A: Proof of address? B: Here is my bank statement.", tr:"A: Adres belgesi? B: Banka ekstren burada.", synonyms:["banka islemi"], exEn:"A: Photo ID as well? B: Yes, my passport.", exTr:"A: Fotoğraflı kimlik de? B: Evet, pasaportum.", memo:"Senaryo: Banka hesabı." },
-      { id:"t1", sector:"traffic", en:"roundabout", tr:"döner kavşak", synonyms:["gobek"], exEn:"Take the second exit at the roundabout.", exTr:"Kavşaktan ikinci çıkıştan çık.", memo:"UK kavşak." },
-      { id:"ho1", sector:"housing", en:"flat", tr:"daire", synonyms:["apartment"], exEn:"Is council tax included in the flat rent?", exTr:"Daire kirasında belediye vergisi dahil mi?", memo:"UK kira notu." },
-      { id:"h1", sector:"health", en:"chemist", tr:"eczane", synonyms:["pharmacy"], exEn:"I have a digital prescription.", exTr:"Dijital reçetem var.", memo:"Eczane." },
-      { id:"fn1", sector:"finance", en:"direct debit", tr:"otomatik ödeme", synonyms:["standing order"], exEn:"Set up a direct debit for rent.", exTr:"Kira için otomatik ödeme kur.", memo:"Banka." }
+      { id:"a1_3", sector:"a1", en:"What time is it?", tr:"Saat kaç?", synonyms:["saat kacta"], exEn:"What time does the next bus arrive?", exTr:"Sonraki otobüs saat kaçta geliyor?", memo:"Saat sorma." },
+      { id:"a1_4", sector:"a1", en:"Can I pay by card?", tr:"Kartla ödeyebilir miyim?", synonyms:["kart gecer mi"], exEn:"Can I pay by contactless card here?", exTr:"Burada temassız kartla ödeyebilir miyim?", memo:"Kasa sorusu." },
+      { id:"a2_1", sector:"a2", en:"I would like to book an appointment.", tr:"Randevu almak istiyorum.", synonyms:["randevu istiyorum"], exEn:"I would like to book an appointment for tomorrow morning.", exTr:"Yarın sabah için randevu almak istiyorum.", memo:"Klinik/kurum." },
+      { id:"a2_2", sector:"a2", en:"Could you repeat that?", tr:"Tekrar edebilir misin?", synonyms:["tekrarlar misin"], exEn:"Could you please repeat that a bit more slowly?", exTr:"Biraz daha yavaş tekrar edebilir misin?", memo:"Anlama desteği." },
+      { id:"a2_3", sector:"a2", en:"There is a problem with the bill.", tr:"Faturada sorun var.", synonyms:["fatura hatali"], exEn:"There is a problem with my electricity bill this month.", exTr:"Bu ay elektrik faturamda bir sorun var.", memo:"İtiraz kalıbı." },
+      { id:"b1_1", sector:"b1", en:"sort out", tr:"çözmek / halletmek", synonyms:["duzenlemek"], exEn:"I will sort out the rental contract today.", exTr:"Kira sözleşmesini bugün halledeceğim.", memo:"Phrasal verb." },
+      { id:"b1_2", sector:"b1", en:"depend on", tr:"-e bağlı olmak", synonyms:["bagli olmak"], exEn:"The final price depends on the total distance.", exTr:"Son fiyat toplam mesafeye bağlı.", memo:"Sık kalıp." },
+      { id:"b2_1", sector:"b2", en:"weigh the pros and cons", tr:"artılarını eksilerini tartmak", synonyms:["avantaj dezavantaj"], exEn:"We should weigh the pros and cons before signing.", exTr:"İmzalamadan önce artılarını eksilerini tartmalıyız.", memo:"Karar kalıbı." },
+      { id:"b2_2", sector:"b2", en:"in hindsight", tr:"geriye dönüp bakınca", synonyms:["sonradan bakinca"], exEn:"In hindsight, we should have checked the terms earlier.", exTr:"Geriye dönüp bakınca şartları daha erken kontrol etmeliydik.", memo:"İleri seviye." },
+      { id:"m1", sector:"phrases", en:"pick up a language", tr:"dili pratikle kapmak", synonyms:["ogrenmek"], exEn:"You pick up everyday phrases faster when you listen daily.", exTr:"Her gün dinlersen günlük kalıpları daha hızlı kaparsın.", memo:"Günlük kalıp." },
+      { id:"m2", sector:"phrases", en:"get used to", tr:"alışmak", synonyms:["adapte olmak"], exEn:"It takes a few weeks to get used to driving on the left.", exTr:"Soldan sürmeye alışmak birkaç hafta sürer.", memo:"UK/İskoçya notu." },
+      { id:"m3", sector:"phrases", en:"make ends meet", tr:"ay sonunu getirmek", synonyms:["gecinmek"], exEn:"Tracking monthly bills helps families make ends meet.", exTr:"Aylık faturaları takip etmek ay sonunu getirmeye yardım eder.", memo:"Bütçe deyimi." },
+      { id:"m4", sector:"phrases", en:"rule out", tr:"ihtimal dışı bırakmak", synonyms:["elemek"], exEn:"We cannot rule out a delay during winter weather.", exTr:"Kış havasında bir gecikmeyi ihtimal dışı bırakamayız.", memo:"Resmi ifade." },
+      { id:"dl1", sector:"dialogues", en:"A: Licence and insurance, please. B: Here you are.", tr:"A: Ehliyet ve sigorta lütfen. B: Buyurun.", synonyms:["ehliyet kontrolu"], exEn:"My driving licence and insurance documents are in my bag.", exTr:"Ehliyet ve sigorta belgelerim çantamda.", memo:"Senaryo: Trafik çevirmesi." },
+      { id:"dl2", sector:"dialogues", en:"A: Are bills included? B: Only water is included.", tr:"A: Faturalar dahil mi? B: Sadece su dahil.", synonyms:["kira fatura"], exEn:"Council tax and heating are separate from the monthly rent.", exTr:"Belediye vergisi ve ısınma aylık kiradan ayrıdır.", memo:"Senaryo: Ev kiralama." },
+      { id:"dl3", sector:"dialogues", en:"A: Any allergies? B: No, just a sore throat.", tr:"A: Alerji var mı? B: Hayır, sadece boğaz ağrısı.", synonyms:["eczane doktor"], exEn:"Please take this medicine twice a day after meals.", exTr:"Lütfen bu ilacı yemeklerden sonra günde iki kez al.", memo:"Senaryo: Sağlık/eczane." },
+      { id:"dl4", sector:"dialogues", en:"A: Proof of address? B: Here is my bank statement.", tr:"A: Adres belgesi? B: Banka ekstren burada.", synonyms:["banka islemi"], exEn:"I brought my bank statement and passport for verification.", exTr:"Doğrulama için banka ekstremi ve pasaportumu getirdim.", memo:"Senaryo: Banka hesabı." },
+      { id:"t1", sector:"traffic", en:"roundabout", tr:"döner kavşak", synonyms:["gobek"], exEn:"Take the second exit on the left at the roundabout.", exTr:"Döner kavşaktan soldaki ikinci çıkıştan çık.", memo:"UK kavşak." },
+      { id:"ho1", sector:"housing", en:"flat", tr:"daire", synonyms:["apartment"], exEn:"Is council tax included in the flat rent this month?", exTr:"Bu ay daire kirasında belediye vergisi dahil mi?", memo:"UK kira notu." },
+      { id:"h1", sector:"health", en:"chemist", tr:"eczane", synonyms:["pharmacy"], exEn:"I can pick up my digital prescription at the chemist.", exTr:"Dijital reçetemi eczaneden alabilirim.", memo:"Eczane." },
+      { id:"fn1", sector:"finance", en:"direct debit", tr:"otomatik ödeme", synonyms:["standing order"], exEn:"I set up a direct debit to pay the rent on time.", exTr:"Kirayı zamanında ödemek için otomatik ödeme kurdum.", memo:"Banka." }
     ];
     const CORE = [
       ["the","belirli tanımlık",[]],["be","olmak",[]],["have","sahip olmak",[]],["do","yapmak",[]],["say","söylemek",[]],
@@ -191,8 +191,8 @@
     let words1000 = CORE.map(([en, tr, syn], i) => ({
       id: "core_" + (i + 1), sector: "words1000", level: "a1",
       en: stripTrailingNumbers(en), tr: stripTrailingNumbers(tr), synonyms: syn,
-      exEn: `Use "${stripTrailingNumbers(en)}" in a sentence.`,
-      exTr: `"${stripTrailingNumbers(en)}" kelimesini cümlede kullan.`,
+      exEn: `I try to practice "${stripTrailingNumbers(en)}" in a full English sentence today.`,
+      exTr: `"${stripTrailingNumbers(en)}" kelimesini bugün tam bir İngilizce cümlede kullanmaya çalışıyorum.`,
       memo: `Dahili temel havuz • ${i + 1}/${CORE.length}`
     }));
     let ALL = [...sectorEntries, ...words1000];
@@ -210,292 +210,4 @@
     function getDeckPool(targetDeck){ if (targetDeck === "words1000") return [...words1000]; if (targetDeck === "weak") return ALL.filter(x => state.wrongIds.includes(x.id)); const bySector = sectorEntries.filter(x => x.sector === targetDeck); const byLevel = words1000.filter(x => x.level === targetDeck); return [...bySector, ...byLevel]; }
     function resetCurrentDeckSeen(){ const targetIds = new Set(getDeckPool(deck).map(x => x.id)); state.seenIds = (state.seenIds || []).filter(id => !targetIds.has(id)); allowReplaySeen = true; save(); buildSession(); }
     function renderExhaustedDeck(){ document.getElementById("prompt-word").textContent = "Bu destedeki tüm kartlar görüldü"; document.getElementById("hint-sub").textContent = "Otomatik tekrar kapalı. İstersen başka seviyeye geç veya bu desteyi sıfırla."; document.getElementById("mcq-options").innerHTML = ""; document.getElementById("next-btn").classList.add("hidden"); document.getElementById("repeat-deck-btn").classList.remove("hidden"); document.getElementById("feedback").textContent = ""; }
-    function buildSession(retry=null){ isRetry = Array.isArray(retry) && retry.length > 0; const seenSet = new Set(state.seenIds || []); let pool = isRetry ? ALL.filter(x => retry.includes(x.id)) : getDeckPool(deck); if (!isRetry && deck !== "weak" && !allowReplaySeen) { pool = pool.filter(x => !seenSet.has(x.id)); } if (!pool.length) { session = []; qIndex = 0; renderExhaustedDeck(); return; } session = shuffle(pool).slice(0, 10); qIndex = 0; allowReplaySeen = false; renderQuestion(); }
-    function changeDeck(){ deck = document.getElementById("deck-select").value; buildSession(); }
-    function startRetrySession(){ if (state.wrongIds.length) buildSession(state.wrongIds.slice(0, 10)); }
-    function toggleDir(){ dir = dir === "en-tr" ? "tr-en" : "en-tr"; document.getElementById("dir-btn").textContent = dir === "en-tr" ? "EN → TR" : "TR → EN"; renderQuestion(); }
-    function setMode(m){
-      mode = m;
-      ["mcq","type","speak","dict","build"].forEach(k => {
-        document.getElementById("mode-"+k).classList.toggle("active", k===m);
-        document.getElementById("view-"+k).classList.toggle("hidden", k!==m);
-      });
-      renderQuestion();
-      if (m === "build" && session.length) speakPrompt(0.85);
-    }
-    function toggleMemo(){ showMemo = !showMemo; document.getElementById("memo-box").classList.toggle("hidden", !showMemo); }
-    function currentItem(){ return session[qIndex] || sectorEntries[0]; }
-
-    function renderQuestion(){
-      if (!session.length) return;
-      answered = false;
-      const item = currentItem();
-      const cleanEn = stripTrailingNumbers(item.en);
-      const cleanTr = stripTrailingNumbers(item.tr);
-      const srs = state.srs[item.id] || { box: 1 };
-      markAsSeen(item.id);
-      document.getElementById("streak-pill").textContent = `🔥 ${state.streak} gün`;
-      document.getElementById("xp-pill").textContent = `⚡ ${state.xp} XP`;
-      document.getElementById("session-bar").style.width = Math.round((qIndex / Math.max(1, session.length)) * 100) + "%";
-      document.getElementById("level-status").innerHTML = `Seviye Kilitli: <strong>${SECTOR_LABELS[deck] || deck}</strong>`;
-      document.getElementById("retry-btn").textContent = `Telafi (${state.wrongIds.length})`;
-      document.getElementById("q-counter").textContent = `${isRetry ? "Telafi" : "Oturum"} ${qIndex + 1} / ${session.length}`;
-      document.getElementById("sector-badge").textContent = SECTOR_LABELS[item.sector] || "Genel";
-      document.getElementById("srs-level").textContent = `Kutu ${srs.box}`;
-
-      if (mode === "dict") {
-        document.getElementById("prompt-word").textContent = "🎧 Dinle ve yaz";
-        document.getElementById("hint-sub").textContent = "İpucu: " + cleanTr;
-      } else if (mode === "build") {
-        document.getElementById("prompt-word").textContent = "🧩 Dinle ve birleştir";
-        document.getElementById("hint-sub").textContent = "İpucu: " + cleanTr;
-      } else {
-        document.getElementById("prompt-word").textContent = dir === "en-tr" ? cleanEn : cleanTr;
-        document.getElementById("hint-sub").textContent = mode === "speak" ? (dir === "en-tr" ? cleanTr : cleanEn) : "";
-      }
-
-      document.getElementById("example-box").innerHTML = `<div>💬 ${stripTrailingNumbers(item.exEn)}</div><div class="example-tr">${stripTrailingNumbers(item.exTr)}</div>`;
-      document.getElementById("memo-box").textContent = "💡 " + item.memo;
-      document.getElementById("memo-box").classList.toggle("hidden", !showMemo);
-      document.getElementById("feedback").textContent = "";
-      document.getElementById("feedback").className = "feedback";
-      document.getElementById("next-btn").classList.add("hidden");
-      document.getElementById("repeat-deck-btn").classList.add("hidden");
-      document.getElementById("type-input").value = "";
-      document.getElementById("dict-input").value = "";
-
-      if (mode === "mcq") {
-        const pool = item.sector === "words1000" ? words1000 : sectorEntries;
-        const opts = [item];
-        const candidates = shuffle(pool.filter(o => o.id !== item.id));
-        for (const r of candidates) {
-          if (opts.length >= 4) break;
-          if (!opts.some(o => (dir === "en-tr" ? stripTrailingNumbers(o.tr) : stripTrailingNumbers(o.en)) === (dir === "en-tr" ? stripTrailingNumbers(r.tr) : stripTrailingNumbers(r.en)))) opts.push(r);
-        }
-        const box = document.getElementById("mcq-options");
-        box.innerHTML = "";
-        shuffle(opts).forEach(o => {
-          const b = document.createElement("button");
-          b.className = "opt";
-          b.dataset.id = o.id;
-          b.textContent = dir === "en-tr" ? stripTrailingNumbers(o.tr) : stripTrailingNumbers(o.en);
-          b.onclick = () => {
-            if (answered) return;
-            const ok = o.id === item.id;
-            b.classList.add(ok ? "ok" : "bad");
-            if (!ok) { const correctBtn = box.querySelector(`[data-id="${item.id}"]`); if (correctBtn) correctBtn.classList.add("ok"); }
-            finish(ok, item);
-          };
-          box.appendChild(b);
-        });
-      } else if (mode === "build") {
-        renderBuildMode(item);
-      }
-    }
-
-    function renderBuildMode(item) {
-      builtTiles = [];
-      const target = stripTrailingNumbers(item.en).replace(/[.?!…]+$/g, "").trim();
-      const words = target.split(/\s+/).filter(Boolean);
-      const isLetterMode = words.length === 1 && target.length <= 12;
-      currentBuildJoiner = isLetterMode ? "" : " ";
-      const pieces = isLetterMode ? target.split("") : words;
-      const distractors = isLetterMode ? ["e", "a"].filter(ch => !pieces.includes(ch)).slice(0, 1) : [];
-      const tiles = shuffle([...pieces, ...distractors]).map((text, idx) => ({ id: idx, text, used: false, sourceBtn: null }));
-
-      const pool = document.getElementById("build-pool");
-      pool.innerHTML = "";
-      tiles.forEach(t => {
-        const btn = document.createElement("button");
-        btn.className = "tile-btn";
-        btn.textContent = t.text;
-        t.sourceBtn = btn;
-        btn.onclick = () => {
-          if (answered || t.used) return;
-          t.used = true;
-          btn.classList.add("used");
-          builtTiles.push(t);
-          syncBuildSlot();
-        };
-        pool.appendChild(btn);
-      });
-      syncBuildSlot();
-    }
-
-    function syncBuildSlot() {
-      const slot = document.getElementById("build-slot");
-      slot.innerHTML = "";
-      builtTiles.forEach((t, idx) => {
-        const chip = document.createElement("button");
-        chip.className = "tile-btn picked";
-        chip.textContent = t.text;
-        chip.onclick = () => {
-          if (answered) return;
-          builtTiles.splice(idx, 1);
-          t.used = false;
-          if (t.sourceBtn) t.sourceBtn.classList.remove("used");
-          syncBuildSlot();
-        };
-        slot.appendChild(chip);
-      });
-    }
-
-    function clearBuiltTiles() {
-      if (answered) return;
-      builtTiles.forEach(t => { t.used = false; if (t.sourceBtn) t.sourceBtn.classList.remove("used"); });
-      builtTiles = [];
-      syncBuildSlot();
-    }
-
-    function checkBuild() {
-      if (answered) return;
-      const it = currentItem();
-      const attempt = builtTiles.map(t => t.text).join(currentBuildJoiner);
-      finish(matchesWithTolerance(attempt, [it.en, ...(it.synonyms||[])]), it, stripTrailingNumbers(it.en));
-    }
-
-    function checkTyped(){ if (answered) return; const it = currentItem(); const candidates = dir === "en-tr" ? [it.tr, ...(it.synonyms||[])] : [it.en, ...(it.synonyms||[])]; finish(matchesWithTolerance(document.getElementById("type-input").value, candidates), it); }
-    function checkDictation(){ if (answered) return; const it = currentItem(); const candidates = [it.en, ...(it.synonyms||[])]; finish(matchesWithTolerance(document.getElementById("dict-input").value, candidates), it, stripTrailingNumbers(it.en)); }
-    function speakPrompt(rate=1){ if ("speechSynthesis" in window) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(stripTrailingNumbers(currentItem().en)); u.lang = "en-GB"; u.rate = rate; speechSynthesis.speak(u); } }
-    function startMic(){ const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) { document.getElementById("feedback").textContent = "Mikrofon desteklenmiyor."; return; } const it = currentItem(); const r = new SR(); r.lang = "en-GB"; r.onresult = e => finish(matchesWithTolerance(e.results[0][0].transcript, [it.en]), it); r.start(); }
-    function gradeManual(ok){ if (!answered) finish(ok, currentItem()); }
-
-    function finish(ok, item, customExp){
-      answered = true;
-      const prev = state.srs[item.id] || { box: 1 };
-      const fb = document.getElementById("feedback");
-      const exp = customExp || (dir === "en-tr" ? stripTrailingNumbers(item.tr) : stripTrailingNumbers(item.en));
-      if (ok) {
-        const nb = Math.min(4, prev.box + 1);
-        state.srs[item.id] = { box: nb, due: Date.now() + [0,1,3,7,14][nb] * DAY };
-        state.wrongIds = state.wrongIds.filter(x => x !== item.id);
-        state.xp += 15;
-        fb.className = "feedback ok-text";
-        fb.textContent = `Harika! +15 XP • Kutu ${nb}`;
-      } else {
-        state.srs[item.id] = { box: 1, due: Date.now() + DAY };
-        if (!state.wrongIds.includes(item.id)) state.wrongIds.push(item.id);
-        state.xp += 3;
-        fb.className = "feedback bad-text";
-        fb.textContent = `Doğru: ${exp} • Telafiye alındı`;
-      }
-      save();
-      if (qIndex + 1 < session.length) {
-        document.getElementById("next-btn").classList.remove("hidden");
-      } else {
-        document.getElementById("repeat-deck-btn").classList.remove("hidden");
-        fb.textContent = `Oturum bitti! Seviye kilitli kaldı (${SECTOR_LABELS[deck] || deck}).`;
-      }
-    }
-
-    function nextQuestion(){ if (qIndex + 1 < session.length) { qIndex++; renderQuestion(); } }
-    function exportProgress(){ const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" })); a.download = "okmen-pc-yedek.json"; a.click(); }
-    function importProgress(e){ const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const p = JSON.parse(r.result); if (typeof p.xp === "number") { state = p; save(); buildSession(); alert("Yedek yüklendi."); } } catch { alert("Geçersiz dosya."); } }; r.readAsText(f); }
-
-    function dedupeItems(items, keyFn) {
-      const map = new Map();
-      for (const item of items) {
-        const key = keyFn(item);
-        if (!key) continue;
-        if (!map.has(key)) {
-          map.set(key, item);
-        } else {
-          const prev = map.get(key);
-          prev.synonyms = [...new Set([...(prev.synonyms || []), ...(item.synonyms || [])])];
-        }
-      }
-      return [...map.values()];
-    }
-
-    async function loadExternalWords(){
-      const notes = [];
-      const makeWord = (w, i, prefix, defaultLevel, sourceTag) => {
-        const en = stripTrailingNumbers(w.en || w.word || "");
-        const tr = stripTrailingNumbers(w.tr || "");
-        return {
-          id: w.id || `${prefix}_${i + 1}`,
-          sector: "words1000",
-          level: String(w.level || defaultLevel).toLowerCase(),
-          en,
-          tr,
-          synonyms: Array.isArray(w.synonyms) ? w.synonyms.map(stripTrailingNumbers).filter(Boolean) : [],
-          exEn: stripTrailingNumbers(w.exEn || w.example || `Use "${en}" in daily English.`),
-          exTr: stripTrailingNumbers(w.exTr || `"${en}" kelimesini günlük İngilizcede kullan.`),
-          memo: w.memo || `${sourceTag} • ${i + 1}`
-        };
-      };
-
-      try {
-        const res = await fetch("./words-1000.json", { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          const rawList = Array.isArray(data) ? data : (Array.isArray(data?.words) ? data.words : []);
-          if (rawList.length > 0) {
-            words1000 = dedupeItems(
-              rawList.map((w, i) => makeWord(w, i, "w", "a1", "words-1000")).filter(x => x.en && x.tr),
-              x => `${norm(x.en)}::${norm(x.tr)}`
-            );
-            notes.push(`words-1000 (${words1000.length})`);
-          }
-        }
-      } catch {}
-
-      try {
-        const res = await fetch("./words-3000.json", { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          const rawList = Array.isArray(data) ? data : (Array.isArray(data?.words) ? data.words : []);
-          if (rawList.length > 0) {
-            const merged = dedupeItems(
-              [...words1000, ...rawList.map((w, i) => makeWord(w, i, "w3", "b1", "words-3000")).filter(x => x.en && x.tr)],
-              x => `${norm(x.en)}::${norm(x.tr)}`
-            );
-            const added = merged.length - words1000.length;
-            words1000 = merged;
-            notes.push(`words-3000 (+${Math.max(0, added)})`);
-          }
-        }
-      } catch {}
-
-      try {
-        const res = await fetch("./sectors.json", { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          const rawEntries = Array.isArray(data) ? data : (Array.isArray(data?.entries) ? data.entries : []);
-          if (rawEntries.length > 0) {
-            const extra = rawEntries.map((e, i) => ({
-              id: e.id || `sec_${i + 1}`,
-              sector: String(e.sector || "phrases").toLowerCase(),
-              en: stripTrailingNumbers(e.en || e.word || ""),
-              tr: stripTrailingNumbers(e.tr || ""),
-              synonyms: Array.isArray(e.synonyms) ? e.synonyms.map(stripTrailingNumbers).filter(Boolean) : [],
-              exEn: stripTrailingNumbers(e.exEn || e.example || ""),
-              exTr: stripTrailingNumbers(e.exTr || ""),
-              memo: e.memo || "sectors.json"
-            })).filter(x => x.en && x.tr);
-            const mergedSectors = dedupeItems(
-              [...sectorEntries, ...extra],
-              x => `${x.sector}::${norm(x.en)}`
-            );
-            const added = mergedSectors.length - sectorEntries.length;
-            sectorEntries.length = 0;
-            sectorEntries.push(...mergedSectors);
-            notes.push(`sectors (+${Math.max(0, added)})`);
-          }
-        }
-      } catch {}
-
-      ALL = dedupeItems(
-        [...sectorEntries, ...words1000],
-        x => `${x.sector}::${norm(x.en)}::${norm(x.tr)}`
-      );
-      document.getElementById("pool-note").textContent = notes.length
-        ? `okmen pc • Aktif: ${notes.join(" + ")} (Toplam ${ALL.length})`
-        : `okmen pc • Dahili yedek havuz (${ALL.length} kayıt)`;
-      buildSession();
-    }
-    buildSession();
-    loadExternalWords();
-  </script>
-</body>
-</html>
+    function buildSession(retry=null){ isRetry = Array.isArray(retry) && retry.length > 0; const seenSet = new Set(state.seenIds || []); let pool = isRetry ? ALL.filter
