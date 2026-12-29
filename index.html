@@ -140,15 +140,17 @@
         <input class="type-box" id="dict-input" type="text" placeholder="Duyduğun İngilizceyi yaz..." onkeydown="if(event.key==='Enter') checkDictation()">
         <button class="btn btn-yellow" style="width:100%;" onclick="checkDictation()">Yazımı Kontrol Et</button>
       </div>
-      <div id="view-build" class="hidden">
-        <div class="row" style="margin-bottom:8px;">
-          <button class="btn btn-blue" onclick="speakPrompt(0.85)">🎧 Cümleyi Dinle ve Birleştir</button>
-          <button class="btn btn-slate" onclick="clearBuiltTiles()">Temizle</button>
-        </div>
-        <div id="build-slot" class="build-slot"></div>
-        <div id="build-pool" class="build-pool"></div>
-        <button class="btn btn-yellow" style="width:100%;" onclick="checkBuild()">Birleşimi Kontrol Et</button>
-      </div>
+     
+ <div id="view-build" class="hidden">
+  <div class="row" style="margin-bottom:8px;">
+    <button class="btn btn-blue" onclick="speakPrompt(0.85)">🎧 Cümleyi Dinle ve Birleştir</button>
+    <button class="btn btn-yellow" id="build-hint-btn" onclick="addBuildHint()">💡 İpucu</button>
+    <button class="btn btn-slate" onclick="clearBuiltTiles()">Temizle</button>
+  </div>
+  <div id="build-slot" class="build-slot"></div>
+  <div id="build-pool" class="build-pool"></div>
+  <button class="btn btn-yellow" style="width:100%;" onclick="checkBuild()">Birleşimi Kontrol Et</button>
+</div>
 
       <div id="view-story" class="hidden">
         <div class="controls" style="margin-bottom:8px;">
