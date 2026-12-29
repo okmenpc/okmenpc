@@ -123,7 +123,7 @@
       <div class="feedback" id="feedback"></div>
       <div class="row" style="margin-top:11px;">
         <button class="btn btn-yellow hidden" id="next-btn" onclick="nextQuestion()">Sonraki Kart ➡️</button>
-        <button class="btn btn-green hidden" id="repeat-deck-btn" onclick="repeatCurrentDeck()">Aynı Seviyede Tekrarla 🔁</button>
+        <button class="btn btn-green hidden" id="repeat-deck-btn" onclick="resetCurrentDeckSeen()">Bu Desteyi Manuel Sıfırla ↩️</button>
       </div>
     </div>
     <div class="backup-bar">
@@ -174,21 +174,15 @@
     ];
 
     let words1000 = CORE.map(([en, tr, syn], i) => ({
-      id: "core_" + (i + 1),
-      sector: "words1000",
-      level: "a1",
-      en,
-      tr,
-      synonyms: syn,
-      exEn: `Use "${en}" in a sentence.`,
-      exTr: `"${en}" kelimesini cümlede kullan.`,
+      id: "core_" + (i + 1), sector: "words1000", level: "a1", en, tr, synonyms: syn,
+      exEn: `Use "${en}" in a sentence.`, exTr: `"${en}" kelimesini cümlede kullan.`,
       memo: `Dahili temel havuz • ${i + 1}/${CORE.length}`
     }));
 
     let ALL = [...sectorEntries, ...words1000];
-    const KEY = "okmen_pc_v5", DAY = 86400000, RECENT_LIMIT = 40;
-    let state = Object.assign({ xp:0, streak:1, srs:{}, wrongIds:[], recentIds:[] }, JSON.parse(localStorage.getItem(KEY) || "null") || {});
-    let dir="en-tr", mode="mcq", deck="a1", session=[], qIndex=0, showMemo=true, answered=false, isRetry=false;
+    const KEY = "okmen_pc_v6", DAY = 86400000;
+    let state = Object.assign({ xp:0, streak:1, srs:{}, wrongIds:[], seenIds:[] }, JSON.parse(localStorage.getItem(KEY) || "null") || {});
+    let dir="en-tr", mode="mcq", deck="a1", session=[], qIndex=0, showMemo=true, answered=false, isRetry=false, allowReplaySeen=false;
 
     function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
     function shuffle(arr){ const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -196,27 +190,59 @@
     function levenshtein(a, b){ const m = a.length, n = b.length; if (!m) return n; if (!n) return m; const dp = Array.from({ length: m + 1 }, (_, i) => [i]); for (let j = 1; j <= n; j++) dp[0][j] = j; for (let i = 1; i <= m; i++) { for (let j = 1; j <= n; j++) { dp[i][j] = a[i-1] === b[j-1] ? dp[i-1][j-1] : 1 + Math.min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1]); } } return dp[m][n]; }
     function matchesWithTolerance(input, candidates){ const q = norm(input); if (!q) return false; return candidates.some(c => { const t = norm(c); if (!t) return false; if (t === q || (q.length >= 4 && t.includes(q))) return true; return levenshtein(q, t) <= (t.length <= 5 ? 1 : 2); }); }
 
+    function markAsSeen(id){
+      if (!Array.isArray(state.seenIds)) state.seenIds = [];
+      if (!state.seenIds.includes(id)) {
+        state.seenIds.push(id);
+        save();
+      }
+    }
+
+    function getDeckPool(targetDeck){
+      if (targetDeck === "words1000") return [...words1000];
+      if (targetDeck === "weak") return ALL.filter(x => state.wrongIds.includes(x.id));
+      const bySector = sectorEntries.filter(x => x.sector === targetDeck);
+      const byLevel = words1000.filter(x => x.level === targetDeck);
+      return [...bySector, ...byLevel];
+    }
+
+    function resetCurrentDeckSeen(){
+      const targetIds = new Set(getDeckPool(deck).map(x => x.id));
+      state.seenIds = (state.seenIds || []).filter(id => !targetIds.has(id));
+      allowReplaySeen = true;
+      save();
+      buildSession();
+    }
+
+    function renderExhaustedDeck(){
+      document.getElementById("prompt-word").textContent = "Bu destedeki tüm kartlar görüldü";
+      document.getElementById("hint-sub").textContent = "Otomatik tekrar kapalı. İstersen başka seviyeye geç veya bu desteyi sıfırla.";
+      document.getElementById("mcq-options").innerHTML = "";
+      document.getElementById("next-btn").classList.add("hidden");
+      document.getElementById("repeat-deck-btn").classList.remove("hidden");
+      document.getElementById("feedback").textContent = "";
+    }
+
     function buildSession(retry=null){
       isRetry = Array.isArray(retry) && retry.length > 0;
-      let pool = isRetry
-        ? ALL.filter(x => retry.includes(x.id))
-        : (deck === "words1000"
-            ? [...words1000]
-            : (deck === "weak"
-                ? ALL.filter(x => state.wrongIds.includes(x.id))
-                : sectorEntries.filter(x => x.sector === deck)));
-      if (!pool.length) pool = [...sectorEntries];
-
-      const recentSet = new Set(state.recentIds || []);
-      const unseen = shuffle(pool.filter(x => !recentSet.has(x.id)));
-      const seen = shuffle(pool.filter(x => recentSet.has(x.id)));
-      session = [...unseen, ...seen].slice(0, 10);
+      const seenSet = new Set(state.seenIds || []);
+      let pool = isRetry ? ALL.filter(x => retry.includes(x.id)) : getDeckPool(deck);
+      if (!isRetry && deck !== "weak" && !allowReplaySeen) {
+        pool = pool.filter(x => !seenSet.has(x.id));
+      }
+      if (!pool.length) {
+        session = [];
+        qIndex = 0;
+        renderExhaustedDeck();
+        return;
+      }
+      session = shuffle(pool).slice(0, 10);
       qIndex = 0;
+      allowReplaySeen = false;
       renderQuestion();
     }
 
     function changeDeck(){ deck = document.getElementById("deck-select").value; buildSession(); }
-    function repeatCurrentDeck(){ buildSession(); }
     function startRetrySession(){ if (state.wrongIds.length) buildSession(state.wrongIds.slice(0, 10)); }
     function toggleDir(){ dir = dir === "en-tr" ? "tr-en" : "en-tr"; document.getElementById("dir-btn").textContent = dir === "en-tr" ? "EN → TR" : "TR → EN"; renderQuestion(); }
     function setMode(m){ mode = m; ["mcq","type","speak","dict"].forEach(k => { document.getElementById("mode-"+k).classList.toggle("active", k===m); document.getElementById("view-"+k).classList.toggle("hidden", k!==m); }); renderQuestion(); }
@@ -224,12 +250,11 @@
     function currentItem(){ return session[qIndex] || sectorEntries[0]; }
 
     function renderQuestion(){
+      if (!session.length) return;
       answered = false;
       const item = currentItem();
       const srs = state.srs[item.id] || { box: 1 };
-
-      state.recentIds = [...(state.recentIds || []), item.id].slice(-RECENT_LIMIT);
-      save();
+      markAsSeen(item.id);
 
       document.getElementById("streak-pill").textContent = `🔥 ${state.streak} gün`;
       document.getElementById("xp-pill").textContent = `⚡ ${state.xp} XP`;
