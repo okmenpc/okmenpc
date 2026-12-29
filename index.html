@@ -9,8 +9,8 @@
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; background: #0f172a; color: #f8fafc; padding: 14px; }
     .app { max-width: 520px; margin: 0 auto; }
-    .topbar { display: flex; justify-content: space-between; align-items: center; background: #1e293b; padding: 12px 14px; border-radius: 14px; margin-bottom: 10px; border: 1px solid #334155; }
-    .brand { font-weight: 800; font-size: 18px; color: #facc15; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; background: #1e293b; padding: 14px 16px; border-radius: 14px; margin-bottom: 10px; border: 1px solid #334155; }
+    .brand { font-weight: 900; font-size: 30px; line-height: 1.05; letter-spacing: 0.4px; color: #facc15; }
     .stats { display: flex; gap: 8px; font-size: 12px; font-weight: 700; }
     .pill { background: #0f172a; padding: 5px 9px; border-radius: 999px; border: 1px solid #334155; }
     .progress-wrap { background: #1e293b; border-radius: 999px; height: 10px; overflow: hidden; margin-bottom: 10px; border: 1px solid #334155; }
@@ -41,6 +41,11 @@
     .opt.ok { background: #14532d; border-color: #22c55e; color: #dcfce7; }
     .opt.bad { background: #7f1d1d; border-color: #ef4444; color: #fee2e2; }
     input.type-box { width: 100%; padding: 12px 13px; border-radius: 12px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 15px; margin-bottom: 9px; }
+    .build-slot { min-height: 50px; padding: 10px; border-radius: 12px; background: #0f172a; border: 1px dashed #475569; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 9px; }
+    .build-pool { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .tile-btn { border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; padding: 8px 11px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .tile-btn.used { opacity: 0.35; pointer-events: none; }
+    .tile-btn.picked { background: #facc15; color: #0f172a; border-color: #facc15; }
     .feedback { margin-top: 11px; font-size: 13.5px; font-weight: 700; min-height: 22px; text-align: center; }
     .ok-text { color: #4ade80; }
     .bad-text { color: #f87171; }
@@ -85,6 +90,7 @@
       <button class="chip" id="mode-type" onclick="setMode('type')">2. Yaz</button>
       <button class="chip" id="mode-speak" onclick="setMode('speak')">3. Söyle</button>
       <button class="chip" id="mode-dict" onclick="setMode('dict')">4. Dinle-Yaz</button>
+      <button class="chip" id="mode-build" onclick="setMode('build')">5. Birleştir</button>
     </div>
     <div class="card">
       <div class="meta">
@@ -120,6 +126,15 @@
         <input class="type-box" id="dict-input" type="text" placeholder="Duyduğun İngilizceyi yaz..." onkeydown="if(event.key==='Enter') checkDictation()">
         <button class="btn btn-yellow" style="width:100%;" onclick="checkDictation()">Yazımı Kontrol Et</button>
       </div>
+      <div id="view-build" class="hidden">
+        <div class="row" style="margin-bottom:8px;">
+          <button class="btn btn-blue" onclick="speakPrompt(0.85)">🎧 Sesi Dinle ve Birleştir</button>
+          <button class="btn btn-slate" onclick="clearBuiltTiles()">Temizle</button>
+        </div>
+        <div id="build-slot" class="build-slot"></div>
+        <div id="build-pool" class="build-pool"></div>
+        <button class="btn btn-yellow" style="width:100%;" onclick="checkBuild()">Birleşimi Kontrol Et</button>
+      </div>
       <div class="feedback" id="feedback"></div>
       <div class="row" style="margin-top:11px;">
         <button class="btn btn-yellow hidden" id="next-btn" onclick="nextQuestion()">Sonraki Kart ➡️</button>
@@ -134,11 +149,13 @@
     <div class="footer-note" id="pool-note">okmen pc • JSON havuzu kontrol ediliyor...</div>
   </div>
   <script>
-    const SECTOR_LABELS = {
-      a1:"A1 Temel", a2:"A2 Seviye", b1:"B1 Orta", b2:"B2 Üst-Orta",
-      phrases:"Kalıplar", words1000:"1000 Kelime", dialogues:"Senaryo",
-      traffic:"Trafik", housing:"Konut", health:"Sağlık", finance:"Banka"
-    };
+    const SECTOR_LABELS = { a1:"A1 Temel", a2:"A2 Seviye", b1:"B1 Orta", b2:"B2 Üst-Orta", phrases:"Kalıplar", words1000:"1000 Kelime", dialogues:"Senaryo", traffic:"Trafik", housing:"Konut", health:"Sağlık", finance:"Banka" };
+    function stripTrailingNumbers(str) {
+      return String(str || "")
+        .replace(/[\s\-–—:·]*[\(\[]?\d+[\)\]]?\s*$/g, "")
+        .replace(/\s{2,}/g, " ")
+        .trim();
+    }
     const sectorEntries = [
       { id:"a1_1", sector:"a1", en:"My name is...", tr:"Benim adım...", synonyms:["adım"], exEn:"My name is Saban, nice to meet you.", exTr:"Adım Şaban, memnun oldum.", memo:"A1 tanışma." },
       { id:"a1_2", sector:"a1", en:"Where are you from?", tr:"Nerelisin?", synonyms:["nerelisiniz"], exEn:"I am from Turkey, living in Scotland.", exTr:"Türkiyeliyim, İskoçya'da yaşıyorum.", memo:"Köken sorusu." },
@@ -164,7 +181,6 @@
       { id:"h1", sector:"health", en:"chemist", tr:"eczane", synonyms:["pharmacy"], exEn:"I have a digital prescription.", exTr:"Dijital reçetem var.", memo:"Eczane." },
       { id:"fn1", sector:"finance", en:"direct debit", tr:"otomatik ödeme", synonyms:["standing order"], exEn:"Set up a direct debit for rent.", exTr:"Kira için otomatik ödeme kur.", memo:"Banka." }
     ];
-
     const CORE = [
       ["the","belirli tanımlık",[]],["be","olmak",[]],["have","sahip olmak",[]],["do","yapmak",[]],["say","söylemek",[]],
       ["go","gitmek",[]],["get","almak",["obtain"]],["make","yapmak",[]],["know","bilmek",[]],["think","düşünmek",[]],
@@ -172,80 +188,41 @@
       ["use","kullanmak",[]],["find","bulmak",[]],["give","vermek",[]],["tell","anlatmak",[]],["work","çalışmak",[]],
       ["flat","daire",["apartment"]],["chemist","eczane",["pharmacy"]],["bill","fatura",["invoice"]],["rent","kira",[]],["fee","ücret",["charge"]]
     ];
-
     let words1000 = CORE.map(([en, tr, syn], i) => ({
-      id: "core_" + (i + 1), sector: "words1000", level: "a1", en, tr, synonyms: syn,
-      exEn: `Use "${en}" in a sentence.`, exTr: `"${en}" kelimesini cümlede kullan.`,
+      id: "core_" + (i + 1), sector: "words1000", level: "a1",
+      en: stripTrailingNumbers(en), tr: stripTrailingNumbers(tr), synonyms: syn,
+      exEn: `Use "${stripTrailingNumbers(en)}" in a sentence.`,
+      exTr: `"${stripTrailingNumbers(en)}" kelimesini cümlede kullan.`,
       memo: `Dahili temel havuz • ${i + 1}/${CORE.length}`
     }));
-
     let ALL = [...sectorEntries, ...words1000];
     const KEY = "okmen_pc_v6", DAY = 86400000;
     let state = Object.assign({ xp:0, streak:1, srs:{}, wrongIds:[], seenIds:[] }, JSON.parse(localStorage.getItem(KEY) || "null") || {});
     let dir="en-tr", mode="mcq", deck="a1", session=[], qIndex=0, showMemo=true, answered=false, isRetry=false, allowReplaySeen=false;
+    let builtTiles = [], currentBuildJoiner = " ";
 
     function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
     function shuffle(arr){ const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-    function norm(s){ return (s||"").toLowerCase().replace(/ı/g,"i").replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ş/g,"s").replace(/ö/g,"o").replace(/ç/g,"c").replace(/[^a-z0-9\s]/g,"").replace(/\s+/g," ").trim(); }
+    function norm(s){ return stripTrailingNumbers(s||"").toLowerCase().replace(/ı/g,"i").replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ş/g,"s").replace(/ö/g,"o").replace(/ç/g,"c").replace(/[^a-z0-9\s]/g,"").replace(/\s+/g," ").trim(); }
     function levenshtein(a, b){ const m = a.length, n = b.length; if (!m) return n; if (!n) return m; const dp = Array.from({ length: m + 1 }, (_, i) => [i]); for (let j = 1; j <= n; j++) dp[0][j] = j; for (let i = 1; i <= m; i++) { for (let j = 1; j <= n; j++) { dp[i][j] = a[i-1] === b[j-1] ? dp[i-1][j-1] : 1 + Math.min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1]); } } return dp[m][n]; }
     function matchesWithTolerance(input, candidates){ const q = norm(input); if (!q) return false; return candidates.some(c => { const t = norm(c); if (!t) return false; if (t === q || (q.length >= 4 && t.includes(q))) return true; return levenshtein(q, t) <= (t.length <= 5 ? 1 : 2); }); }
-
-    function markAsSeen(id){
-      if (!Array.isArray(state.seenIds)) state.seenIds = [];
-      if (!state.seenIds.includes(id)) {
-        state.seenIds.push(id);
-        save();
-      }
-    }
-
-    function getDeckPool(targetDeck){
-      if (targetDeck === "words1000") return [...words1000];
-      if (targetDeck === "weak") return ALL.filter(x => state.wrongIds.includes(x.id));
-      const bySector = sectorEntries.filter(x => x.sector === targetDeck);
-      const byLevel = words1000.filter(x => x.level === targetDeck);
-      return [...bySector, ...byLevel];
-    }
-
-    function resetCurrentDeckSeen(){
-      const targetIds = new Set(getDeckPool(deck).map(x => x.id));
-      state.seenIds = (state.seenIds || []).filter(id => !targetIds.has(id));
-      allowReplaySeen = true;
-      save();
-      buildSession();
-    }
-
-    function renderExhaustedDeck(){
-      document.getElementById("prompt-word").textContent = "Bu destedeki tüm kartlar görüldü";
-      document.getElementById("hint-sub").textContent = "Otomatik tekrar kapalı. İstersen başka seviyeye geç veya bu desteyi sıfırla.";
-      document.getElementById("mcq-options").innerHTML = "";
-      document.getElementById("next-btn").classList.add("hidden");
-      document.getElementById("repeat-deck-btn").classList.remove("hidden");
-      document.getElementById("feedback").textContent = "";
-    }
-
-    function buildSession(retry=null){
-      isRetry = Array.isArray(retry) && retry.length > 0;
-      const seenSet = new Set(state.seenIds || []);
-      let pool = isRetry ? ALL.filter(x => retry.includes(x.id)) : getDeckPool(deck);
-      if (!isRetry && deck !== "weak" && !allowReplaySeen) {
-        pool = pool.filter(x => !seenSet.has(x.id));
-      }
-      if (!pool.length) {
-        session = [];
-        qIndex = 0;
-        renderExhaustedDeck();
-        return;
-      }
-      session = shuffle(pool).slice(0, 10);
-      qIndex = 0;
-      allowReplaySeen = false;
-      renderQuestion();
-    }
-
+    function markAsSeen(id){ if (!Array.isArray(state.seenIds)) state.seenIds = []; if (!state.seenIds.includes(id)) { state.seenIds.push(id); save(); } }
+    function getDeckPool(targetDeck){ if (targetDeck === "words1000") return [...words1000]; if (targetDeck === "weak") return ALL.filter(x => state.wrongIds.includes(x.id)); const bySector = sectorEntries.filter(x => x.sector === targetDeck); const byLevel = words1000.filter(x => x.level === targetDeck); return [...bySector, ...byLevel]; }
+    function resetCurrentDeckSeen(){ const targetIds = new Set(getDeckPool(deck).map(x => x.id)); state.seenIds = (state.seenIds || []).filter(id => !targetIds.has(id)); allowReplaySeen = true; save(); buildSession(); }
+    function renderExhaustedDeck(){ document.getElementById("prompt-word").textContent = "Bu destedeki tüm kartlar görüldü"; document.getElementById("hint-sub").textContent = "Otomatik tekrar kapalı. İstersen başka seviyeye geç veya bu desteyi sıfırla."; document.getElementById("mcq-options").innerHTML = ""; document.getElementById("next-btn").classList.add("hidden"); document.getElementById("repeat-deck-btn").classList.remove("hidden"); document.getElementById("feedback").textContent = ""; }
+    function buildSession(retry=null){ isRetry = Array.isArray(retry) && retry.length > 0; const seenSet = new Set(state.seenIds || []); let pool = isRetry ? ALL.filter(x => retry.includes(x.id)) : getDeckPool(deck); if (!isRetry && deck !== "weak" && !allowReplaySeen) { pool = pool.filter(x => !seenSet.has(x.id)); } if (!pool.length) { session = []; qIndex = 0; renderExhaustedDeck(); return; } session = shuffle(pool).slice(0, 10); qIndex = 0; allowReplaySeen = false; renderQuestion(); }
     function changeDeck(){ deck = document.getElementById("deck-select").value; buildSession(); }
     function startRetrySession(){ if (state.wrongIds.length) buildSession(state.wrongIds.slice(0, 10)); }
     function toggleDir(){ dir = dir === "en-tr" ? "tr-en" : "en-tr"; document.getElementById("dir-btn").textContent = dir === "en-tr" ? "EN → TR" : "TR → EN"; renderQuestion(); }
-    function setMode(m){ mode = m; ["mcq","type","speak","dict"].forEach(k => { document.getElementById("mode-"+k).classList.toggle("active", k===m); document.getElementById("view-"+k).classList.toggle("hidden", k!==m); }); renderQuestion(); }
+    function setMode(m){
+      mode = m;
+      ["mcq","type","speak","dict","build"].forEach(k => {
+        document.getElementById("mode-"+k).classList.toggle("active", k===m);
+        document.getElementById("view-"+k).classList.toggle("hidden", k!==m);
+      });
+      renderQuestion();
+      if (m === "build" && session.length) speakPrompt(0.85);
+    }
     function toggleMemo(){ showMemo = !showMemo; document.getElementById("memo-box").classList.toggle("hidden", !showMemo); }
     function currentItem(){ return session[qIndex] || sectorEntries[0]; }
 
@@ -253,9 +230,10 @@
       if (!session.length) return;
       answered = false;
       const item = currentItem();
+      const cleanEn = stripTrailingNumbers(item.en);
+      const cleanTr = stripTrailingNumbers(item.tr);
       const srs = state.srs[item.id] || { box: 1 };
       markAsSeen(item.id);
-
       document.getElementById("streak-pill").textContent = `🔥 ${state.streak} gün`;
       document.getElementById("xp-pill").textContent = `⚡ ${state.xp} XP`;
       document.getElementById("session-bar").style.width = Math.round((qIndex / Math.max(1, session.length)) * 100) + "%";
@@ -267,13 +245,16 @@
 
       if (mode === "dict") {
         document.getElementById("prompt-word").textContent = "🎧 Dinle ve yaz";
-        document.getElementById("hint-sub").textContent = "İpucu: " + item.tr;
+        document.getElementById("hint-sub").textContent = "İpucu: " + cleanTr;
+      } else if (mode === "build") {
+        document.getElementById("prompt-word").textContent = "🧩 Dinle ve birleştir";
+        document.getElementById("hint-sub").textContent = "İpucu: " + cleanTr;
       } else {
-        document.getElementById("prompt-word").textContent = dir === "en-tr" ? item.en : item.tr;
-        document.getElementById("hint-sub").textContent = mode === "speak" ? (dir === "en-tr" ? item.tr : item.en) : "";
+        document.getElementById("prompt-word").textContent = dir === "en-tr" ? cleanEn : cleanTr;
+        document.getElementById("hint-sub").textContent = mode === "speak" ? (dir === "en-tr" ? cleanTr : cleanEn) : "";
       }
 
-      document.getElementById("example-box").innerHTML = `<div>💬 ${item.exEn}</div><div class="example-tr">${item.exTr}</div>`;
+      document.getElementById("example-box").innerHTML = `<div>💬 ${stripTrailingNumbers(item.exEn)}</div><div class="example-tr">${stripTrailingNumbers(item.exTr)}</div>`;
       document.getElementById("memo-box").textContent = "💡 " + item.memo;
       document.getElementById("memo-box").classList.toggle("hidden", !showMemo);
       document.getElementById("feedback").textContent = "";
@@ -289,7 +270,7 @@
         const candidates = shuffle(pool.filter(o => o.id !== item.id));
         for (const r of candidates) {
           if (opts.length >= 4) break;
-          if (!opts.some(o => (dir === "en-tr" ? o.tr : o.en) === (dir === "en-tr" ? r.tr : r.en))) opts.push(r);
+          if (!opts.some(o => (dir === "en-tr" ? stripTrailingNumbers(o.tr) : stripTrailingNumbers(o.en)) === (dir === "en-tr" ? stripTrailingNumbers(r.tr) : stripTrailingNumbers(r.en)))) opts.push(r);
         }
         const box = document.getElementById("mcq-options");
         box.innerHTML = "";
@@ -297,25 +278,85 @@
           const b = document.createElement("button");
           b.className = "opt";
           b.dataset.id = o.id;
-          b.textContent = dir === "en-tr" ? o.tr : o.en;
+          b.textContent = dir === "en-tr" ? stripTrailingNumbers(o.tr) : stripTrailingNumbers(o.en);
           b.onclick = () => {
             if (answered) return;
             const ok = o.id === item.id;
             b.classList.add(ok ? "ok" : "bad");
-            if (!ok) {
-              const correctBtn = box.querySelector(`[data-id="${item.id}"]`);
-              if (correctBtn) correctBtn.classList.add("ok");
-            }
+            if (!ok) { const correctBtn = box.querySelector(`[data-id="${item.id}"]`); if (correctBtn) correctBtn.classList.add("ok"); }
             finish(ok, item);
           };
           box.appendChild(b);
         });
+      } else if (mode === "build") {
+        renderBuildMode(item);
       }
     }
 
+    function renderBuildMode(item) {
+      builtTiles = [];
+      const target = stripTrailingNumbers(item.en).replace(/[.?!…]+$/g, "").trim();
+      const words = target.split(/\s+/).filter(Boolean);
+      const isLetterMode = words.length === 1 && target.length <= 12;
+      currentBuildJoiner = isLetterMode ? "" : " ";
+      const pieces = isLetterMode ? target.split("") : words;
+      const distractors = isLetterMode ? ["e", "a"].filter(ch => !pieces.includes(ch)).slice(0, 1) : [];
+      const tiles = shuffle([...pieces, ...distractors]).map((text, idx) => ({ id: idx, text, used: false, sourceBtn: null }));
+
+      const pool = document.getElementById("build-pool");
+      pool.innerHTML = "";
+      tiles.forEach(t => {
+        const btn = document.createElement("button");
+        btn.className = "tile-btn";
+        btn.textContent = t.text;
+        t.sourceBtn = btn;
+        btn.onclick = () => {
+          if (answered || t.used) return;
+          t.used = true;
+          btn.classList.add("used");
+          builtTiles.push(t);
+          syncBuildSlot();
+        };
+        pool.appendChild(btn);
+      });
+      syncBuildSlot();
+    }
+
+    function syncBuildSlot() {
+      const slot = document.getElementById("build-slot");
+      slot.innerHTML = "";
+      builtTiles.forEach((t, idx) => {
+        const chip = document.createElement("button");
+        chip.className = "tile-btn picked";
+        chip.textContent = t.text;
+        chip.onclick = () => {
+          if (answered) return;
+          builtTiles.splice(idx, 1);
+          t.used = false;
+          if (t.sourceBtn) t.sourceBtn.classList.remove("used");
+          syncBuildSlot();
+        };
+        slot.appendChild(chip);
+      });
+    }
+
+    function clearBuiltTiles() {
+      if (answered) return;
+      builtTiles.forEach(t => { t.used = false; if (t.sourceBtn) t.sourceBtn.classList.remove("used"); });
+      builtTiles = [];
+      syncBuildSlot();
+    }
+
+    function checkBuild() {
+      if (answered) return;
+      const it = currentItem();
+      const attempt = builtTiles.map(t => t.text).join(currentBuildJoiner);
+      finish(matchesWithTolerance(attempt, [it.en, ...(it.synonyms||[])]), it, stripTrailingNumbers(it.en));
+    }
+
     function checkTyped(){ if (answered) return; const it = currentItem(); const candidates = dir === "en-tr" ? [it.tr, ...(it.synonyms||[])] : [it.en, ...(it.synonyms||[])]; finish(matchesWithTolerance(document.getElementById("type-input").value, candidates), it); }
-    function checkDictation(){ if (answered) return; const it = currentItem(); const candidates = [it.en, ...(it.synonyms||[])]; finish(matchesWithTolerance(document.getElementById("dict-input").value, candidates), it, it.en); }
-    function speakPrompt(rate=1){ if ("speechSynthesis" in window) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(currentItem().en); u.lang = "en-GB"; u.rate = rate; speechSynthesis.speak(u); } }
+    function checkDictation(){ if (answered) return; const it = currentItem(); const candidates = [it.en, ...(it.synonyms||[])]; finish(matchesWithTolerance(document.getElementById("dict-input").value, candidates), it, stripTrailingNumbers(it.en)); }
+    function speakPrompt(rate=1){ if ("speechSynthesis" in window) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(stripTrailingNumbers(currentItem().en)); u.lang = "en-GB"; u.rate = rate; speechSynthesis.speak(u); } }
     function startMic(){ const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) { document.getElementById("feedback").textContent = "Mikrofon desteklenmiyor."; return; } const it = currentItem(); const r = new SR(); r.lang = "en-GB"; r.onresult = e => finish(matchesWithTolerance(e.results[0][0].transcript, [it.en]), it); r.start(); }
     function gradeManual(ok){ if (!answered) finish(ok, currentItem()); }
 
@@ -323,8 +364,7 @@
       answered = true;
       const prev = state.srs[item.id] || { box: 1 };
       const fb = document.getElementById("feedback");
-      const exp = customExp || (dir === "en-tr" ? item.tr : item.en);
-
+      const exp = customExp || (dir === "en-tr" ? stripTrailingNumbers(item.tr) : stripTrailingNumbers(item.en));
       if (ok) {
         const nb = Math.min(4, prev.box + 1);
         state.srs[item.id] = { box: nb, due: Date.now() + [0,1,3,7,14][nb] * DAY };
@@ -340,7 +380,6 @@
         fb.textContent = `Doğru: ${exp} • Telafiye alındı`;
       }
       save();
-
       if (qIndex + 1 < session.length) {
         document.getElementById("next-btn").classList.remove("hidden");
       } else {
@@ -350,13 +389,11 @@
     }
 
     function nextQuestion(){ if (qIndex + 1 < session.length) { qIndex++; renderQuestion(); } }
-
     function exportProgress(){ const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" })); a.download = "okmen-pc-yedek.json"; a.click(); }
     function importProgress(e){ const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const p = JSON.parse(r.result); if (typeof p.xp === "number") { state = p; save(); buildSession(); alert("Yedek yüklendi."); } } catch { alert("Geçersiz dosya."); } }; r.readAsText(f); }
 
     async function loadExternalWords(){
       const notes = [];
-
       try {
         const res = await fetch("./words-1000.json", { cache: "no-store" });
         if (res.ok) {
@@ -364,24 +401,14 @@
           const rawList = Array.isArray(data) ? data : (Array.isArray(data?.words) ? data.words : []);
           if (rawList.length > 0) {
             words1000 = rawList.map((w, i) => {
-              const en = w.en || w.word || "";
-              return {
-                id: w.id || ("w" + (i + 1)),
-                sector: "words1000",
-                level: String(w.level || "a1").toLowerCase(),
-                en,
-                tr: w.tr || "",
-                synonyms: Array.isArray(w.synonyms) ? w.synonyms : [],
-                exEn: w.exEn || w.example || `Use "${en}" in daily English.`,
-                exTr: w.exTr || `"${en}" kelimesini günlük İngilizcede kullan.`,
-                memo: w.memo || `words-1000 • ${i + 1}/${rawList.length}`
-              };
+              const en = stripTrailingNumbers(w.en || w.word || "");
+              const tr = stripTrailingNumbers(w.tr || "");
+              return { id: w.id || ("w" + (i + 1)), sector: "words1000", level: String(w.level || "a1").toLowerCase(), en, tr, synonyms: Array.isArray(w.synonyms) ? w.synonyms.map(stripTrailingNumbers) : [], exEn: stripTrailingNumbers(w.exEn || w.example || `Use "${en}" in daily English.`), exTr: stripTrailingNumbers(w.exTr || `"${en}" kelimesini günlük İngilizcede kullan.`), memo: w.memo || `words-1000 • ${i + 1}/${rawList.length}` };
             }).filter(x => x.en && x.tr);
             notes.push(`words-1000 (${words1000.length})`);
           }
         }
       } catch {}
-
       try {
         const res = await fetch("./words-3000.json", { cache: "no-store" });
         if (res.ok) {
@@ -390,26 +417,16 @@
           if (rawList.length > 0) {
             const existingIds = new Set(words1000.map(x => x.id));
             const extraWords = rawList.map((w, i) => {
-              const en = w.en || w.word || "";
+              const en = stripTrailingNumbers(w.en || w.word || "");
+              const tr = stripTrailingNumbers(w.tr || "");
               const id = w.id || ("w3_" + (i + 1));
-              return {
-                id,
-                sector: "words1000",
-                level: String(w.level || "b1").toLowerCase(),
-                en,
-                tr: w.tr || "",
-                synonyms: Array.isArray(w.synonyms) ? w.synonyms : [],
-                exEn: w.exEn || w.example || `Use "${en}" in daily English.`,
-                exTr: w.exTr || `"${en}" kelimesini günlük İngilizcede kullan.`,
-                memo: w.memo || `words-3000 • ${i + 1}/${rawList.length}`
-              };
+              return { id, sector: "words1000", level: String(w.level || "b1").toLowerCase(), en, tr, synonyms: Array.isArray(w.synonyms) ? w.synonyms.map(stripTrailingNumbers) : [], exEn: stripTrailingNumbers(w.exEn || w.example || `Use "${en}" in daily English.`), exTr: stripTrailingNumbers(w.exTr || `"${en}" kelimesini günlük İngilizcede kullan.`), memo: w.memo || `words-3000 • ${i + 1}/${rawList.length}` };
             }).filter(x => x.en && x.tr && !existingIds.has(x.id));
             words1000 = [...words1000, ...extraWords];
             notes.push(`words-3000 (+${extraWords.length})`);
           }
         }
       } catch {}
-
       try {
         const res = await fetch("./sectors.json", { cache: "no-store" });
         if (res.ok) {
@@ -420,11 +437,11 @@
             const extraSectors = rawEntries.map((e, i) => ({
               id: e.id || ("sec_" + (i + 1)),
               sector: String(e.sector || "phrases").toLowerCase(),
-              en: e.en || e.word || "",
-              tr: e.tr || "",
-              synonyms: Array.isArray(e.synonyms) ? e.synonyms : [],
-              exEn: e.exEn || e.example || "",
-              exTr: e.exTr || "",
+              en: stripTrailingNumbers(e.en || e.word || ""),
+              tr: stripTrailingNumbers(e.tr || ""),
+              synonyms: Array.isArray(e.synonyms) ? e.synonyms.map(stripTrailingNumbers) : [],
+              exEn: stripTrailingNumbers(e.exEn || e.example || ""),
+              exTr: stripTrailingNumbers(e.exTr || ""),
               memo: e.memo || "sectors.json"
             })).filter(x => x.en && x.tr && !existingIds.has(x.id));
             sectorEntries.push(...extraSectors);
@@ -432,14 +449,10 @@
           }
         }
       } catch {}
-
       ALL = [...sectorEntries, ...words1000];
-      document.getElementById("pool-note").textContent = notes.length
-        ? `okmen pc • Aktif: ${notes.join(" + ")} (Toplam ${ALL.length})`
-        : `okmen pc • Dahili yedek havuz (${ALL.length} kayıt)`;
+      document.getElementById("pool-note").textContent = notes.length ? `okmen pc • Aktif: ${notes.join(" + ")} (Toplam ${ALL.length})` : `okmen pc • Dahili yedek havuz (${ALL.length} kayıt)`;
       buildSession();
     }
-
     buildSession();
     loadExternalWords();
   </script>
