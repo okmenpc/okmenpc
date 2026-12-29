@@ -149,4 +149,37 @@
       { id:"a2_3", sector:"a2", en:"There is a problem with the bill.", tr:"Faturada sorun var.", synonyms:["fatura hatali"], exEn:"There is a problem with my bill.", exTr:"Faturamda sorun var.", memo:"İtiraz kalıbı." },
       { id:"b1_1", sector:"b1", en:"sort out", tr:"çözmek / halletmek", synonyms:["duzenlemek"], exEn:"I will sort out the contract.", exTr:"Sözleşmeyi halledeceğim.", memo:"Phrasal verb." },
       { id:"b1_2", sector:"b1", en:"depend on", tr:"-e bağlı olmak", synonyms:["bagli olmak"], exEn:"It depends on the total cost.", exTr:"Toplam maliyete bağlı.", memo:"Sık kalıp." },
-      { id:"b2_1", sector:"b2", en:"weigh the pros and cons", tr:"artılarını eksilerini
+      { id:"b2_1", sector:"b2", en:"weigh the pros and cons", tr:"artılarını eksilerini tartmak", synonyms:["avantaj dezavantaj"], exEn:"Weigh the pros and cons first.", exTr:"Önce artılarını eksilerini tart.", memo:"Karar kalıbı." },
+      { id:"b2_2", sector:"b2", en:"in hindsight", tr:"geriye dönüp bakınca", synonyms:["sonradan bakinca"], exEn:"In hindsight, we should check.", exTr:"Geriye dönüp bakınca kontrol etmeliydik.", memo:"İleri seviye." },
+      { id:"m1", sector:"phrases", en:"pick up a language", tr:"dili pratikle kapmak", synonyms:["ogrenmek"], exEn:"You pick up phrases at work.", exTr:"İşte kalıpları kaparsın.", memo:"Günlük kalıp." },
+      { id:"m2", sector:"phrases", en:"get used to", tr:"alışmak", synonyms:["adapte olmak"], exEn:"Get used to driving on the left.", exTr:"Soldan sürmeye alış.", memo:"UK/İskoçya notu." },
+      { id:"m3", sector:"phrases", en:"make ends meet", tr:"ay sonunu getirmek", synonyms:["gecinmek"], exEn:"Tracking bills helps make ends meet.", exTr:"Faturalar ay sonunu getirir.", memo:"Bütçe deyimi." },
+      { id:"m4", sector:"phrases", en:"rule out", tr:"ihtimal dışı bırakmak", synonyms:["elemek"], exEn:"We cannot rule out a delay.", exTr:"Gecikmeyi dışlayamayız.", memo:"Resmi ifade." },
+      { id:"dl1", sector:"dialogues", en:"A: Licence and insurance, please. B: Here you are.", tr:"A: Ehliyet ve sigorta lütfen. B: Buyurun.", synonyms:["ehliyet kontrolu"], exEn:"A: Routine stop. B: My driving licence is here.", exTr:"A: Rutin kontrol. B: Ehliyetim burada.", memo:"Senaryo: Trafik çevirmesi." },
+      { id:"dl2", sector:"dialogues", en:"A: Are bills included? B: Only water is included.", tr:"A: Faturalar dahil mi? B: Sadece su dahil.", synonyms:["kira fatura"], exEn:"A: What about council tax? B: That is separate.", exTr:"A: Belediye vergisi? B: O ayrı.", memo:"Senaryo: Ev kiralama." },
+      { id:"dl3", sector:"dialogues", en:"A: Any allergies? B: No, just a sore throat.", tr:"A: Alerji var mı? B: Hayır, sadece boğaz ağrısı.", synonyms:["eczane doktor"], exEn:"A: Take this twice a day. B: Thank you.", exTr:"A: Günde iki kez al. B: Teşekkürler.", memo:"Senaryo: Sağlık/eczane." },
+      { id:"dl4", sector:"dialogues", en:"A: Proof of address? B: Here is my bank statement.", tr:"A: Adres belgesi? B: Banka ekstren burada.", synonyms:["banka islemi"], exEn:"A: Photo ID as well? B: Yes, my passport.", exTr:"A: Fotoğraflı kimlik de? B: Evet, pasaportum.", memo:"Senaryo: Banka hesabı." },
+      { id:"t1", sector:"traffic", en:"roundabout", tr:"döner kavşak", synonyms:["gobek"], exEn:"Take the second exit at the roundabout.", exTr:"Kavşaktan ikinci çıkıştan çık.", memo:"UK kavşak." },
+      { id:"ho1", sector:"housing", en:"flat", tr:"daire", synonyms:["apartment"], exEn:"Is council tax included in the flat rent?", exTr:"Daire kirasında belediye vergisi dahil mi?", memo:"UK kira notu." },
+      { id:"h1", sector:"health", en:"chemist", tr:"eczane", synonyms:["pharmacy"], exEn:"I have a digital prescription.", exTr:"Dijital reçetem var.", memo:"Eczane." },
+      { id:"fn1", sector:"finance", en:"direct debit", tr:"otomatik ödeme", synonyms:["standing order"], exEn:"Set up a direct debit for rent.", exTr:"Kira için otomatik ödeme kur.", memo:"Banka." }
+    ];
+
+    const CORE = [
+      ["the","belirli tanımlık",[]],["be","olmak",[]],["have","sahip olmak",[]],["do","yapmak",[]],["say","söylemek",[]],
+      ["go","gitmek",[]],["get","almak",["obtain"]],["make","yapmak",[]],["know","bilmek",[]],["think","düşünmek",[]],
+      ["take","almak",[]],["see","görmek",[]],["come","gelmek",[]],["want","istemek",[]],["look","bakmak",[]],
+      ["use","kullanmak",[]],["find","bulmak",[]],["give","vermek",[]],["tell","anlatmak",[]],["work","çalışmak",[]],
+      ["flat","daire",["apartment"]],["chemist","eczane",["pharmacy"]],["bill","fatura",["invoice"]],["rent","kira",[]],["fee","ücret",["charge"]]
+    ];
+
+    let words1000 = CORE.map(([en, tr, syn], i) => ({
+      id: "core_" + (i + 1), sector: "words1000", level: "a1", en, tr, synonyms: syn,
+      exEn: `Use "${en}" in a sentence.`, exTr: `"${en}" kelimesini cümlede kullan.`,
+      memo: `Dahili temel havuz • ${i + 1}/${CORE.length}`
+    }));
+
+    let ALL = [...sectorEntries, ...words1000];
+    const KEY = "okmen_pc_v6", DAY = 86400000;
+    let state = Object.assign({ xp:0, streak:1, srs:{}, wrongIds:[], seenIds:[] }, JSON.parse(localStorage.getItem(KEY) || "null") || {});
+    let dir="en-tr", mode="mcq", deck="a1", session=[], qIndex=0, showMemo=true, answered=false, isRetry=false, allowReplaySeen=false;
