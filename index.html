@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#0f172a">
   <title>Okmen Pc — EN ↔ TR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; background: #0f172a; color: #f8fafc; padding: 14px; }
@@ -52,6 +55,7 @@
     .hidden { display: none; }
     .backup-bar { display: flex; gap: 8px; margin-bottom: 8px; }
     .footer-note { font-size: 11.5px; color: #94a3b8; text-align: center; }
+    .mail-handwriting { font-family: "Caveat", "Brush Script MT", "Segoe Script", cursive; font-size: 21px; font-weight: 700; color: #facc15; text-decoration: none; letter-spacing: 0.4px; }
     .story-box { background: #0f172a; border: 1px solid #334155; padding: 14px; border-radius: 14px; line-height: 1.55; margin-bottom: 10px; }
     .story-speaker { color: #facc15; font-weight: 800; font-size: 12.5px; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px; }
     .story-en { font-size: 16px; color: #f8fafc; font-weight: 600; }
@@ -180,6 +184,9 @@
       <input type="file" id="import-file" accept=".json" class="hidden" onchange="importProgress(event)">
     </div>
     <div class="footer-note" id="pool-note">okmen pc • JSON havuzu kontrol ediliyor...</div>
+    <div class="footer-note" style="margin-top:6px;">
+      Sorun veya öneri için: <a class="mail-handwriting" href="mailto:okmenpc@gmail.com?subject=Okmen%20Pc%20Geri%20Bildirim">okmenpc@gmail.com</a>
+    </div>
   </div>
 
   <script>
@@ -431,94 +438,4 @@
     }
 
     function stepStory(dir) {
-      const s = stories[currentStoryIdx];
-      if (!s || !s.lines?.length) return;
-      storyLineIdx = Math.max(0, Math.min(s.lines.length - 1, storyLineIdx + dir));
-      saveStoryPosition();
-      renderStoryLine();
-      if (storyPlaying) {
-        clearTimeout(storyTimer);
-        if ("speechSynthesis" in window) speechSynthesis.cancel();
-        storyTimer = setTimeout(playCurrentStoryLine, 120);
-      }
-    }
-
-    function playCurrentStoryLine() {
-      if (!storyPlaying || !("speechSynthesis" in window)) return;
-      const s = stories[currentStoryIdx];
-      if (!s || !s.lines?.length) { stopStory(); return; }
-      if (storyLineIdx >= s.lines.length) {
-        if (storyLoop) { storyLineIdx = 0; }
-        else { stopStory(); document.getElementById("feedback").textContent = "Hikaye tamamlandı!"; return; }
-      }
-      if (!storyVoices.length) refreshStoryVoices();
-      renderStoryLine();
-      saveStoryPosition();
-
-      const line = s.lines[storyLineIdx];
-      const baseRate = Number(document.getElementById("story-rate")?.value) || 0.95;
-      const prof = getSpeakerProfile(line.speaker, baseRate);
-      const speakerName = line.speaker || "Narrator";
-      if (speakerName !== lastStorySpeaker) {
-        playCueTone();
-        lastStorySpeaker = speakerName;
-      }
-
-      const advance = () => {
-        if (!storyPlaying) return;
-        storyLineIdx++;
-        clearTimeout(storyTimer);
-        storyTimer = setTimeout(playCurrentStoryLine, prof.pauseMs);
-      };
-
-      const speakTrThenAdvance = () => {
-        if (!storyPlaying) return;
-        if (storyReadTr && line.tr) {
-          const uTr = new SpeechSynthesisUtterance(line.tr);
-          uTr.lang = "tr-TR";
-          uTr.rate = 1.05;
-          uTr.pitch = 1.0;
-          const vTr = pickVoiceForSpeaker(speakerName, "tr");
-          if (vTr) uTr.voice = vTr;
-          uTr.onend = advance;
-          uTr.onerror = advance;
-          speechSynthesis.speak(uTr);
-        } else {
-          advance();
-        }
-      };
-
-      const uEn = new SpeechSynthesisUtterance(line.en);
-      uEn.lang = "en-GB";
-      uEn.rate = prof.rate;
-      uEn.pitch = prof.pitch;
-      const vEn = pickVoiceForSpeaker(speakerName, "en");
-      if (vEn) uEn.voice = vEn;
-      uEn.onend = speakTrThenAdvance;
-      uEn.onerror = speakTrThenAdvance;
-      speechSynthesis.speak(uEn);
-    }
-
-    async function loadStories() {
-      try {
-        const res = await fetch("./stories.json", { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          const list = Array.isArray(data) ? data : (Array.isArray(data?.stories) ? data.stories : []);
-          if (list.length) stories = list;
-        }
-      } catch {}
-      restoreStoryPosition();
-      populateStorySelect();
-      if (mode === "story") renderStoryLine();
-    }
-
-    async function loadExternalWords(){ const notes = []; const makeWord = (w, i, prefix, defaultLevel, sourceTag) => { const en = stripTrailingNumbers(w.en || w.word || ""); const tr = stripTrailingNumbers(w.tr || ""); return { id: w.id || `${prefix}_${i + 1}`, sector: "words1000", level: String(w.level || defaultLevel).toLowerCase(), en, tr, synonyms: Array.isArray(w.synonyms) ? w.synonyms.map(stripTrailingNumbers).filter(Boolean) : [], exEn: stripTrailingNumbers(w.exEn || w.example || `I use "${en}" when speaking English every day.`), exTr: stripTrailingNumbers(w.exTr || `"${en}" kelimesini her gün İngilizce konuşurken kullanırım.`), memo: w.memo || `${sourceTag} • ${i + 1}` }; }; try { const res = await fetch("./words-1000.json", { cache: "no-store" }); if (res.ok) { const data = await res.json(); const rawList = Array.isArray(data) ? data : (Array.isArray(data?.words) ? data.words : []); if (rawList.length > 0) { words1000 = dedupeItems(rawList.map((w, i) => makeWord(w, i, "w", "a1", "words-1000")).filter(x => x.en && x.tr), x => `${norm(x.en)}::${norm(x.tr)}` ); notes.push(`words-1000 (${words1000.length})`); } } } catch {} try { const res = await fetch("./words-3000.json", { cache: "no-store" }); if (res.ok) { const data = await res.json(); const rawList = Array.isArray(data) ? data : (Array.isArray(data?.words) ? data.words : []); if (rawList.length > 0) { const merged = dedupeItems([...words1000, ...rawList.map((w, i) => makeWord(w, i, "w3", "b1", "words-3000")).filter(x => x.en && x.tr)], x => `${norm(x.en)}::${norm(x.tr)}` ); const added = merged.length - words1000.length; words1000 = merged; notes.push(`words-3000 (+${Math.max(0, added)})`); } } } catch {} try { const res = await fetch("./sectors.json", { cache: "no-store" }); if (res.ok) { const data = await res.json(); const rawEntries = Array.isArray(data) ? data : (Array.isArray(data?.entries) ? data.entries : []); if (rawEntries.length > 0) { const extra = rawEntries.map((e, i) => ({ id: e.id || `sec_${i + 1}`, sector: String(e.sector || "phrases").toLowerCase(), en: stripTrailingNumbers(e.en || e.word || ""), tr: stripTrailingNumbers(e.tr || ""), synonyms: Array.isArray(e.synonyms) ? e.synonyms.map(stripTrailingNumbers).filter(Boolean) : [], exEn: stripTrailingNumbers(e.exEn || e.example || ""), exTr: stripTrailingNumbers(e.exTr || ""), memo: e.memo || "sectors.json" })).filter(x => x.en && x.tr); const mergedSectors = dedupeItems([...sectorEntries, ...extra], x => `${x.sector}::${norm(x.en)}` ); const added = mergedSectors.length - sectorEntries.length; sectorEntries.length = 0; sectorEntries.push(...mergedSectors); notes.push(`sectors (+${Math.max(0, added)})`); } } } catch {} ALL = dedupeItems([...sectorEntries, ...words1000], x => `${x.sector}::${norm(x.en)}::${norm(x.tr)}` ); document.getElementById("pool-note").textContent = notes.length ? `okmen pc • Aktif: ${notes.join(" + ")} (Toplam ${ALL.length})` : `okmen pc • Dahili yedek havuz (${ALL.length} kayıt)`; buildSession(); }
-
-    populateStorySelect();
-    buildSession();
-    loadExternalWords();
-    loadStories();
-  </script>
-</body>
-</html>
+      const s = stories
