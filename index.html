@@ -625,7 +625,7 @@ body.light-mode{background:radial-gradient(circle at 10% 0%,#d8f3ff,transparent 
       document.getElementById('daily-en').textContent = item[1];
       document.getElementById('daily-tr').textContent = item[2];
       document.getElementById('daily-example').textContent = item[3] + ' — ' + item[4];
-      document.getElementById('daily-tag').textContent = 'GÜNLÜK KONUŞMA · ' + item[5].toUpperCase();
+      document.getElementById('daily-tag').textContent = 'GÜNLÜK KONUŞMA · ' + String(item[5] || item[0] || 'Günlük hayat').toUpperCase();
     }
     function nextDailyPhrase() { dailyPhraseIndex = (dailyPhraseIndex + 1) % EVERYDAY.length; renderDailyPhrase(); }
     function speakDaily(rate) { const item = EVERYDAY[dailyPhraseIndex % EVERYDAY.length]; if (!('speechSynthesis' in window)) { alert('Tarayıcın sesli okumayı desteklemiyor.'); return; } speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(item[1] + '. ' + item[3]); u.lang = 'en-GB'; u.rate = rate; speechSynthesis.speak(u); }
