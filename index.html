@@ -146,7 +146,7 @@ body.light-mode{background:radial-gradient(circle at 10% 0%,#d8f3ff,transparent 
 .extra-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}.extra-panel{background:var(--panel,rgba(15,30,49,.92));border:1px solid var(--line,#29445f);border-radius:20px;padding:18px;min-width:0}.extra-panel h2{margin:0 0 8px;font-size:1.15rem}.muted{color:var(--muted,#9fb1c7);font-size:.9rem}.word-picture-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.picture-word{border:1px solid var(--line,#29445f);border-radius:15px;padding:12px;text-align:center;background:rgba(125,160,190,.07);cursor:pointer;color:inherit;min-width:0}.picture-word:hover,.picture-word:focus{transform:translateY(-2px);border-color:#38bdf8}.picture-word .pic{font-size:2.6rem;display:block;margin-bottom:5px}.picture-word strong,.picture-word span{display:block;overflow-wrap:anywhere}.picture-word span{font-size:.85rem;color:var(--muted,#9fb1c7)}.metric-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.metric{flex:1;min-width:90px;padding:12px;border-radius:13px;background:rgba(56,189,248,.09);border:1px solid var(--line,#29445f)}.metric strong{font-size:1.35rem;display:block}.meter{height:9px;background:rgba(148,163,184,.18);border-radius:99px;overflow:hidden;margin:8px 0}.meter i{height:100%;display:block;width:0;background:linear-gradient(90deg,#38bdf8,#a78bfa);transition:width .25s}.badge-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.award{padding:9px 11px;border-radius:12px;border:1px solid var(--line,#29445f);font-size:.86rem;opacity:.42}.award.earned{opacity:1;background:rgba(250,204,21,.12);border-color:#eab308}.plan-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:12px}.plan-day{border:1px solid var(--line,#29445f);border-radius:10px;padding:9px 5px;background:transparent;color:inherit;cursor:pointer;font-size:.82rem}.plan-day.done{background:rgba(34,197,94,.12);border-color:#22c55e}.plan-day.today{outline:2px solid #38bdf8}.dialogue-line{padding:10px 12px;border-radius:12px;margin:8px 0;background:rgba(125,160,190,.08)}.dialogue-line b{display:block;margin-bottom:3px}.listen-answer{padding:10px;border-radius:12px;border:1px solid var(--line,#29445f);margin:7px 0;cursor:pointer;background:transparent;color:inherit;width:100%;text-align:left}.listen-answer:hover{border-color:#38bdf8}.small-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.small-actions button,.extra-panel button,.extra-panel select{border:1px solid var(--line,#29445f);border-radius:10px;padding:9px 12px;background:rgba(56,189,248,.1);color:inherit;cursor:pointer;max-width:100%}.extra-panel input,.extra-panel select{width:100%;padding:10px;border-radius:10px;background:rgba(125,160,190,.08);color:inherit;border:1px solid var(--line,#29445f);margin:6px 0}.extra-status{min-height:1.5em;margin-top:8px;color:#86efac}.install-tip{font-size:.84rem;margin-top:8px}
 @media(max-width:720px){.extra-grid{grid-template-columns:1fr}.word-picture-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.plan-list{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
-  </style>
+  .feature-action{font:inherit;color:inherit;text-align:left;width:100%;cursor:pointer;border:1px solid transparent;background:rgba(255,255,255,.025)}.feature-action:hover,.feature-action:focus-visible{border-color:var(--accent,#38bdf8);transform:translateY(-2px);outline:none}.feature-action:focus-visible{box-shadow:0 0 0 3px rgba(56,189,248,.28)}</style>
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#0b1220">
   <meta name="mobile-web-app-capable" content="yes">
@@ -183,10 +183,10 @@ body.light-mode{background:radial-gradient(circle at 10% 0%,#d8f3ff,transparent 
       </div>
     </section>
     <section class="feature-grid" aria-label="Öğrenme özellikleri">
-      <div class="feature"><span class="emoji">🗣️</span><strong>Konuşma pratiği</strong><span>Gerçek hayatta kullanabileceğin kısa kalıplar.</span></div>
-      <div class="feature"><span class="emoji">🎧</span><strong>Dinle ve tekrar et</strong><span>İngiliz İngilizcesi sesi ve yavaş dinleme.</span></div>
-      <div class="feature"><span class="emoji">🧠</span><strong>Akıllı tekrar</strong><span>Zorlandığın kelimeleri yeniden çalış.</span></div>
-      <div class="feature"><span class="emoji">🇬🇧</span><strong>UK günlük hayatı</strong><span>Ulaşım, alışveriş, iş ve ev senaryoları.</span></div>
+      <button type="button" class="feature feature-action" onclick="openFeature('speak')" data-feature-action="speak" aria-label="Konuşma pratiğini başlat"><span class="emoji">🗣️</span><strong>Konuşma pratiği</strong><span>Gerçek hayatta kullanabileceğin kısa kalıplar.</span></button>
+      <button type="button" class="feature feature-action" onclick="openFeature('listen')" data-feature-action="listen" aria-label="Dinle ve tekrar et pratiğini başlat"><span class="emoji">🎧</span><strong>Dinle ve tekrar et</strong><span>İngiliz İngilizcesi sesi ve yavaş dinleme.</span></button>
+      <button type="button" class="feature feature-action" onclick="openFeature('retry')" data-feature-action="retry" aria-label="Akıllı tekrarı başlat"><span class="emoji">🧠</span><strong>Akıllı tekrar</strong><span>Zorlandığın kelimeleri yeniden çalış.</span></button>
+      <button type="button" class="feature feature-action" onclick="openFeature('uk')" data-feature-action="uk" aria-label="İngiltere günlük hayatı pratiğini başlat"><span class="emoji">🇬🇧</span><strong>UK günlük hayatı</strong><span>Ulaşım, alışveriş, iş ve ev senaryoları.</span></button>
     </section>
     <section class="tool-panel" aria-label="Kelime arama">
       <div class="panel-heading"><h2>🔎 Hızlı kelime ve kalıp arama</h2><small>İngilizce veya Türkçe yaz</small></div>
@@ -387,6 +387,64 @@ body.light-mode{background:radial-gradient(circle at 10% 0%,#d8f3ff,transparent 
     </div>
   </div>
   <script>
+    // Erken hata bildirimi: bir JavaScript hatası olursa sayfa sessizce kalmasın.
+    window.addEventListener('error', function (event) {
+      let box = document.getElementById('runtime-error-banner');
+      if (!box) {
+        box = document.createElement('div');
+        box.id = 'runtime-error-banner';
+        box.style.cssText = 'position:fixed;z-index:999999;left:12px;right:12px;bottom:12px;background:#7f1d1d;color:white;padding:12px 16px;border-radius:10px;font:14px/1.4 system-ui;box-shadow:0 4px 24px #0008';
+        document.body.appendChild(box);
+      }
+      box.textContent = 'Uygulama hatası: ' + (event.message || 'Bilinmeyen JavaScript hatası') + ' — Sayfayı yenileyin; sorun sürerse bu mesajı gönderin.';
+    });
+
+    // Bazı ortamlarda inline onclick olayları engellenebilir. Bu dinleyici,
+    // butonların onclick tanımlarını güvenli bir işlev eşlemesiyle çalıştırır.
+    document.addEventListener('click', function (event) {
+      const el = event.target && event.target.closest ? event.target.closest('button,[role="button"]') : null;
+      if (!el) return;
+      const inline = el.getAttribute('onclick');
+      const feature = el.getAttribute('data-feature-action');
+      try {
+        if (feature && typeof window.openFeature === 'function') {
+          event.preventDefault(); event.stopImmediatePropagation();
+          window.openFeature(feature); return;
+        }
+        if (!inline) return;
+        // Inline olayın çalışmasını durdurup aynı işi global fonksiyon üzerinden yap.
+        const call = inline.trim().match(/^([A-Za-z_$][\w$]*)\s*\((.*)\)\s*;?$/s);
+        if (call && typeof window[call[1]] === 'function') {
+          const raw = call[2].trim();
+          const args = [];
+          if (raw) {
+            const parts = raw.match(/'(?:\\.|[^'])*'|"(?:\\.|[^"])*"|true|false|null|-?\d+(?:\.\d+)?/g) || [];
+            for (const part of parts) {
+              if (part[0] === "'" || part[0] === '"') args.push(part.slice(1, -1).replace(/\\(['"\\])/g, '$1'));
+              else if (part === 'true') args.push(true);
+              else if (part === 'false') args.push(false);
+              else if (part === 'null') args.push(null);
+              else args.push(Number(part));
+            }
+          }
+          event.preventDefault(); event.stopImmediatePropagation();
+          window[call[1]](...args); return;
+        }
+        if (/^document\.getElementById\(['"]import-file['"]\)\.click\(\)$/.test(inline.trim())) {
+          event.preventDefault(); event.stopImmediatePropagation();
+          document.getElementById('import-file')?.click();
+        }
+      } catch (err) {
+        console.error('Buton işlemi başarısız:', err);
+        let box = document.getElementById('runtime-error-banner');
+        if (!box) {
+          box = document.createElement('div'); box.id = 'runtime-error-banner';
+          box.style.cssText = 'position:fixed;z-index:999999;left:12px;right:12px;bottom:12px;background:#7f1d1d;color:white;padding:12px 16px;border-radius:10px;font:14px/1.4 system-ui';
+          document.body.appendChild(box);
+        }
+        box.textContent = 'Buton çalıştırılamadı: ' + (err.message || err);
+      }
+    }, true);
     const SECTOR_LABELS = { a1:"A1 Temel", a2:"A2 Seviye", b1:"B1 Orta", b2:"B2 Üst-Orta", phrases:"Kalıplar", words1000:"1000 Kelime", dialogues:"Senaryo", traffic:"Trafik", housing:"Konut", health:"Sağlık", finance:"Banka", story:"Hikaye" };
     function stripTrailingNumbers(str) {
       return String(str || "")
@@ -522,7 +580,7 @@ body.light-mode{background:radial-gradient(circle at 10% 0%,#d8f3ff,transparent 
     function renderExhaustedDeck(){ document.getElementById("prompt-word").textContent = "Bu destedeki tüm kartlar görüldü"; document.getElementById("hint-sub").textContent = "Otomatik tekrar kapalı. İstersen başka seviyeye geç veya bu desteyi sıfırla."; document.getElementById("mcq-options").innerHTML = ""; document.getElementById("next-btn").classList.add("hidden"); document.getElementById("repeat-deck-btn").classList.remove("hidden"); document.getElementById("feedback").textContent = ""; }
     function buildSession(retry=null){ isRetry = Array.isArray(retry) && retry.length > 0; const seenSet = new Set(state.seenIds || []); let pool = isRetry ? ALL.filter(x => retry.includes(x.id)) : getDeckPool(deck); if (!isRetry && deck !== "weak" && !allowReplaySeen) { pool = pool.filter(x => !seenSet.has(x.id)); } if (!pool.length) { session = []; qIndex = 0; renderExhaustedDeck(); return; } session = shuffle(pool).slice(0, 10); qIndex = 0; allowReplaySeen = false; renderQuestion(); }
     function changeDeck(){ deck = document.getElementById("deck-select").value; buildSession(); }
-    function startRetrySession(){ if (state.wrongIds.length) buildSession(state.wrongIds.slice(0, 10)); }
+    function startRetrySession(){ if (state.wrongIds.length) { buildSession(state.wrongIds.slice(0, 10)); } else { deck='a1'; const sel=document.getElementById('deck-select'); if(sel)sel.value='a1'; allowReplaySeen=true; buildSession(); const fb=document.getElementById('feedback'); if(fb)fb.textContent='Henüz zorlandığın kart yok. Başlangıç kartlarıyla tekrar çalışabilirsin.'; } }
     function toggleDir(){ dir = dir === "en-tr" ? "tr-en" : "en-tr"; document.getElementById("dir-btn").textContent = dir === "en-tr" ? "EN → TR" : "TR → EN"; renderQuestion(); }
     function setMode(m){if (mode === "story" && m !== "story") stopStory(); mode = m; ["mcq","type","speak","dict","build","story"].forEach(k => {document.getElementById("mode-"+k).classList.toggle("active", k===m); const view = document.getElementById("view-"+k); if (view) view.classList.toggle("hidden", k!==m); }); const isStory = m === "story"; document.getElementById("quiz-chrome").classList.toggle("hidden", isStory); document.getElementById("deck-controls").classList.toggle("hidden", isStory); if (isStory) {document.getElementById("feedback").textContent = ""; document.getElementById("next-btn").classList.add("hidden"); document.getElementById("repeat-deck-btn").classList.add("hidden"); renderStoryLine(); } else {renderQuestion(); if (m === "build" && session.length) speakPrompt(0.85); } }
     function toggleMemo(){ showMemo = !showMemo; document.getElementById("memo-box").classList.toggle("hidden", !showMemo); }
@@ -629,6 +687,14 @@ body.light-mode{background:radial-gradient(circle at 10% 0%,#d8f3ff,transparent 
       if(e.key.toLowerCase()==="n"&&!document.getElementById("next-btn")?.classList.contains("hidden"))nextQuestion();
     });
 
+    function openFeature(which){
+      try{
+        if(which==='speak'){quickDeck('a1');setMode('speak');document.querySelector('.card')?.scrollIntoView({behavior:'smooth',block:'start'});}
+        else if(which==='listen'){quickDeck('a1');setMode('dict');document.querySelector('.card')?.scrollIntoView({behavior:'smooth',block:'start'});speakPrompt(.85);}
+        else if(which==='retry'){if(state.wrongIds && state.wrongIds.length){startRetrySession();}else{quickDeck('a1');setMode('mcq');}document.querySelector('.card')?.scrollIntoView({behavior:'smooth',block:'start'});}
+        else if(which==='uk'){quickDeck('dialogues');setMode('mcq');document.querySelector('.card')?.scrollIntoView({behavior:'smooth',block:'start'});}
+      }catch(err){const fb=document.getElementById('feedback');if(fb)fb.textContent='Bu bölüm başlatılamadı. Sayfayı yenileyip tekrar dene.';console.error(err);}
+    }
     // ===== FULL LEARNING FEATURES: plan, visual vocabulary, role-play, listening, badges =====
     const PIC_WORDS=[
       {e:'🍎',en:'apple',tr:'elma',ex:'I would like an apple, please.'},{e:'🚌',en:'bus',tr:'otobüs',ex:'When does the next bus arrive?'},{e:'🏠',en:'house',tr:'ev',ex:'I live in a small house.'},{e:'☕',en:'coffee',tr:'kahve',ex:'Could I have a coffee, please?'},{e:'🚆',en:'train',tr:'tren',ex:'Where is the train station?'},{e:'💷',en:'money',tr:'para',ex:'How much money do I need?'},{e:'🛒',en:'shopping',tr:'alışveriş',ex:'I am going shopping today.'},{e:'🩺',en:'doctor',tr:'doktor',ex:'I need to see a doctor.'},{e:'💊',en:'medicine',tr:'ilaç',ex:'How often should I take this medicine?'},{e:'🔑',en:'key',tr:'anahtar',ex:'I cannot find my keys.'},{e:'📱',en:'phone',tr:'telefon',ex:'Could you call me back?'},{e:'🌧️',en:'rain',tr:'yağmur',ex:'It might rain this afternoon.'},{e:'🍞',en:'bread',tr:'ekmek',ex:'Could I have a loaf of bread?'},{e:'🧥',en:'coat',tr:'mont',ex:'Do you have this coat in a larger size?'},{e:'🚲',en:'bicycle',tr:'bisiklet',ex:'I ride my bicycle to work.'},{e:'🧾',en:'bill',tr:'fatura / hesap',ex:'Could I have the bill, please?'},{e:'🕒',en:'time',tr:'zaman / saat',ex:'What time does the shop close?'},{e:'💼',en:'job',tr:'iş',ex:'I am looking for a job.'},{e:'🧹',en:'clean',tr:'temizlemek',ex:'I need to clean the kitchen.'},{e:'🐟',en:'fish',tr:'balık',ex:'I like to eat fish.'},{e:'🥛',en:'milk',tr:'süt',ex:'Would you like milk in your tea?'},{e:'🧍',en:'queue',tr:'sıra',ex:'Is this the queue for the till?'},{e:'🏥',en:'hospital',tr:'hastane',ex:'Where is the nearest hospital?'},{e:'📅',en:'appointment',tr:'randevu',ex:'I have an appointment tomorrow.'}
@@ -664,7 +730,10 @@ body.light-mode{background:radial-gradient(circle at 10% 0%,#d8f3ff,transparent 
     const _countDailyExtended=countDaily;countDaily=function(){_countDailyExtended();renderDashboard()};
 
     // Inline HTML controls call these handlers directly; explicitly expose them for reliable GitHub Pages use.
-    Object.assign(window,{quickSpeak,startDailyPractice,startDailyChallenge,checkScenario,speakScenario,toggleScenarioAnswer,renderScenario,playListening,newListening,speakPronunciation,startPronunciation,nextPronunciation,shufflePictureWords,startPlanDay,markPlanDay});
+    Object.assign(window,{openFeature,quickSpeak,startDailyPractice,startDailyChallenge,checkScenario,speakScenario,toggleScenarioAnswer,renderScenario,playListening,newListening,speakPronunciation,startPronunciation,nextPronunciation,shufflePictureWords,startPlanDay,markPlanDay});
+    // Bind feature cards directly as well as through inline handlers, so they remain clickable after deployment.
+    document.querySelectorAll('[data-feature-action]').forEach(el=>el.addEventListener('click',()=>openFeature(el.dataset.featureAction)));
+    document.querySelectorAll('.feature-action').forEach(el=>{el.style.cursor='pointer';el.setAttribute('role','button');el.setAttribute('tabindex','0');el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click();}})});
     restoreTheme(); updateDaily(); renderDashboard();
 
   </script>
