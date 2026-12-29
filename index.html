@@ -392,65 +392,106 @@
     function exportProgress(){ const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" })); a.download = "okmen-pc-yedek.json"; a.click(); }
     function importProgress(e){ const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const p = JSON.parse(r.result); if (typeof p.xp === "number") { state = p; save(); buildSession(); alert("Yedek yüklendi."); } } catch { alert("Geçersiz dosya."); } }; r.readAsText(f); }
 
+    function dedupeItems(items, keyFn) {
+      const map = new Map();
+      for (const item of items) {
+        const key = keyFn(item);
+        if (!key) continue;
+        if (!map.has(key)) {
+          map.set(key, item);
+        } else {
+          const prev = map.get(key);
+          prev.synonyms = [...new Set([...(prev.synonyms || []), ...(item.synonyms || [])])];
+        }
+      }
+      return [...map.values()];
+    }
+
     async function loadExternalWords(){
       const notes = [];
+      const makeWord = (w, i, prefix, defaultLevel, sourceTag) => {
+        const en = stripTrailingNumbers(w.en || w.word || "");
+        const tr = stripTrailingNumbers(w.tr || "");
+        return {
+          id: w.id || `${prefix}_${i + 1}`,
+          sector: "words1000",
+          level: String(w.level || defaultLevel).toLowerCase(),
+          en,
+          tr,
+          synonyms: Array.isArray(w.synonyms) ? w.synonyms.map(stripTrailingNumbers).filter(Boolean) : [],
+          exEn: stripTrailingNumbers(w.exEn || w.example || `Use "${en}" in daily English.`),
+          exTr: stripTrailingNumbers(w.exTr || `"${en}" kelimesini günlük İngilizcede kullan.`),
+          memo: w.memo || `${sourceTag} • ${i + 1}`
+        };
+      };
+
       try {
         const res = await fetch("./words-1000.json", { cache: "no-store" });
         if (res.ok) {
           const data = await res.json();
           const rawList = Array.isArray(data) ? data : (Array.isArray(data?.words) ? data.words : []);
           if (rawList.length > 0) {
-            words1000 = rawList.map((w, i) => {
-              const en = stripTrailingNumbers(w.en || w.word || "");
-              const tr = stripTrailingNumbers(w.tr || "");
-              return { id: w.id || ("w" + (i + 1)), sector: "words1000", level: String(w.level || "a1").toLowerCase(), en, tr, synonyms: Array.isArray(w.synonyms) ? w.synonyms.map(stripTrailingNumbers) : [], exEn: stripTrailingNumbers(w.exEn || w.example || `Use "${en}" in daily English.`), exTr: stripTrailingNumbers(w.exTr || `"${en}" kelimesini günlük İngilizcede kullan.`), memo: w.memo || `words-1000 • ${i + 1}/${rawList.length}` };
-            }).filter(x => x.en && x.tr);
+            words1000 = dedupeItems(
+              rawList.map((w, i) => makeWord(w, i, "w", "a1", "words-1000")).filter(x => x.en && x.tr),
+              x => `${norm(x.en)}::${norm(x.tr)}`
+            );
             notes.push(`words-1000 (${words1000.length})`);
           }
         }
       } catch {}
+
       try {
         const res = await fetch("./words-3000.json", { cache: "no-store" });
         if (res.ok) {
           const data = await res.json();
           const rawList = Array.isArray(data) ? data : (Array.isArray(data?.words) ? data.words : []);
           if (rawList.length > 0) {
-            const existingIds = new Set(words1000.map(x => x.id));
-            const extraWords = rawList.map((w, i) => {
-              const en = stripTrailingNumbers(w.en || w.word || "");
-              const tr = stripTrailingNumbers(w.tr || "");
-              const id = w.id || ("w3_" + (i + 1));
-              return { id, sector: "words1000", level: String(w.level || "b1").toLowerCase(), en, tr, synonyms: Array.isArray(w.synonyms) ? w.synonyms.map(stripTrailingNumbers) : [], exEn: stripTrailingNumbers(w.exEn || w.example || `Use "${en}" in daily English.`), exTr: stripTrailingNumbers(w.exTr || `"${en}" kelimesini günlük İngilizcede kullan.`), memo: w.memo || `words-3000 • ${i + 1}/${rawList.length}` };
-            }).filter(x => x.en && x.tr && !existingIds.has(x.id));
-            words1000 = [...words1000, ...extraWords];
-            notes.push(`words-3000 (+${extraWords.length})`);
+            const merged = dedupeItems(
+              [...words1000, ...rawList.map((w, i) => makeWord(w, i, "w3", "b1", "words-3000")).filter(x => x.en && x.tr)],
+              x => `${norm(x.en)}::${norm(x.tr)}`
+            );
+            const added = merged.length - words1000.length;
+            words1000 = merged;
+            notes.push(`words-3000 (+${Math.max(0, added)})`);
           }
         }
       } catch {}
+
       try {
         const res = await fetch("./sectors.json", { cache: "no-store" });
         if (res.ok) {
           const data = await res.json();
           const rawEntries = Array.isArray(data) ? data : (Array.isArray(data?.entries) ? data.entries : []);
           if (rawEntries.length > 0) {
-            const existingIds = new Set(sectorEntries.map(x => x.id));
-            const extraSectors = rawEntries.map((e, i) => ({
-              id: e.id || ("sec_" + (i + 1)),
+            const extra = rawEntries.map((e, i) => ({
+              id: e.id || `sec_${i + 1}`,
               sector: String(e.sector || "phrases").toLowerCase(),
               en: stripTrailingNumbers(e.en || e.word || ""),
               tr: stripTrailingNumbers(e.tr || ""),
-              synonyms: Array.isArray(e.synonyms) ? e.synonyms.map(stripTrailingNumbers) : [],
+              synonyms: Array.isArray(e.synonyms) ? e.synonyms.map(stripTrailingNumbers).filter(Boolean) : [],
               exEn: stripTrailingNumbers(e.exEn || e.example || ""),
               exTr: stripTrailingNumbers(e.exTr || ""),
               memo: e.memo || "sectors.json"
-            })).filter(x => x.en && x.tr && !existingIds.has(x.id));
-            sectorEntries.push(...extraSectors);
-            notes.push(`sectors (+${extraSectors.length})`);
+            })).filter(x => x.en && x.tr);
+            const mergedSectors = dedupeItems(
+              [...sectorEntries, ...extra],
+              x => `${x.sector}::${norm(x.en)}`
+            );
+            const added = mergedSectors.length - sectorEntries.length;
+            sectorEntries.length = 0;
+            sectorEntries.push(...mergedSectors);
+            notes.push(`sectors (+${Math.max(0, added)})`);
           }
         }
       } catch {}
-      ALL = [...sectorEntries, ...words1000];
-      document.getElementById("pool-note").textContent = notes.length ? `okmen pc • Aktif: ${notes.join(" + ")} (Toplam ${ALL.length})` : `okmen pc • Dahili yedek havuz (${ALL.length} kayıt)`;
+
+      ALL = dedupeItems(
+        [...sectorEntries, ...words1000],
+        x => `${x.sector}::${norm(x.en)}::${norm(x.tr)}`
+      );
+      document.getElementById("pool-note").textContent = notes.length
+        ? `okmen pc • Aktif: ${notes.join(" + ")} (Toplam ${ALL.length})`
+        : `okmen pc • Dahili yedek havuz (${ALL.length} kayıt)`;
       buildSession();
     }
     buildSession();
