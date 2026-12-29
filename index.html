@@ -215,7 +215,7 @@
   </div>
 
   <script>
-    const KEY = "okmen_pc_v8";
+    const KEY = "okmen_pc_v9";
     const SURVIVAL_ITEMS = [
       { id: "s1", sector: "survival", icon: "⏱️", en: "Give me a sec.", tr: "Bir saniye.", memo: "Süre kazanma" },
       { id: "s2", sector: "survival", icon: "🔁", en: "Say that again?", tr: "Bir daha söyler misin?", memo: "Halk arası tekrar" },
@@ -383,7 +383,7 @@
       choices.forEach(o => {
         const b = document.createElement("button");
         b.type = "button"; b.className = "opt";
-        b.textContent = `${o.icon || "📘"} ${dir === "en-tr" ? o.tr : o.en}`;
+        b.textContent = dir === "en-tr" ? o.tr : o.en;
         b.onclick = () => { if (!answered) finish(o.id === item.id, item, b); };
         box.appendChild(b);
       });
@@ -449,7 +449,7 @@
         return;
       }
       const it = currentItem();
-      document.getElementById("story-line-box").innerHTML = `<strong>${it.icon || "📘"} ${it.en}</strong><div class="muted">${it.tr}</div>`;
+      document.getElementById("story-line-box").innerHTML = `<strong>${it.en}</strong><div class="muted">${it.tr}</div>`;
     }
     function stepStory(d) {
       if (STORIES.length) storyIndex = Math.max(0, Math.min(STORIES[0].lines.length - 1, storyIndex + d));
@@ -498,13 +498,13 @@
       const pool = ALL_ITEMS.filter(x => x.sector === "survival");
       const list = pool.length ? pool : ALL_ITEMS;
       const d = list[new Date().getDate() % list.length] || BASE_ITEMS[0];
-      document.getElementById("daily-en").textContent = `${d.icon || "📘"} ${d.en}`;
+      document.getElementById("daily-en").textContent = d.en;
       document.getElementById("daily-tr").textContent = d.tr;
       document.getElementById("daily-tr").classList.add("hidden");
     }
     function showDailyAnswer() { document.getElementById("daily-tr").classList.remove("hidden"); }
     function startDailyPractice() {
-      const raw = document.getElementById("daily-en").textContent.replace(/^[^\s]+\s/, "");
+      const raw = document.getElementById("daily-en").textContent.trim();
       const found = ALL_ITEMS.find(x => x.en === raw) || ALL_ITEMS[0];
       session = [found, ...ALL_ITEMS.filter(x => x.id !== found.id).slice(0, 9)];
       qIndex = 0; setMode("mcq");
@@ -516,7 +516,7 @@
       if (!q) { box.innerHTML = ""; return; }
       const hits = ALL_ITEMS.filter(x => norm(x.en).includes(q) || norm(x.tr).includes(q)).slice(0, 5);
       box.innerHTML = hits.length
-        ? hits.map(h => `<div class="list-item"><span>${h.icon || "📘"} <strong>${h.en}</strong> — ${h.tr}</span><button type="button" onclick="quickSpeak('${h.en.replace(/'/g, "\\'")}')">🔊</button></div>`).join("")
+        ? hits.map(h => `<div class="list-item"><span><strong>${h.en}</strong> — ${h.tr}</span><button type="button" onclick="quickSpeak('${h.en.replace(/'/g, "\\'")}')">🔊</button></div>`).join("")
         : `<div class="muted" style="margin-top:6px;">Sonuç bulunamadı.</div>`;
     }
     function clearSearch() { document.getElementById("search-input").value = ""; renderSearch(); }
