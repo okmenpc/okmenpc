@@ -1,0 +1,11 @@
+{
+  "name": "Okmen Pc — Günlük İngilizce",
+  "short_name": "Okmen English",
+  "description": "İngilizce-Türkçe günlük kelime, dinleme ve konuşma pratiği",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "icons": []
+}
