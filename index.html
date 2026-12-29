@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0f172a">
-  <title>Okmen Pc — Görselli Kart &amp; Rol-Play</title>
+  <title>Okmen Pc — Görselli Kart, Rol-Play &amp; Sokak Kalıpları</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: #0f172a; color: #f8fafc; padding: 14px; }
@@ -61,6 +61,7 @@
         <div class="controls" id="deck-controls">
           <select id="deck-select" onchange="changeDeck()">
             <option value="all">Tümü</option>
+            <option value="survival">🆘 Sokak / Hayatta Kalma</option>
             <option value="a1">A1 Temel</option>
             <option value="a2">A2 Günlük</option>
             <option value="phrases">Kalıplar</option>
@@ -75,6 +76,7 @@
           <button type="button" class="active" id="dir-btn" onclick="toggleDir()">EN → TR</button>
           <button type="button" id="retry-btn" onclick="startRetrySession()">Telafi (0)</button>
           <button type="button" onclick="startDailyChallenge()">🎯 Günlük Görev</button>
+          <button type="button" onclick="startSurvivalMode()">🆘 Sokak Modu</button>
         </div>
 
         <div class="controls" style="margin-top:8px;">
@@ -86,17 +88,17 @@
           <button type="button" id="mode-story" onclick="setMode('story')">6. Hikaye</button>
           <button type="button" id="mode-roleplay" onclick="setMode('roleplay')">7. Rol-Play</button>
         </div>
-        <div class="muted" id="data-status" style="margin-top:8px;">Görselli kart havuzu hazır.</div>
+        <div class="muted" id="data-status" style="margin-top:8px;">Görselli kart ve sokak kalıpları havuzu hazır.</div>
       </div>
 
       <div class="card">
         <div id="quiz-chrome">
           <div class="row" style="justify-content:space-between;font-size:12px;">
             <span id="q-counter">Oturum 1 / 10</span>
-            <span id="sector-badge">A1 TEMEL</span>
+            <span id="sector-badge">SURVIVAL</span>
           </div>
           <div class="visual-card">
-            <div class="visual-icon" id="card-icon">💳</div>
+            <div class="visual-icon" id="card-icon">⏱️</div>
             <img id="card-img" class="visual-img hidden" alt="Kart görseli">
             <div class="word" id="prompt-word"></div>
           </div>
@@ -199,6 +201,7 @@
     <section class="panel">
       <strong>⚡ Hızlı Desteler</strong>
       <div class="row" style="margin-top:8px;">
+        <button type="button" class="active" onclick="quickDeck('survival')">🆘 Sokak (60)</button>
         <button type="button" onclick="quickDeck('a1')">A1 Temel</button>
         <button type="button" onclick="quickDeck('phrases')">Kalıplar</button>
         <button type="button" onclick="quickDeck('traffic')">Trafik</button>
@@ -217,7 +220,81 @@
   </div>
 
   <script>
-    const KEY = "okmen_pc_v7";
+    const KEY = "okmen_pc_v8";
+    const SURVIVAL_ITEMS = [
+      // Anlama & süre kazanma (1-10)
+      { id: "s1", sector: "survival", icon: "⏱️", en: "Give me a sec.", tr: "Bir saniye.", memo: "Süre kazanma" },
+      { id: "s2", sector: "survival", icon: "🔁", en: "Say that again?", tr: "Bir daha söyler misin?", memo: "Halk arası tekrar" },
+      { id: "s3", sector: "survival", icon: "🐢", en: "Bit slower, please.", tr: "Biraz daha yavaş lütfen.", memo: "Hız isteme" },
+      { id: "s4", sector: "survival", icon: "🤷", en: "Not sure yet.", tr: "Henüz emin değilim.", memo: "Kararsızlık" },
+      { id: "s5", sector: "survival", icon: "❓", en: "What’s that mean?", tr: "O ne demek?", memo: "Kelime sorma" },
+      { id: "s6", sector: "survival", icon: "🧠", en: "Lost my train of thought.", tr: "Aklımın ucu kaçtı.", memo: "Konuyu unutunca" },
+      { id: "s7", sector: "survival", icon: "👀", en: "I’m with you.", tr: "Anladım / seni takip ediyorum.", memo: "Onay" },
+      { id: "s8", sector: "survival", icon: "✋", en: "Hold on a second.", tr: "Bir saniye bekle.", memo: "Bekletme" },
+      { id: "s9", sector: "survival", icon: "📵", en: "Bad signal here.", tr: "Burada hat çekmiyor.", memo: "Telefon" },
+      { id: "s10", sector: "survival", icon: "💬", en: "In plain English?", tr: "Açıkçası / sade dille?", memo: "Netleştirme" },
+
+      // Kasa, market, sipariş (11-20)
+      { id: "s11", sector: "survival", icon: "💳", en: "Card is fine.", tr: "Kart olur.", memo: "Kasada" },
+      { id: "s12", sector: "survival", icon: "🪙", en: "Keep the change.", tr: "Üstü kalsın.", memo: "Ödeme" },
+      { id: "s13", sector: "survival", icon: "👀", en: "Just looking.", tr: "Sadece bakıyorum.", memo: "Mağazada" },
+      { id: "s14", sector: "survival", icon: "🛍️", en: "Bag for life?", tr: "Kalıcı poşet ister misin?", memo: "UK market" },
+      { id: "s15", sector: "survival", icon: "🧾", en: "Receipt in the bag.", tr: "Fiş poşetin içinde.", memo: "Kasa" },
+      { id: "s16", sector: "survival", icon: "☕", en: "Takeaway, please.", tr: "Paket olsun lütfen.", memo: "Kafe" },
+      { id: "s17", sector: "survival", icon: "🥛", en: "Oat milk, ta.", tr: "Yulaf sütlü olsun, sağ ol.", memo: "UK 'ta' = thanks" },
+      { id: "s18", sector: "survival", icon: "🏷️", en: "Any discount on this?", tr: "Bunda indirim var mı?", memo: "Pazarlık/fiyat" },
+      { id: "s19", sector: "survival", icon: "🚫", en: "Wrong price on the shelf.", tr: "Raftaki fiyat yanlış.", memo: "İtiraz" },
+      { id: "s20", sector: "survival", icon: "🧺", en: "Tap and go.", tr: "Temassız çek.", memo: "Kart" },
+
+      // Ulaşım, yön, sokak (21-30)
+      { id: "s21", sector: "survival", icon: "🚌", en: "Does this stop here?", tr: "Burada duruyor mu?", memo: "Otobüste" },
+      { id: "s22", sector: "survival", icon: "🎟️", en: "Single to town, please.", tr: "Merkeze tek yön lütfen.", memo: "Bilet" },
+      { id: "s23", sector: "survival", icon: "➡️", en: "Right next door.", tr: "Hemen yan tarafta.", memo: "Yön" },
+      { id: "s24", sector: "survival", icon: "⬆️", en: "Straight ahead.", tr: "Dosdoğru.", memo: "Yön" },
+      { id: "s25", sector: "survival", icon: "🚕", en: "Call a cab.", tr: "Taksi çağır.", memo: "Ulaşım" },
+      { id: "s26", sector: "survival", icon: "🛑", en: "Let me off here.", tr: "Burada ineyim.", memo: "İniş" },
+      { id: "s27", sector: "survival", icon: "🌧️", en: "Properly raining.", tr: "Bayağı yağmur yağıyor.", memo: "UK hava" },
+      { id: "s28", sector: "survival", icon: "🚶", en: "Walking distance.", tr: "Yürüme mesafesi.", memo: "Konum" },
+      { id: "s29", sector: "survival", icon: "📍", en: "Around the corner.", tr: "Köşeyi dönünce.", memo: "Yön" },
+      { id: "s30", sector: "survival", icon: "🅿️", en: "Can I park there?", tr: "Oraya park edebilir miyim?", memo: "Araç" },
+
+      // Yardım, sağlık, acil (31-40)
+      { id: "s31", sector: "survival", icon: "🤝", en: "Need a hand?", tr: "Yardım lazım mı?", memo: "Destek" },
+      { id: "s32", sector: "survival", icon: "🤕", en: "Bit of a headache.", tr: "Biraz başım ağrıyor.", memo: "Sağlık" },
+      { id: "s33", sector: "survival", icon: "💊", en: "Anything over the counter?", tr: "Reçetesiz bir şey var mı?", memo: "Eczane" },
+      { id: "s34", sector: "survival", icon: "🔋", en: "Phone’s about to die.", tr: "Şarjım bitmek üzere.", memo: "Acil" },
+      { id: "s35", sector: "survival", icon: "🔑", en: "Locked myself out.", tr: "Kapıda kaldım.", memo: "Ev/anahtar" },
+      { id: "s36", sector: "survival", icon: "🚨", en: "Call an ambulance.", tr: "Ambulans çağır.", memo: "Acil" },
+      { id: "s37", sector: "survival", icon: "🤧", en: "Caught a cold.", tr: "Üşüttüm / nezle oldum.", memo: "Sağlık" },
+      { id: "s38", sector: "survival", icon: " allergies", en: "I’m allergic to nuts.", tr: "Kuruyemişe alerjim var.", memo: "Güvenlik" },
+      { id: "s39", sector: "survival", icon: "🧯", en: "Watch your step.", tr: "Basamağa dikkat.", memo: "Uyarı" },
+      { id: "s40", sector: "survival", icon: "🧳", en: "Mind my bag.", tr: "Çantama göz kulak ol.", memo: "Kısa rica" },
+
+      // Ev, komşu, fatura, iş (41-50)
+      { id: "s41", sector: "survival", icon: "📦", en: "Parcel for next door.", tr: "Yan komşuya kargo.", memo: "Kurye" },
+      { id: "s42", sector: "survival", icon: "🌡️", en: "Heating’s acting up.", tr: "Kombi/ısıtma arızalı.", memo: "Ev" },
+      { id: "s43", sector: "survival", icon: "💧", en: "Leak under the sink.", tr: "Lavabonun altı su kaçırıyor.", memo: "Tamir" },
+      { id: "s44", sector: "survival", icon: "🗑️", en: "Bin day tomorrow.", tr: "Yarın çöp günü.", memo: "UK mahalle" },
+      { id: "s45", sector: "survival", icon: "📄", en: "Sorting out the bills.", tr: "Faturaları hallediyorum.", memo: "Finans" },
+      { id: "s46", sector: "survival", icon: "🏦", en: "Account’s frozen.", tr: "Hesap bloke oldu.", memo: "Banka" },
+      { id: "s47", sector: "survival", icon: "🕒", en: "Running late.", tr: "Biraz gecikiyorum.", memo: "Randevu" },
+      { id: "s48", sector: "survival", icon: "📅", en: "Reschedule for Monday.", tr: "Pazartesiye alalım.", memo: "Plan" },
+      { id: "s49", sector: "survival", icon: "✍️", en: "Sign on the dotted line.", tr: "Noktalı yere imza.", memo: "Evrak" },
+      { id: "s50", sector: "survival", icon: "🔌", en: "Power’s out.", tr: "Elektrik gitti.", memo: "Ev" },
+
+      // Halk arası tepki & sosyalleşme (51-60)
+      { id: "s51", sector: "survival", icon: "👌", en: "Fair enough.", tr: "Haklısın / mantıklı.", memo: "Onay" },
+      { id: "s52", sector: "survival", icon: "😊", en: "No worries.", tr: "Sorun değil.", memo: "En sık duyulan" },
+      { id: "s53", sector: "survival", icon: "👋", en: "See you around.", tr: "Görüşürüz.", memo: "Veda" },
+      { id: "s54", sector: "survival", icon: "😅", en: "My bad.", tr: "Benim hatam.", memo: "Kısa özür" },
+      { id: "s55", sector: "survival", icon: "🎯", en: "Spot on.", tr: "Tam isabet.", memo: "Takdir" },
+      { id: "s56", sector: "survival", icon: "🧊", en: "Keep it down.", tr: "Sesi biraz kıs.", memo: "Uyarı" },
+      { id: "s57", sector: "survival", icon: "📣", en: "Heads up.", tr: "Haberin olsun / uyarayım.", memo: "İpucu" },
+      { id: "s58", sector: "survival", icon: "🪫", en: "Wiped out today.", tr: "Bugün pestilim çıktı.", memo: "Yorgunluk" },
+      { id: "s59", sector: "survival", icon: "🤝", en: "Sorted.", tr: "Halledildi.", memo: "UK kapanış" },
+      { id: "s60", sector: "survival", icon: "👍", en: "Sounds good.", tr: "Kulağa hoş geliyor / tamam.", memo: "Kabul" }
+    ];
+
     const BASE_ITEMS = [
       { id: "1", sector: "a1", icon: "💳", en: "Can I pay by card?", tr: "Kartla ödeyebilir miyim?", memo: "Kasa sorusu" },
       { id: "2", sector: "a2", icon: "🔁", en: "Could you repeat that?", tr: "Tekrar edebilir misin?", memo: "Anlama desteği" },
@@ -237,40 +314,40 @@
         npc: "Pharmacist: Good morning. How can I help you today?",
         npcTr: "Eczacı: Günaydın. Bugün size nasıl yardımcı olabilirim?",
         options: [
-          { text: "I'd like to collect a prescription, please.", ok: true, reply: "You: Reçetemi almak istiyorum lütfen." },
+          { text: "Anything over the counter for a headache?", ok: true, reply: "You: Baş ağrısı için reçetesiz bir şey var mı?" },
           { text: "Where is the roundabout?", ok: false, reply: "You: Döner kavşak nerede?" },
-          { text: "My council tax is paid.", ok: false, reply: "You: Belediye vergim ödendi." }
+          { text: "Keep the change.", ok: false, reply: "You: Üstü kalsın." }
         ],
-        tip: "Daha kısa alternatif: 'Can I pick up my prescription?'"
+        tip: "Halk arası kısa alternatif: 'Bit of a headache, anything for it?'"
       },
       {
         title: "Otobüs & Yön",
         npc: "Driver: Are you going into the city centre?",
         npcTr: "Şoför: Şehir merkezine mi gidiyorsunuz?",
         options: [
-          { text: "Yes, a single ticket to Princes Street, please.", ok: true, reply: "You: Evet, Princes Street'e tek yön bilet lütfen." },
+          { text: "Single to town, please. Does this stop here?", ok: true, reply: "You: Merkeze tek yön lütfen. Burada duruyor mu?" },
           { text: "I need a chemist.", ok: false, reply: "You: Bana eczane lazım." },
-          { text: "No direct debit today.", ok: false, reply: "You: Bugün otomatik ödeme yok." }
+          { text: "Sorted, ta.", ok: false, reply: "You: Halledildi, sağ ol." }
         ],
-        tip: "Daha kibar alternatif: 'Could I have a single to the centre, please?'"
+        tip: "UK'de 'ta' kısa bir 'thanks' demektir."
       },
       {
         title: "Kira & Fatura",
         npc: "Agent: Do you have any questions about the flat?",
         npcTr: "Emlakçı: Daireyle ilgili sorunuz var mı?",
         options: [
-          { text: "Is council tax included in the rent?", ok: true, reply: "You: Belediye vergisi kiraya dahil mi?" },
+          { text: "Is council tax included, or am I sorting out the bills?", ok: true, reply: "You: Belediye vergisi dahil mi, yoksa faturaları ben mi halledeceğim?" },
           { text: "Give way on the left.", ok: false, reply: "You: Soldan yol ver." },
-          { text: "Repeat that slowly.", ok: false, reply: "You: Bunu yavaşça tekrarla." }
+          { text: "My bad.", ok: false, reply: "You: Benim hatam." }
         ],
-        tip: "Doğal not: 'bills included' (faturalar dahil) ifadesini sık duyarsın."
+        tip: "Doğal not: 'sorting out the bills' (faturaları ayarlamak/ödemek)."
       }
     ];
 
-    let ALL_ITEMS = BASE_ITEMS.slice();
+    let ALL_ITEMS = [...SURVIVAL_ITEMS, ...BASE_ITEMS];
     let STORIES = [];
     let state = Object.assign({ xp: 0, streak: 1, wrongIds: [] }, JSON.parse(localStorage.getItem(KEY) || "null") || {});
-    let deck = "all", dir = "en-tr", mode = "mcq", session = [], qIndex = 0, storyIndex = 0, rpIndex = 0;
+    let deck = "survival", dir = "en-tr", mode = "mcq", session = [], qIndex = 0, storyIndex = 0, rpIndex = 0;
     let answered = false, showMemo = true, builtTiles = [];
 
     const save = () => localStorage.setItem(KEY, JSON.stringify(state));
@@ -282,7 +359,6 @@
       const u = new SpeechSynthesisUtterance(text);
       u.lang = "en-GB"; u.rate = rate; speechSynthesis.speak(u);
     }
-
     function toggleTheme() {
       document.body.classList.toggle("light-mode");
       const light = document.body.classList.contains("light-mode");
@@ -301,12 +377,19 @@
       buildSession();
       document.getElementById("calisma").scrollIntoView({ behavior: "smooth" });
     }
+    function startSurvivalMode() {
+      dir = "en-tr";
+      document.getElementById("dir-btn").textContent = "EN → TR";
+      quickDeck("survival");
+      setMode("mcq");
+      speakPrompt(0.95);
+    }
     function startRetrySession() {
       const pool = state.wrongIds.length ? ALL_ITEMS.filter(x => state.wrongIds.includes(x.id)) : ALL_ITEMS;
       session = pool.slice(0, 10); qIndex = 0; setMode("mcq");
     }
     function startDailyChallenge() {
-      session = ALL_ITEMS.slice().sort(() => Math.random() - 0.5).slice(0, 5);
+      session = SURVIVAL_ITEMS.slice().sort(() => Math.random() - 0.5).slice(0, 5);
       qIndex = 0; setMode("mcq");
     }
     function setMode(m) {
@@ -327,13 +410,14 @@
       const pool = deck === "all" ? ALL_ITEMS
         : deck === "weak" ? ALL_ITEMS.filter(x => state.wrongIds.includes(x.id))
         : ALL_ITEMS.filter(x => x.sector === deck);
-      session = (pool.length ? pool : ALL_ITEMS).slice(0, 10);
+      const basePool = pool.length ? pool : SURVIVAL_ITEMS;
+      session = deck === "survival" ? basePool.slice() : basePool.slice(0, 10);
       qIndex = 0;
       if (mode === "story") renderStory();
       else if (mode === "roleplay") renderRoleplay();
       else renderQuestion();
     }
-    function currentItem() { return session[qIndex] || ALL_ITEMS[0]; }
+    function currentItem() { return session[qIndex] || SURVIVAL_ITEMS[0]; }
     function updateHud() {
       document.getElementById("streak-pill").textContent = `🔥 ${state.streak} gün`;
       document.getElementById("xp-pill").textContent = `⚡ ${state.xp} XP`;
@@ -368,7 +452,8 @@
       document.getElementById("next-btn").classList.add("hidden");
       document.getElementById("repeat-deck-btn").classList.add("hidden");
 
-      const distractors = ALL_ITEMS.filter(x => x.id !== item.id).sort(() => Math.random() - 0.5).slice(0, 3);
+      const sourcePool = session.length >= 4 ? session : ALL_ITEMS;
+      const distractors = sourcePool.filter(x => x.id !== item.id).sort(() => Math.random() - 0.5).slice(0, 3);
       const choices = [item, ...distractors].sort(() => Math.random() - 0.5);
       const box = document.getElementById("mcq-options"); box.innerHTML = "";
       choices.forEach(o => {
@@ -486,7 +571,7 @@
     }
 
     function renderDaily() {
-      const d = ALL_ITEMS[new Date().getDate() % ALL_ITEMS.length] || BASE_ITEMS[0];
+      const d = SURVIVAL_ITEMS[new Date().getDate() % SURVIVAL_ITEMS.length] || BASE_ITEMS[0];
       document.getElementById("daily-en").textContent = `${d.icon || "📘"} ${d.en}`;
       document.getElementById("daily-tr").textContent = d.tr;
       document.getElementById("daily-tr").classList.add("hidden");
@@ -494,8 +579,8 @@
     function showDailyAnswer() { document.getElementById("daily-tr").classList.remove("hidden"); }
     function startDailyPractice() {
       const raw = document.getElementById("daily-en").textContent.replace(/^[^\s]+\s/, "");
-      const found = ALL_ITEMS.find(x => x.en === raw) || BASE_ITEMS[0];
-      session = [found, ...ALL_ITEMS.filter(x => x.id !== found.id).slice(0, 9)];
+      const found = ALL_ITEMS.find(x => x.en === raw) || SURVIVAL_ITEMS[0];
+      session = [found, ...SURVIVAL_ITEMS.filter(x => x.id !== found.id).slice(0, 9)];
       qIndex = 0; setMode("mcq");
       document.getElementById("calisma").scrollIntoView({ behavior: "smooth" });
     }
@@ -545,10 +630,10 @@
           if (en && tr) extra.push({ id: `${prefix}_${i}`, sector, icon: row?.icon || "📘", img: row?.img || "", en, tr, memo: sector });
         });
       });
-      if (extra.length) ALL_ITEMS = [...BASE_ITEMS, ...extra];
+      ALL_ITEMS = [...SURVIVAL_ITEMS, ...BASE_ITEMS, ...extra];
       const stList = Array.isArray(stories) ? stories : (stories?.stories || []);
       STORIES = stList.filter(s => Array.isArray(s.lines) && s.lines.length);
-      document.getElementById("data-status").textContent = `Aktif havuz: ${ALL_ITEMS.length} görselli kart, ${ROLEPLAYS.length} rol-play senaryosu`;
+      document.getElementById("data-status").textContent = `Aktif havuz: ${SURVIVAL_ITEMS.length} sokak kalıbı, ${ALL_ITEMS.length} toplam kart`;
       renderDaily(); buildSession();
     }
 
