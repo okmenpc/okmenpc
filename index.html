@@ -20,6 +20,7 @@
     .hidden { display: none; }
     .word { font-size: 26px; font-weight: 800; text-align: center; margin: 10px 0; }
     .feedback { min-height: 22px; text-align: center; font-weight: 700; margin-top: 8px; }
+    .meta-note { font-size: 12px; color: #94a3b8; }
     body.light-mode { background: #eef4f8; color: #0f172a; }
     body.light-mode .topbar, body.light-mode .card, body.light-mode .panel { background: #fff; border-color: #cbd5e1; }
     body.light-mode select, body.light-mode button, body.light-mode input { background: #f8fafc; color: #0f172a; border-color: #cbd5e1; }
@@ -36,7 +37,6 @@
       </div>
     </div>
 
-    <!-- #calisma en üstte -->
     <section id="calisma" aria-label="Çalışma alanı">
       <div class="panel" style="margin-bottom:10px;">
         <div class="controls" id="deck-controls">
@@ -45,6 +45,7 @@
             <option value="a2">A2 Günlük</option>
             <option value="phrases">Kalıplar</option>
             <option value="words1000">1000 Kelime</option>
+            <option value="words3000">3000 Kelime</option>
             <option value="traffic">Trafik</option>
             <option value="housing">Konut</option>
             <option value="health">Sağlık</option>
@@ -63,6 +64,7 @@
           <button type="button" id="mode-build" onclick="setMode('build')">5. Birleştir</button>
           <button type="button" id="mode-story" onclick="setMode('story')">6. Hikaye</button>
         </div>
+        <div class="meta-note" id="data-status" style="margin-top:8px;">Yerel veri hazır; JSON kaynakları kontrol ediliyor...</div>
       </div>
 
       <div class="card">
@@ -86,7 +88,7 @@
           <input id="type-input" type="text" placeholder="Karşılığını yaz..." onkeydown="if(event.key==='Enter') checkTyped()">
           <button type="button" onclick="checkTyped()">Kontrol Et</button>
         </div>
-        <div id="view-speak" class="hidden" class="row">
+        <div id="view-speak" class="hidden row">
           <button type="button" onclick="startMic()">🎤 Mikrofon</button>
           <button type="button" onclick="gradeManual(true)">Doğru</button>
           <button type="button" onclick="gradeManual(false)">Tekrar</button>
@@ -119,7 +121,6 @@
       </div>
     </section>
 
-    <!-- Tek yedek barı -->
     <div class="panel row">
       <button type="button" onclick="exportProgress()">⬇️ Yedekle (JSON)</button>
       <button type="button" onclick="document.getElementById('import-file').click()">⬆️ Geri Yükle</button>
@@ -129,17 +130,127 @@
 
   <script>
     const KEY = "okmen_pc_v6";
-    const ITEMS = [
+    const BASE_ITEMS = [
       { id: "1", sector: "a1", en: "Can I pay by card?", tr: "Kartla ödeyebilir miyim?", memo: "Kasa sorusu" },
       { id: "2", sector: "a2", en: "Could you repeat that?", tr: "Tekrar edebilir misin?", memo: "Anlama desteği" },
       { id: "3", sector: "traffic", en: "roundabout", tr: "döner kavşak", memo: "UK kavşak" },
       { id: "4", sector: "housing", en: "flat", tr: "daire", memo: "UK kira notu" },
       { id: "5", sector: "health", en: "chemist", tr: "eczane", memo: "Eczane" }
     ];
+    let ALL_ITEMS = BASE_ITEMS.slice();
+    let STORIES = [];
     let state = Object.assign({ xp: 0, streak: 1, wrongIds: [], seenIds: [] }, JSON.parse(localStorage.getItem(KEY) || "null") || {});
-    let deck = "a1", dir = "en-tr", mode = "mcq", session = [], qIndex = 0, answered = false, showMemo = true, builtTiles = [];
+    let deck = "a1", dir = "en-tr", mode = "mcq", session = [], qIndex = 0, storyIndex = 0, answered = false, showMemo = true, builtTiles = [];
+
     const save = () => localStorage.setItem(KEY, JSON.stringify(state));
     const norm = s => String(s || "").toLowerCase().replace(/[^a-z0-9\s]/g, "").trim();
+
+    async function fetchJsonSafe(url) {
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) return null;
+        return await res.json();
+      } catch {
+        return null;
+      }
+    }
+
+    function normalizeWordList(data, fallbackSector, prefix) {
+      const arr = Array.isArray(data) ? data : (data?.items || data?.words || data?.data || []);
+      if (!Array.isArray(arr)) return [];
+      return arr
+        .map((row, idx) => {
+          if (typeof row === "string") return { id: `${prefix}_${idx}`, sector: fallbackSector, en: row, tr: row, memo: fallbackSector };
+          const en = row.en || row.word || row.term || row.english || "";
+          const tr = row.tr || row.meaning || row.translation || row.turkish || "";
+          if (!en && !tr) return null;
+          return {
+            id: String(row.id || `${prefix}_${idx}`),
+            sector: String(row.sector || row.category || row.deck || fallbackSector).toLowerCase(),
+            en,
+            tr,
+            memo: row.memo || row.note || row.example || fallbackSector
+          };
+        })
+        .filter(Boolean);
+    }
+
+    function mergeSectorsToSelect(sectorsData) {
+      const select = document.getElementById("deck-select");
+      const existing = new Set(Array.from(select.options).map(o => o.value));
+      const list = Array.isArray(sectorsData) ? sectorsData : (sectorsData?.sectors || sectorsData?.items || []);
+      if (!Array.isArray(list)) return;
+      list.forEach(s => {
+        const val = String(s.id || s.slug || s.key || s.sector || "").toLowerCase();
+        const label = s.name || s.title || s.label;
+        if (!val || !label || existing.has(val)) return;
+        const opt = document.createElement("option");
+        opt.value = val;
+        opt.textContent = label;
+        select.insertBefore(opt, select.querySelector('option[value="weak"]'));
+        existing.add(val);
+      });
+    }
+
+    function normalizeStories(data) {
+      const list = Array.isArray(data) ? data : (data?.stories || data?.items || []);
+      if (!Array.isArray(list)) return [];
+      return list
+        .map((st, i) => {
+          const lines = Array.isArray(st.lines) ? st.lines : (Array.isArray(st.dialog) ? st.dialog : []);
+          const cleanLines = lines
+            .map(l => ({
+              speaker: l.speaker || l.role || `Satır`,
+              en: l.en || l.text || "",
+              tr: l.tr || l.translation || ""
+            }))
+            .filter(l => l.en || l.tr);
+          if (!cleanLines.length) return null;
+          return { title: st.title || `Hikaye ${i + 1}`, lines: cleanLines };
+        })
+        .filter(Boolean);
+    }
+
+    async function loadExternalData() {
+      const [sectorsRaw, w1000Raw, w3000Raw, storiesRaw] = await Promise.all([
+        fetchJsonSafe("sectors.json"),
+        fetchJsonSafe("words-1000.json"),
+        fetchJsonSafe("words-3000.json"),
+        fetchJsonSafe("stories.json")
+      ]);
+
+      mergeSectorsToSelect(sectorsRaw);
+
+      const extraWords = [
+        ...normalizeWordList(w1000Raw, "words1000", "w1k"),
+        ...normalizeWordList(w3000Raw, "words3000", "w3k")
+      ];
+
+      if (extraWords.length) {
+        const seen = new Set(BASE_ITEMS.map(x => `${x.sector}:${norm(x.en)}`));
+        const deduped = extraWords.filter(x => {
+          const k = `${x.sector}:${norm(x.en)}`;
+          if (seen.has(k)) return false;
+          seen.add(k);
+          return true;
+        });
+        ALL_ITEMS = [...BASE_ITEMS, ...deduped];
+      }
+
+      STORIES = normalizeStories(storiesRaw);
+
+      const loadedParts = [];
+      if (sectorsRaw) loadedParts.push("sectors.json");
+      if (w1000Raw) loadedParts.push("words-1000.json");
+      if (w3000Raw) loadedParts.push("words-3000.json");
+      if (storiesRaw) loadedParts.push("stories.json");
+
+      document.getElementById("data-status").textContent = loadedParts.length
+        ? `Yüklendi: ${loadedParts.join(", ")} (${ALL_ITEMS.length} kart, ${STORIES.length} hikaye)`
+        : `Yerel mod aktif (${ALL_ITEMS.length} kart; harici JSON bulunamadı)`;
+
+      buildSession();
+    }
 
     function toggleTheme() {
       document.body.classList.toggle("light-mode");
@@ -153,7 +264,7 @@
     }
     function changeDeck() { deck = document.getElementById("deck-select").value; buildSession(); }
     function startRetrySession() {
-      const pool = state.wrongIds.length ? ITEMS.filter(x => state.wrongIds.includes(x.id)) : ITEMS;
+      const pool = state.wrongIds.length ? ALL_ITEMS.filter(x => state.wrongIds.includes(x.id)) : ALL_ITEMS;
       session = pool.slice(0, 10); qIndex = 0; renderQuestion();
     }
     function setMode(m) {
@@ -167,10 +278,16 @@
     }
     function toggleMemo() { showMemo = !showMemo; document.getElementById("memo-box").classList.toggle("hidden", !showMemo); }
     function buildSession() {
-      const pool = deck === "weak" ? ITEMS.filter(x => state.wrongIds.includes(x.id)) : ITEMS.filter(x => x.sector === deck);
-      session = (pool.length ? pool : ITEMS).slice(0, 10); qIndex = 0; renderQuestion();
+      let pool;
+      if (deck === "weak") pool = ALL_ITEMS.filter(x => state.wrongIds.includes(x.id));
+      else if (deck === "words1000") pool = ALL_ITEMS.filter(x => x.sector === "words1000");
+      else if (deck === "words3000") pool = ALL_ITEMS.filter(x => x.sector === "words3000");
+      else pool = ALL_ITEMS.filter(x => x.sector === deck);
+      session = (pool.length ? pool : ALL_ITEMS).slice(0, 10);
+      qIndex = 0;
+      mode === "story" ? renderStory() : renderQuestion();
     }
-    function currentItem() { return session[qIndex] || ITEMS[0]; }
+    function currentItem() { return session[qIndex] || ALL_ITEMS[0]; }
     function renderQuestion() {
       answered = false;
       const item = currentItem();
@@ -186,8 +303,10 @@
       document.getElementById("next-btn").classList.add("hidden");
       document.getElementById("repeat-deck-btn").classList.add("hidden");
 
+      const pool = session.length >= 4 ? session : ALL_ITEMS;
+      const choices = [item, ...pool.filter(x => x.id !== item.id).slice(0, 3)].sort(() => Math.random() - 0.5);
       const box = document.getElementById("mcq-options"); box.innerHTML = "";
-      ITEMS.slice(0, 4).forEach(o => {
+      choices.forEach(o => {
         const b = document.createElement("button");
         b.type = "button"; b.className = "opt";
         b.textContent = dir === "en-tr" ? o.tr : o.en;
@@ -198,7 +317,7 @@
     }
     function renderBuild(item) {
       builtTiles = [];
-      const words = item.en.replace(/[.?!]/g, "").split(/\s+/);
+      const words = item.en.replace(/[.?!]/g, "").split(/\s+/).filter(Boolean);
       const slot = document.getElementById("build-slot"); slot.innerHTML = "";
       const pool = document.getElementById("build-pool"); pool.innerHTML = "";
       words.slice().sort(() => Math.random() - 0.5).forEach(w => {
@@ -229,7 +348,10 @@
     function speakPrompt(rate = 1) {
       if (!("speechSynthesis" in window)) return;
       speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(currentItem().en);
+      const text = mode === "story" && STORIES.length
+        ? (STORIES[0].lines[storyIndex]?.en || currentItem().en)
+        : currentItem().en;
+      const u = new SpeechSynthesisUtterance(text);
       u.lang = "en-GB"; u.rate = rate; speechSynthesis.speak(u);
     }
     function startMic() {
@@ -259,10 +381,27 @@
     function nextQuestion() { if (qIndex + 1 < session.length) { qIndex++; renderQuestion(); } }
     function resetCurrentDeckSeen() { state.wrongIds = []; save(); buildSession(); }
     function renderStory() {
+      if (STORIES.length) {
+        const st = STORIES[0];
+        storyIndex = Math.max(0, Math.min(st.lines.length - 1, storyIndex));
+        const line = st.lines[storyIndex];
+        document.getElementById("story-line-box").innerHTML =
+          `<div class="meta-note">${st.title} (${storyIndex + 1}/${st.lines.length})</div>` +
+          `<strong>${line.speaker}: ${line.en}</strong>` +
+          `<div style="color:#94a3b8;margin-top:4px;">${line.tr}</div>`;
+        return;
+      }
       const it = currentItem();
       document.getElementById("story-line-box").innerHTML = `<strong>${it.en}</strong><div style="color:#94a3b8;margin-top:4px;">${it.tr}</div>`;
     }
-    function stepStory(d) { qIndex = Math.max(0, Math.min(session.length - 1, qIndex + d)); renderStory(); }
+    function stepStory(d) {
+      if (STORIES.length) {
+        storyIndex = Math.max(0, Math.min(STORIES[0].lines.length - 1, storyIndex + d));
+      } else {
+        qIndex = Math.max(0, Math.min(session.length - 1, qIndex + d));
+      }
+      renderStory();
+    }
     function exportProgress() {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
@@ -274,7 +413,9 @@
       r.onload = () => { try { state = Object.assign(state, JSON.parse(r.result)); save(); buildSession(); } catch {} };
       r.readAsText(f);
     }
+
     buildSession();
+    loadExternalData();
   </script>
 </body>
 </html>
