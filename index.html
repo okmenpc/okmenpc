@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
@@ -237,6 +237,24 @@
     let stories = [...FALLBACK_STORIES], currentStoryIdx = 0, storyLineIdx = 0;
     let storyPlaying = false, storyReadTr = true, storyLoop = false, storyWakeLock = null, storyTimer = null;
     let storyVoices = [];
+    let lastStorySpeaker = "";
+
+    function saveStoryPosition() {
+      try {
+        localStorage.setItem("okmen_story_pos_v1", JSON.stringify({ currentStoryIdx, storyLineIdx }));
+      } catch {}
+    }
+
+    function restoreStoryPosition() {
+      try {
+        const raw = JSON.parse(localStorage.getItem("okmen_story_pos_v1") || "null");
+        if (raw && typeof raw.currentStoryIdx === "number" && stories[raw.currentStoryIdx]) {
+          currentStoryIdx = raw.currentStoryIdx;
+          const maxIdx = Math.max(0, (stories[currentStoryIdx].lines?.length || 1) - 1);
+          storyLineIdx = Math.min(maxIdx, Math.max(0, Number(raw.storyLineIdx) || 0));
+        }
+      } catch {}
+    }
 
     function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
     function shuffle(arr){ const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -369,6 +387,7 @@
       stopStory();
       currentStoryIdx = Number(document.getElementById("story-select").value) || 0;
       storyLineIdx = 0;
+      saveStoryPosition();
       renderStoryLine();
     }
 
@@ -392,6 +411,7 @@
 
     async function toggleStoryPlay() {
       if (storyPlaying) { stopStory(); return; }
+      clearTimeout(storyTimer);
       storyPlaying = true;
       document.getElementById("story-play-btn").textContent = "⏸️ Duraklat";
       try {
@@ -414,6 +434,7 @@
       const s = stories[currentStoryIdx];
       if (!s || !s.lines?.length) return;
       storyLineIdx = Math.max(0, Math.min(s.lines.length - 1, storyLineIdx + dir));
+      saveStoryPosition();
       renderStoryLine();
       if (storyPlaying) {
         clearTimeout(storyTimer);
@@ -430,16 +451,23 @@
         if (storyLoop) { storyLineIdx = 0; }
         else { stopStory(); document.getElementById("feedback").textContent = "Hikaye tamamlandı!"; return; }
       }
+      if (!storyVoices.length) refreshStoryVoices();
       renderStoryLine();
+      saveStoryPosition();
+
       const line = s.lines[storyLineIdx];
       const baseRate = Number(document.getElementById("story-rate")?.value) || 0.95;
       const prof = getSpeakerProfile(line.speaker, baseRate);
-
-      playCueTone();
+      const speakerName = line.speaker || "Narrator";
+      if (speakerName !== lastStorySpeaker) {
+        playCueTone();
+        lastStorySpeaker = speakerName;
+      }
 
       const advance = () => {
         if (!storyPlaying) return;
         storyLineIdx++;
+        clearTimeout(storyTimer);
         storyTimer = setTimeout(playCurrentStoryLine, prof.pauseMs);
       };
 
@@ -450,7 +478,7 @@
           uTr.lang = "tr-TR";
           uTr.rate = 1.05;
           uTr.pitch = 1.0;
-          const vTr = pickVoiceForSpeaker(line.speaker, "tr");
+          const vTr = pickVoiceForSpeaker(speakerName, "tr");
           if (vTr) uTr.voice = vTr;
           uTr.onend = advance;
           uTr.onerror = advance;
@@ -464,7 +492,7 @@
       uEn.lang = "en-GB";
       uEn.rate = prof.rate;
       uEn.pitch = prof.pitch;
-      const vEn = pickVoiceForSpeaker(line.speaker, "en");
+      const vEn = pickVoiceForSpeaker(speakerName, "en");
       if (vEn) uEn.voice = vEn;
       uEn.onend = speakTrThenAdvance;
       uEn.onerror = speakTrThenAdvance;
@@ -480,7 +508,9 @@
           if (list.length) stories = list;
         }
       } catch {}
+      restoreStoryPosition();
       populateStorySelect();
+      if (mode === "story") renderStoryLine();
     }
 
     async function loadExternalWords(){ const notes = []; const makeWord = (w, i, prefix, defaultLevel, sourceTag) => { const en = stripTrailingNumbers(w.en || w.word || ""); const tr = stripTrailingNumbers(w.tr || ""); return { id: w.id || `${prefix}_${i + 1}`, sector: "words1000", level: String(w.level || defaultLevel).toLowerCase(), en, tr, synonyms: Array.isArray(w.synonyms) ? w.synonyms.map(stripTrailingNumbers).filter(Boolean) : [], exEn: stripTrailingNumbers(w.exEn || w.example || `I use "${en}" when speaking English every day.`), exTr: stripTrailingNumbers(w.exTr || `"${en}" kelimesini her gün İngilizce konuşurken kullanırım.`), memo: w.memo || `${sourceTag} • ${i + 1}` }; }; try { const res = await fetch("./words-1000.json", { cache: "no-store" }); if (res.ok) { const data = await res.json(); const rawList = Array.isArray(data) ? data : (Array.isArray(data?.words) ? data.words : []); if (rawList.length > 0) { words1000 = dedupeItems(rawList.map((w, i) => makeWord(w, i, "w", "a1", "words-1000")).filter(x => x.en && x.tr), x => `${norm(x.en)}::${norm(x.tr)}` ); notes.push(`words-1000 (${words1000.length})`); } } } catch {} try { const res = await fetch("./words-3000.json", { cache: "no-store" }); if (res.ok) { const data = await res.json(); const rawList = Array.isArray(data) ? data : (Array.isArray(data?.words) ? data.words : []); if (rawList.length > 0) { const merged = dedupeItems([...words1000, ...rawList.map((w, i) => makeWord(w, i, "w3", "b1", "words-3000")).filter(x => x.en && x.tr)], x => `${norm(x.en)}::${norm(x.tr)}` ); const added = merged.length - words1000.length; words1000 = merged; notes.push(`words-3000 (+${Math.max(0, added)})`); } } } catch {} try { const res = await fetch("./sectors.json", { cache: "no-store" }); if (res.ok) { const data = await res.json(); const rawEntries = Array.isArray(data) ? data : (Array.isArray(data?.entries) ? data.entries : []); if (rawEntries.length > 0) { const extra = rawEntries.map((e, i) => ({ id: e.id || `sec_${i + 1}`, sector: String(e.sector || "phrases").toLowerCase(), en: stripTrailingNumbers(e.en || e.word || ""), tr: stripTrailingNumbers(e.tr || ""), synonyms: Array.isArray(e.synonyms) ? e.synonyms.map(stripTrailingNumbers).filter(Boolean) : [], exEn: stripTrailingNumbers(e.exEn || e.example || ""), exTr: stripTrailingNumbers(e.exTr || ""), memo: e.memo || "sectors.json" })).filter(x => x.en && x.tr); const mergedSectors = dedupeItems([...sectorEntries, ...extra], x => `${x.sector}::${norm(x.en)}` ); const added = mergedSectors.length - sectorEntries.length; sectorEntries.length = 0; sectorEntries.push(...mergedSectors); notes.push(`sectors (+${Math.max(0, added)})`); } } } catch {} ALL = dedupeItems([...sectorEntries, ...words1000], x => `${x.sector}::${norm(x.en)}::${norm(x.tr)}` ); document.getElementById("pool-note").textContent = notes.length ? `okmen pc • Aktif: ${notes.join(" + ")} (Toplam ${ALL.length})` : `okmen pc • Dahili yedek havuz (${ALL.length} kayıt)`; buildSession(); }
