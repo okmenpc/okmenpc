@@ -281,4 +281,150 @@
     function syncBuildSlot() { const slot = document.getElementById("build-slot"); slot.innerHTML = ""; builtTiles.forEach((t, idx) => { const chip = document.createElement("button"); chip.className = "tile-btn picked"; chip.textContent = t.text; chip.onclick = () => { if (answered) return; builtTiles.splice(idx, 1); t.used = false; if (t.sourceBtn) t.sourceBtn.classList.remove("used"); syncBuildSlot(); }; slot.appendChild(chip); }); }
     function clearBuiltTiles() { if (answered) return; builtTiles.forEach(t => { t.used = false; if (t.sourceBtn) t.sourceBtn.classList.remove("used"); }); builtTiles = []; syncBuildSlot(); }
     function checkBuild() { if (answered) return; const it = currentItem(); const sentence = getBuildSentence(it); const attempt = builtTiles.map(t => t.text).join(currentBuildJoiner); finish(matchesWithTolerance(attempt, [sentence, it.en, ...(it.synonyms||[])]), it, sentence); }
-    function checkTyped(){ if (answered) return; const it = currentItem(); const candidates = dir === "en-tr" ? [it.tr, ...(it.synonyms||[])] : [it.en, ...(it.synonyms||[])]; finish(matchesWithTolerance(document.getElementById("type-input").
+    function checkTyped(){ if (answered) return; const it = currentItem(); const candidates = dir === "en-tr" ? [it.tr, ...(it.synonyms||[])] : [it.en, ...(it.synonyms||[])]; finish(matchesWithTolerance(document.getElementById("type-input").value, candidates), it); }
+    function checkDictation(){ if (answered) return; const it = currentItem(); const candidates = [it.en, ...(it.synonyms||[])]; finish(matchesWithTolerance(document.getElementById("dict-input").value, candidates), it, stripTrailingNumbers(it.en)); }
+    function speakPrompt(rate=1){ if ("speechSynthesis" in window) { speechSynthesis.cancel(); const textToSpeak = mode === "build" ? getBuildSentence(currentItem()) : stripTrailingNumbers(currentItem().en); const u = new SpeechSynthesisUtterance(textToSpeak); u.lang = "en-GB"; u.rate = rate; speechSynthesis.speak(u); } }
+    function startMic(){ const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) { document.getElementById("feedback").textContent = "Mikrofon desteklenmiyor."; return; } const it = currentItem(); const r = new SR(); r.lang = "en-GB"; r.onresult = e => finish(matchesWithTolerance(e.results[0][0].transcript, [it.en]), it); r.start(); }
+    function gradeManual(ok){ if (!answered) finish(ok, currentItem()); }
+    function finish(ok, item, customExp){ answered = true; const prev = state.srs[item.id] || { box: 1 }; const fb = document.getElementById("feedback"); const exp = customExp || (dir === "en-tr" ? stripTrailingNumbers(item.tr) : stripTrailingNumbers(item.en)); if (ok) { const nb = Math.min(4, prev.box + 1); state.srs[item.id] = { box: nb, due: Date.now() + [0,1,3,7,14][nb] * DAY }; state.wrongIds = state.wrongIds.filter(x => x !== item.id); state.xp += 15; fb.className = "feedback ok-text"; fb.textContent = `Harika! +15 XP • Kutu ${nb}`; } else { state.srs[item.id] = { box: 1, due: Date.now() + DAY }; if (!state.wrongIds.includes(item.id)) state.wrongIds.push(item.id); state.xp += 3; fb.className = "feedback bad-text"; fb.textContent = `Doğru: ${exp} • Telafiye alındı`; } save(); if (qIndex + 1 < session.length) { document.getElementById("next-btn").classList.remove("hidden"); } else { document.getElementById("repeat-deck-btn").classList.remove("hidden"); fb.textContent = `Oturum bitti! Seviye kilitli kaldı (${SECTOR_LABELS[deck] || deck}).`; } }
+    function nextQuestion(){ if (qIndex + 1 < session.length) { qIndex++; renderQuestion(); } }
+    function exportProgress(){ const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" })); a.download = "okmen-pc-yedek.json"; a.click(); }
+    function importProgress(e){ const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const p = JSON.parse(r.result); if (typeof p.xp === "number") { state = p; save(); buildSession(); alert("Yedek yüklendi."); } } catch { alert("Geçersiz dosya."); } }; r.readAsText(f); }
+    function dedupeItems(items, keyFn) { const map = new Map(); for (const item of items) { const key = keyFn(item); if (!key) continue; if (!map.has(key)) { map.set(key, item); } else { const prev = map.get(key); prev.synonyms = [...new Set([...(prev.synonyms || []), ...(item.synonyms || [])])]; } } return [...map.values()]; }
+
+    function populateStorySelect() {
+      const sel = document.getElementById("story-select");
+      sel.innerHTML = stories.map((s, i) => `<option value="${i}">${s.title} (~${s.estimatedMinutes || 15} dk)</option>`).join("");
+      sel.value = String(currentStoryIdx);
+    }
+
+    function toggleStoryTr() {
+      storyReadTr = !storyReadTr;
+      const btn = document.getElementById("story-tr-toggle");
+      btn.textContent = `TR Çeviri: ${storyReadTr ? "Açık" : "Kapalı"}`;
+      btn.classList.toggle("active", storyReadTr);
+      renderStoryLine();
+    }
+
+    function toggleStoryLoop() {
+      storyLoop = !storyLoop;
+      const btn = document.getElementById("story-loop-toggle");
+      btn.textContent = `Tekrar: ${storyLoop ? "Açık" : "Kapalı"}`;
+      btn.classList.toggle("active", storyLoop);
+    }
+
+    function selectStory() {
+      stopStory();
+      currentStoryIdx = Number(document.getElementById("story-select").value) || 0;
+      storyLineIdx = 0;
+      renderStoryLine();
+    }
+
+    function renderStoryLine() {
+      const s = stories[currentStoryIdx];
+      const box = document.getElementById("story-line-box");
+      if (!s || !Array.isArray(s.lines) || !s.lines.length) {
+        box.innerHTML = "Hikaye bulunamadı.";
+        return;
+      }
+      const line = s.lines[storyLineIdx] || s.lines[0];
+      const pct = Math.round(((storyLineIdx + 1) / s.lines.length) * 100);
+      document.getElementById("session-bar").style.width = pct + "%";
+      box.innerHTML = `
+        <div class="story-speaker">${line.speaker || "Narrator"}</div>
+        <div class="story-en">${line.en}</div>
+        ${storyReadTr && line.tr ? `<div class="story-tr">${line.tr}</div>` : ""}
+        <div class="story-meta"><span>Satır ${storyLineIdx + 1} / ${s.lines.length}</span><span>~${s.estimatedMinutes || 15} dk</span></div>
+      `;
+    }
+
+    async function toggleStoryPlay() {
+      if (storyPlaying) { stopStory(); return; }
+      storyPlaying = true;
+      document.getElementById("story-play-btn").textContent = "⏸️ Duraklat";
+      try {
+        if ("wakeLock" in navigator) storyWakeLock = await navigator.wakeLock.request("screen");
+      } catch {}
+      playCurrentStoryLine();
+    }
+
+    function stopStory() {
+      storyPlaying = false;
+      clearTimeout(storyTimer);
+      storyTimer = null;
+      if ("speechSynthesis" in window) speechSynthesis.cancel();
+      document.getElementById("story-play-btn").textContent = "▶️ Başlat";
+      if (storyWakeLock) { storyWakeLock.release().catch(() => {}); storyWakeLock = null; }
+    }
+
+    function stepStory(dir) {
+      const s = stories[currentStoryIdx];
+      if (!s || !s.lines?.length) return;
+      storyLineIdx = Math.max(0, Math.min(s.lines.length - 1, storyLineIdx + dir));
+      renderStoryLine();
+      if (storyPlaying) {
+        clearTimeout(storyTimer);
+        if ("speechSynthesis" in window) speechSynthesis.cancel();
+        playCurrentStoryLine();
+      }
+    }
+
+    function playCurrentStoryLine() {
+      if (!storyPlaying || !("speechSynthesis" in window)) return;
+      const s = stories[currentStoryIdx];
+      if (!s || !s.lines?.length) { stopStory(); return; }
+      if (storyLineIdx >= s.lines.length) {
+        if (storyLoop) { storyLineIdx = 0; }
+        else { stopStory(); document.getElementById("feedback").textContent = "Hikaye tamamlandı!"; return; }
+      }
+      renderStoryLine();
+      const line = s.lines[storyLineIdx];
+      const rate = Number(document.getElementById("story-rate").value) || 0.95;
+
+      const advance = () => {
+        if (!storyPlaying) return;
+        storyLineIdx++;
+        storyTimer = setTimeout(playCurrentStoryLine, 500);
+      };
+
+      const uEn = new SpeechSynthesisUtterance(line.en);
+      uEn.lang = "en-GB";
+      uEn.rate = rate;
+      uEn.onend = () => {
+        if (!storyPlaying) return;
+        if (storyReadTr && line.tr) {
+          const uTr = new SpeechSynthesisUtterance(line.tr);
+          uTr.lang = "tr-TR";
+          uTr.rate = 1.05;
+          uTr.onend = advance;
+          uTr.onerror = advance;
+          speechSynthesis.speak(uTr);
+        } else {
+          advance();
+        }
+      };
+      uEn.onerror = advance;
+      speechSynthesis.speak(uEn);
+    }
+
+    async function loadStories() {
+      try {
+        const res = await fetch("./stories.json", { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          const list = Array.isArray(data) ? data : (Array.isArray(data?.stories) ? data.stories : []);
+          if (list.length) stories = list;
+        }
+      } catch {}
+      populateStorySelect();
+    }
+
+    async function loadExternalWords(){ const notes = []; const makeWord = (w, i, prefix, defaultLevel, sourceTag) => { const en = stripTrailingNumbers(w.en || w.word || ""); const tr = stripTrailingNumbers(w.tr || ""); return { id: w.id || `${prefix}_${i + 1}`, sector: "words1000", level: String(w.level || defaultLevel).toLowerCase(), en, tr, synonyms: Array.isArray(w.synonyms) ? w.synonyms.map(stripTrailingNumbers).filter(Boolean) : [], exEn: stripTrailingNumbers(w.exEn || w.example || `I use "${en}" when speaking English every day.`), exTr: stripTrailingNumbers(w.exTr || `"${en}" kelimesini her gün İngilizce konuşurken kullanırım.`), memo: w.memo || `${sourceTag} • ${i + 1}` }; }; try { const res = await fetch("./words-1000.json", { cache: "no-store" }); if (res.ok) { const data = await res.json(); const rawList = Array.isArray(data) ? data : (Array.isArray(data?.words) ? data.words : []); if (rawList.length > 0) { words1000 = dedupeItems(rawList.map((w, i) => makeWord(w, i, "w", "a1", "words-1000")).filter(x => x.en && x.tr), x => `${norm(x.en)}::${norm(x.tr)}` ); notes.push(`words-1000 (${words1000.length})`); } } } catch {} try { const res = await fetch("./words-3000.json", { cache: "no-store" }); if (res.ok) { const data = await res.json(); const rawList = Array.isArray(data) ? data : (Array.isArray(data?.words) ? data.words : []); if (rawList.length > 0) { const merged = dedupeItems([...words1000, ...rawList.map((w, i) => makeWord(w, i, "w3", "b1", "words-3000")).filter(x => x.en && x.tr)], x => `${norm(x.en)}::${norm(x.tr)}` ); const added = merged.length - words1000.length; words1000 = merged; notes.push(`words-3000 (+${Math.max(0, added)})`); } } } catch {} try { const res = await fetch("./sectors.json", { cache: "no-store" }); if (res.ok) { const data = await res.json(); const rawEntries = Array.isArray(data) ? data : (Array.isArray(data?.entries) ? data.entries : []); if (rawEntries.length > 0) { const extra = rawEntries.map((e, i) => ({ id: e.id || `sec_${i + 1}`, sector: String(e.sector || "phrases").toLowerCase(), en: stripTrailingNumbers(e.en || e.word || ""), tr: stripTrailingNumbers(e.tr || ""), synonyms: Array.isArray(e.synonyms) ? e.synonyms.map(stripTrailingNumbers).filter(Boolean) : [], exEn: stripTrailingNumbers(e.exEn || e.example || ""), exTr: stripTrailingNumbers(e.exTr || ""), memo: e.memo || "sectors.json" })).filter(x => x.en && x.tr); const mergedSectors = dedupeItems([...sectorEntries, ...extra], x => `${x.sector}::${norm(x.en)}` ); const added = mergedSectors.length - sectorEntries.length; sectorEntries.length = 0; sectorEntries.push(...mergedSectors); notes.push(`sectors (+${Math.max(0, added)})`); } } } catch {} ALL = dedupeItems([...sectorEntries, ...words1000], x => `${x.sector}::${norm(x.en)}::${norm(x.tr)}` ); document.getElementById("pool-note").textContent = notes.length ? `okmen pc • Aktif: ${notes.join(" + ")} (Toplam ${ALL.length})` : `okmen pc • Dahili yedek havuz (${ALL.length} kayıt)`; buildSession(); }
+
+    populateStorySelect();
+    buildSession();
+    loadExternalWords();
+    loadStories();
+  </script>
+</body>
+</html>
