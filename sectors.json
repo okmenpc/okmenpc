@@ -1,0 +1,688 @@
+{
+  "meta": {
+    "name": "sectors",
+    "count": 68
+  },
+  "entries": [
+    {
+      "id": "phrases_001",
+      "sector": "phrases",
+      "en": "pick up a language",
+      "tr": "dili pratikle kapmak",
+      "synonyms": [],
+      "exEn": "You pick up phrases quickly at work.",
+      "exTr": "İşte kalıpları çabuk kaparsın.",
+      "memo": "Günlük kalıp."
+    },
+    {
+      "id": "phrases_002",
+      "sector": "phrases",
+      "en": "get used to",
+      "tr": "alışmak",
+      "synonyms": [],
+      "exEn": "It takes time to get used to new rules.",
+      "exTr": "Yeni kurallara alışmak zaman alır.",
+      "memo": "Adaptasyon."
+    },
+    {
+      "id": "phrases_003",
+      "sector": "phrases",
+      "en": "make ends meet",
+      "tr": "ay sonunu getirmek",
+      "synonyms": [],
+      "exEn": "Tracking bills helps make ends meet.",
+      "exTr": "Faturaları takip etmek ay sonunu getirir.",
+      "memo": "Bütçe deyimi."
+    },
+    {
+      "id": "phrases_004",
+      "sector": "phrases",
+      "en": "rule out",
+      "tr": "ihtimal dışı bırakmak",
+      "synonyms": [],
+      "exEn": "We cannot rule out a short delay.",
+      "exTr": "Kısa bir gecikmeyi dışlayamayız.",
+      "memo": "Resmi ifade."
+    },
+    {
+      "id": "phrases_005",
+      "sector": "phrases",
+      "en": "put off",
+      "tr": "ertelemek",
+      "synonyms": [],
+      "exEn": "Don't put off renewing your documents.",
+      "exTr": "Belgelerini yenilemeyi erteleme.",
+      "memo": "Phrasal verb."
+    },
+    {
+      "id": "phrases_006",
+      "sector": "phrases",
+      "en": "figure out",
+      "tr": "çözmek / anlamak",
+      "synonyms": [],
+      "exEn": "We will figure out the schedule.",
+      "exTr": "Takvimi çözeceğiz.",
+      "memo": "Problem çözme."
+    },
+    {
+      "id": "phrases_007",
+      "sector": "phrases",
+      "en": "look forward to",
+      "tr": "dört gözle beklemek",
+      "synonyms": [],
+      "exEn": "I look forward to your reply.",
+      "exTr": "Yanıtını dört gözle bekliyorum.",
+      "memo": "Kapanış kalıbı."
+    },
+    {
+      "id": "phrases_008",
+      "sector": "phrases",
+      "en": "keep in mind",
+      "tr": "akılda tutmak",
+      "synonyms": [],
+      "exEn": "Keep in mind that offices close early.",
+      "exTr": "Ofislerin erken kapandığını aklında tut.",
+      "memo": "Uyarı kalıbı."
+    },
+    {
+      "id": "phrases_009",
+      "sector": "phrases",
+      "en": "take advantage of",
+      "tr": "faydalanmak",
+      "synonyms": [],
+      "exEn": "Take advantage of free practice tools.",
+      "exTr": "Ücretsiz pratik araçlarından faydalan.",
+      "memo": "Fırsat kalıbı."
+    },
+    {
+      "id": "phrases_010",
+      "sector": "phrases",
+      "en": "run out of",
+      "tr": "tükenmek",
+      "synonyms": [],
+      "exEn": "We ran out of time before the end.",
+      "exTr": "Bitmeden vaktimiz tükendi.",
+      "memo": "Eksilme ifadesi."
+    },
+    {
+      "id": "phrases_011",
+      "sector": "phrases",
+      "en": "come up with",
+      "tr": "bulmak / üretmek",
+      "synonyms": [],
+      "exEn": "She came up with a practical plan.",
+      "exTr": "Pratik bir plan buldu.",
+      "memo": "Fikir üretme."
+    },
+    {
+      "id": "phrases_012",
+      "sector": "phrases",
+      "en": "in charge of",
+      "tr": "sorumlu",
+      "synonyms": [],
+      "exEn": "Who is in charge of bookings?",
+      "exTr": "Rezervasyonlardan kim sorumlu?",
+      "memo": "Görev ifadesi."
+    },
+    {
+      "id": "dialogues_001",
+      "sector": "dialogues",
+      "en": "A: Licence and insurance, please. B: Here you are.",
+      "tr": "A: Ehliyet ve sigorta lütfen. B: Buyurun.",
+      "synonyms": [],
+      "exEn": "A: Routine check. B: My driving licence is digital.",
+      "exTr": "A: Rutin kontrol. B: Ehliyetim dijital.",
+      "memo": "Trafik çevirmesi."
+    },
+    {
+      "id": "dialogues_002",
+      "sector": "dialogues",
+      "en": "A: Are bills included? B: Only water is included.",
+      "tr": "A: Faturalar dahil mi? B: Sadece su dahil.",
+      "synonyms": [],
+      "exEn": "A: What about council tax? B: That is paid separately.",
+      "exTr": "A: Belediye vergisi? B: O ayrı ödenir.",
+      "memo": "Ev kiralama."
+    },
+    {
+      "id": "dialogues_003",
+      "sector": "dialogues",
+      "en": "A: Any allergies? B: No, just a sore throat.",
+      "tr": "A: Alerji var mı? B: Hayır, sadece boğaz ağrısı.",
+      "synonyms": [],
+      "exEn": "A: Take this twice a day. B: After meals?",
+      "exTr": "A: Günde iki kez al. B: Yemeklerden sonra mı?",
+      "memo": "Eczane / sağlık."
+    },
+    {
+      "id": "dialogues_004",
+      "sector": "dialogues",
+      "en": "A: Proof of address? B: Here is my bank statement.",
+      "tr": "A: Adres belgesi? B: Banka ekstren burada.",
+      "synonyms": [],
+      "exEn": "A: Do you need photo ID too? B: Yes, a passport.",
+      "exTr": "A: Fotoğraflı kimlik de? B: Evet, pasaport.",
+      "memo": "Banka başvurusu."
+    },
+    {
+      "id": "dialogues_005",
+      "sector": "dialogues",
+      "en": "A: Can I reschedule? B: Yes, next Tuesday is free.",
+      "tr": "A: Erteleyebilir miyim? B: Evet, gelecek Salı boş.",
+      "synonyms": [],
+      "exEn": "A: Should I confirm by email? B: That helps.",
+      "exTr": "A: E-postayla onaylayayım mı? B: İyi olur.",
+      "memo": "Randevu değişikliği."
+    },
+    {
+      "id": "dialogues_006",
+      "sector": "dialogues",
+      "en": "A: Is this seat taken? B: No, go ahead.",
+      "tr": "A: Bu koltuk dolu mu? B: Hayır, buyurun.",
+      "synonyms": [],
+      "exEn": "A: Does this train stop at Waverley? B: Yes, next stop.",
+      "exTr": "A: Bu tren Waverley'de durur mu? B: Evet, sıradaki durak.",
+      "memo": "Toplu taşıma."
+    },
+    {
+      "id": "dialogues_007",
+      "sector": "dialogues",
+      "en": "A: How much is the deposit? B: One month's rent.",
+      "tr": "A: Depozito ne kadar? B: Bir aylık kira.",
+      "synonyms": [],
+      "exEn": "A: Is it refundable? B: Yes, after inspection.",
+      "exTr": "A: İade edilebilir mi? B: Evet, kontrolden sonra.",
+      "memo": "Konut şartları."
+    },
+    {
+      "id": "dialogues_008",
+      "sector": "dialogues",
+      "en": "A: Where is the GP surgery? B: Turn left at the corner.",
+      "tr": "A: Aile hekimi nerede? B: Köşeden sola dön.",
+      "synonyms": [],
+      "exEn": "A: Do I need to register first? B: Yes, bring ID.",
+      "exTr": "A: Önce kayıt olmam gerekir mi? B: Evet, kimlik getir.",
+      "memo": "Sağlık kaydı."
+    },
+    {
+      "id": "traffic_001",
+      "sector": "traffic",
+      "en": "roundabout",
+      "tr": "döner kavşak",
+      "synonyms": [],
+      "exEn": "Take the second exit at the roundabout.",
+      "exTr": "Kavşaktan ikinci çıkıştan çık.",
+      "memo": "UK kavşak."
+    },
+    {
+      "id": "traffic_002",
+      "sector": "traffic",
+      "en": "speed limit",
+      "tr": "hız sınırı",
+      "synonyms": [],
+      "exEn": "Watch the speed limit near schools.",
+      "exTr": "Okul yakınında hız sınırına dikkat et.",
+      "memo": "Hız kuralı."
+    },
+    {
+      "id": "traffic_003",
+      "sector": "traffic",
+      "en": "give way",
+      "tr": "yol ver",
+      "synonyms": [],
+      "exEn": "Give way to traffic from the right.",
+      "exTr": "Sağdan gelen trafiğe yol ver.",
+      "memo": "Öncelik levhası."
+    },
+    {
+      "id": "traffic_004",
+      "sector": "traffic",
+      "en": "zebra crossing",
+      "tr": "yaya geçidi",
+      "synonyms": [],
+      "exEn": "Stop for pedestrians at the zebra crossing.",
+      "exTr": "Yaya geçidinde yayalar için dur.",
+      "memo": "Yaya güvenliği."
+    },
+    {
+      "id": "traffic_005",
+      "sector": "traffic",
+      "en": "hard shoulder",
+      "tr": "emniyet şeridi",
+      "synonyms": [],
+      "exEn": "Pull onto the hard shoulder only in emergencies.",
+      "exTr": "Sadece acil durumda emniyet şeridine çek.",
+      "memo": "Otoyol kuralı."
+    },
+    {
+      "id": "traffic_006",
+      "sector": "traffic",
+      "en": "blind spot",
+      "tr": "kör nokta",
+      "synonyms": [],
+      "exEn": "Check your blind spot before changing lanes.",
+      "exTr": "Şerit değiştirmeden önce kör noktanı kontrol et.",
+      "memo": "Ayna kontrolü."
+    },
+    {
+      "id": "traffic_007",
+      "sector": "traffic",
+      "en": "MOT test",
+      "tr": "araç muayenesi",
+      "synonyms": [],
+      "exEn": "Book the MOT test before it expires.",
+      "exTr": "Süresi dolmadan araç muayenesini yaptır.",
+      "memo": "UK muayene."
+    },
+    {
+      "id": "traffic_008",
+      "sector": "traffic",
+      "en": "provisional licence",
+      "tr": "aday / geçici ehliyet",
+      "synonyms": [],
+      "exEn": "A provisional licence allows CBT training.",
+      "exTr": "Geçici ehliyet CBT eğitimine izin verir.",
+      "memo": "Ehliyet türü."
+    },
+    {
+      "id": "traffic_009",
+      "sector": "traffic",
+      "en": "one-way street",
+      "tr": "tek yönlü sokak",
+      "synonyms": [],
+      "exEn": "Do not enter a one-way street from the front.",
+      "exTr": "Tek yönlü sokağa tersten girme.",
+      "memo": "Yön levhası."
+    },
+    {
+      "id": "traffic_010",
+      "sector": "traffic",
+      "en": "hazard lights",
+      "tr": "dörtlü flaşör",
+      "synonyms": [],
+      "exEn": "Switch on hazard lights if you break down.",
+      "exTr": "Arıza yaparsan dörtlü flaşörü yak.",
+      "memo": "Acil sinyal."
+    },
+    {
+      "id": "traffic_011",
+      "sector": "traffic",
+      "en": "junction",
+      "tr": "kavşak",
+      "synonyms": [],
+      "exEn": "Approach the junction in a lower gear.",
+      "exTr": "Kavşağa daha düşük vitesle yaklaş.",
+      "memo": "Kavşak sürüşü."
+    },
+    {
+      "id": "traffic_012",
+      "sector": "traffic",
+      "en": "indicator",
+      "tr": "sinyal lambası",
+      "synonyms": [],
+      "exEn": "Signal early with your indicator.",
+      "exTr": "Sinyal lambasıyla erken sinyal ver.",
+      "memo": "Sinyal kuralı."
+    },
+    {
+      "id": "housing_001",
+      "sector": "housing",
+      "en": "flat",
+      "tr": "daire",
+      "synonyms": [],
+      "exEn": "Is council tax included in the flat rent?",
+      "exTr": "Daire kirasında belediye vergisi dahil mi?",
+      "memo": "UK kira notu."
+    },
+    {
+      "id": "housing_002",
+      "sector": "housing",
+      "en": "council tax",
+      "tr": "belediye vergisi",
+      "synonyms": [],
+      "exEn": "Register for council tax when moving in.",
+      "exTr": "Taşınınca belediye vergisine kaydol.",
+      "memo": "Yerel vergi."
+    },
+    {
+      "id": "housing_003",
+      "sector": "housing",
+      "en": "tenancy agreement",
+      "tr": "kira sözleşmesi",
+      "synonyms": [],
+      "exEn": "Read the tenancy agreement carefully.",
+      "exTr": "Kira sözleşmesini dikkatle oku.",
+      "memo": "Sözleşme."
+    },
+    {
+      "id": "housing_004",
+      "sector": "housing",
+      "en": "security deposit",
+      "tr": "güvence bedeli / depozito",
+      "synonyms": [],
+      "exEn": "The deposit is held in a scheme.",
+      "exTr": "Depozito bir koruma sisteminde tutulur.",
+      "memo": "Depozito."
+    },
+    {
+      "id": "housing_005",
+      "sector": "housing",
+      "en": "utility bill",
+      "tr": "fatura (elektrik/gaz/su)",
+      "synonyms": [],
+      "exEn": "Submit meter readings to avoid estimated bills.",
+      "exTr": "Tahmini fatura için sayaç oku.",
+      "memo": "Faturalar."
+    },
+    {
+      "id": "housing_006",
+      "sector": "housing",
+      "en": "landlord",
+      "tr": "ev sahibi",
+      "synonyms": [],
+      "exEn": "Report heating faults to the landlord.",
+      "exTr": "Isıtma arızasını ev sahibine bildir.",
+      "memo": "Kiralama."
+    },
+    {
+      "id": "housing_007",
+      "sector": "housing",
+      "en": "tenant",
+      "tr": "kiracı",
+      "synonyms": [],
+      "exEn": "The tenant keeps the property clean.",
+      "exTr": "Kiracı mülkü temiz tutar.",
+      "memo": "Kiralama."
+    },
+    {
+      "id": "housing_008",
+      "sector": "housing",
+      "en": "inventory",
+      "tr": "demirbaş listesi",
+      "synonyms": [],
+      "exEn": "Check photos against the inventory.",
+      "exTr": "Fotoğrafları demirbaş listesiyle karşılaştır.",
+      "memo": "Teslim tutanağı."
+    },
+    {
+      "id": "housing_009",
+      "sector": "housing",
+      "en": "notice period",
+      "tr": "ihbar süresi",
+      "synonyms": [],
+      "exEn": "Give one month's notice in writing.",
+      "exTr": "Yazılı olarak bir ay ihbar ver.",
+      "memo": "Çıkış süresi."
+    },
+    {
+      "id": "housing_010",
+      "sector": "housing",
+      "en": "boiler",
+      "tr": "kombi / kazan",
+      "synonyms": [],
+      "exEn": "Service the boiler once a year.",
+      "exTr": "Kombiye yılda bir bakım yaptır.",
+      "memo": "Isıtma."
+    },
+    {
+      "id": "housing_011",
+      "sector": "housing",
+      "en": "sublet",
+      "tr": "alt kiralama",
+      "synonyms": [],
+      "exEn": "Subletting usually needs written permission.",
+      "exTr": "Alt kiralama genelde yazılı izin ister.",
+      "memo": "Kira kuralı."
+    },
+    {
+      "id": "housing_012",
+      "sector": "housing",
+      "en": "arrears",
+      "tr": "ödenmemiş borç / gecikme",
+      "synonyms": [],
+      "exEn": "Contact support early to avoid arrears.",
+      "exTr": "Gecikmeyi önlemek için erken yaz.",
+      "memo": "Ödeme takibi."
+    },
+    {
+      "id": "health_001",
+      "sector": "health",
+      "en": "chemist",
+      "tr": "eczane",
+      "synonyms": [],
+      "exEn": "Pick up the prescription at the chemist.",
+      "exTr": "Reçeteyi eczaneden al.",
+      "memo": "Eczane."
+    },
+    {
+      "id": "health_002",
+      "sector": "health",
+      "en": "GP surgery",
+      "tr": "aile hekimi kliniği",
+      "synonyms": [],
+      "exEn": "Register with a local GP surgery.",
+      "exTr": "Yerel aile hekimi kliniğine kaydol.",
+      "memo": "Birinci basamak."
+    },
+    {
+      "id": "health_003",
+      "sector": "health",
+      "en": "prescription",
+      "tr": "reçete",
+      "synonyms": [],
+      "exEn": "Repeat prescriptions can be ordered online.",
+      "exTr": "Tekrar reçeteler çevrimiçi istenir.",
+      "memo": "İlaç."
+    },
+    {
+      "id": "health_004",
+      "sector": "health",
+      "en": "appointment",
+      "tr": "randevu",
+      "synonyms": [],
+      "exEn": "Arrive ten minutes before your appointment.",
+      "exTr": "Randevudan on dakika önce gel.",
+      "memo": "Klinik."
+    },
+    {
+      "id": "health_005",
+      "sector": "health",
+      "en": "symptom",
+      "tr": "belirti",
+      "synonyms": [],
+      "exEn": "Describe each symptom clearly to the nurse.",
+      "exTr": "Her belirtiyi hemşireye net anlat.",
+      "memo": "Muayene."
+    },
+    {
+      "id": "health_006",
+      "sector": "health",
+      "en": "allergy",
+      "tr": "alerji",
+      "synonyms": [],
+      "exEn": "Mention any drug allergy first.",
+      "exTr": "Varsa ilaç alerjisini önce söyle.",
+      "memo": "Güvenlik."
+    },
+    {
+      "id": "health_007",
+      "sector": "health",
+      "en": "dosage",
+      "tr": "doz",
+      "synonyms": [],
+      "exEn": "Follow the dosage printed on the box.",
+      "exTr": "Kutudaki doza göre kullan.",
+      "memo": "Kullanım."
+    },
+    {
+      "id": "health_008",
+      "sector": "health",
+      "en": "side effect",
+      "tr": "yan etki",
+      "synonyms": [],
+      "exEn": "Ask about possible side effects.",
+      "exTr": "Olası yan etkileri sor.",
+      "memo": "Bilgilendirme."
+    },
+    {
+      "id": "health_009",
+      "sector": "health",
+      "en": "urgent care",
+      "tr": "acil bakım",
+      "synonyms": [],
+      "exEn": "Use urgent care for non-life-threatening issues.",
+      "exTr": "Hayati olmayan acillerde acil bakıma git.",
+      "memo": "Sağlık hattı."
+    },
+    {
+      "id": "health_010",
+      "sector": "health",
+      "en": "referral",
+      "tr": "sevk",
+      "synonyms": [],
+      "exEn": "The doctor issued a specialist referral.",
+      "exTr": "Doktor uzman sevki verdi.",
+      "memo": "Sevk."
+    },
+    {
+      "id": "health_011",
+      "sector": "health",
+      "en": "fever",
+      "tr": "ateş",
+      "synonyms": [],
+      "exEn": "Drink plenty of fluids during a fever.",
+      "exTr": "Ateş sırasında bol sıvı tüket.",
+      "memo": "Belirti."
+    },
+    {
+      "id": "health_012",
+      "sector": "health",
+      "en": "painkiller",
+      "tr": "ağrı kesici",
+      "synonyms": [],
+      "exEn": "Take a mild painkiller if advised.",
+      "exTr": "Önerilirse hafif ağrı kesici al.",
+      "memo": "İlaç."
+    },
+    {
+      "id": "finance_001",
+      "sector": "finance",
+      "en": "direct debit",
+      "tr": "otomatik ödeme",
+      "synonyms": [],
+      "exEn": "Set up a direct debit for monthly bills.",
+      "exTr": "Aylık faturalar için otomatik ödeme kur.",
+      "memo": "Banka."
+    },
+    {
+      "id": "finance_002",
+      "sector": "finance",
+      "en": "standing order",
+      "tr": "düzenli talimat",
+      "synonyms": [],
+      "exEn": "Use a standing order for fixed transfers.",
+      "exTr": "Sabit transferler için düzenli talimat ver.",
+      "memo": "Transfer."
+    },
+    {
+      "id": "finance_003",
+      "sector": "finance",
+      "en": "bank statement",
+      "tr": "banka ekstresi",
+      "synonyms": [],
+      "exEn": "Download a three-month bank statement.",
+      "exTr": "Üç aylık banka ekstresini indir.",
+      "memo": "Belge."
+    },
+    {
+      "id": "finance_004",
+      "sector": "finance",
+      "en": "sort code",
+      "tr": "şube kodu (UK)",
+      "synonyms": [],
+      "exEn": "Enter the six-digit sort code accurately.",
+      "exTr": "Altı haneli şube kodunu doğru gir.",
+      "memo": "UK banka."
+    },
+    {
+      "id": "finance_005",
+      "sector": "finance",
+      "en": "account number",
+      "tr": "hesap numarası",
+      "synonyms": [],
+      "exEn": "Double-check the account number before sending.",
+      "exTr": "Göndermeden önce hesap no'yu kontrol et.",
+      "memo": "Transfer."
+    },
+    {
+      "id": "finance_006",
+      "sector": "finance",
+      "en": "overdraft",
+      "tr": "ekside bakiye / kredili mevduat",
+      "synonyms": [],
+      "exEn": "Avoid unplanned overdraft fees.",
+      "exTr": "Plansız ekside kalma ücretinden kaçın.",
+      "memo": "Bakiye."
+    },
+    {
+      "id": "finance_007",
+      "sector": "finance",
+      "en": "exchange rate",
+      "tr": "döviz kuru",
+      "synonyms": [],
+      "exEn": "Compare the exchange rate before converting.",
+      "exTr": "Çevirmeden önce kuru karşılaştır.",
+      "memo": "Döviz."
+    },
+    {
+      "id": "finance_008",
+      "sector": "finance",
+      "en": "transaction fee",
+      "tr": "işlem ücreti",
+      "synonyms": [],
+      "exEn": "Check if there is an international fee.",
+      "exTr": "Uluslararası ücret var mı kontrol et.",
+      "memo": "Komisyon."
+    },
+    {
+      "id": "finance_009",
+      "sector": "finance",
+      "en": "refund",
+      "tr": "iade",
+      "synonyms": [],
+      "exEn": "Keep proof of purchase for a refund.",
+      "exTr": "İade için alışveriş kanıtını sakla.",
+      "memo": "İade."
+    },
+    {
+      "id": "finance_010",
+      "sector": "finance",
+      "en": "invoice",
+      "tr": "fatura",
+      "synonyms": [],
+      "exEn": "Request a VAT invoice for records.",
+      "exTr": "Kayıtlar için KDV'li fatura iste.",
+      "memo": "Muhasebe."
+    },
+    {
+      "id": "finance_011",
+      "sector": "finance",
+      "en": "savings",
+      "tr": "birikim",
+      "synonyms": [],
+      "exEn": "Transfer a fixed sum to savings.",
+      "exTr": "Birikime sabit tutar aktar.",
+      "memo": "Tasarruf."
+    },
+    {
+      "id": "finance_012",
+      "sector": "finance",
+      "en": "tax return",
+      "tr": "vergi beyannamesi",
+      "synonyms": [],
+      "exEn": "File your tax return before the deadline.",
+      "exTr": "Vergi beyannamesini son tarihten önce ver.",
+      "memo": "Vergi."
+    }
+  ]
+}
