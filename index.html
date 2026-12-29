@@ -1,88 +1,152 @@
-async function loadExternalWords() {
-  const notes = [];
-
-  // 1. words-1000.json
-  try {
-    const res = await fetch("./words-1000.json", { cache: "no-store" });
-    if (res.ok) {
-      const data = await res.json();
-      const rawList = Array.isArray(data) ? data : (Array.isArray(data?.words) ? data.words : []);
-      if (rawList.length > 0) {
-        words1000 = rawList.map((w, i) => {
-          const en = w.en || w.word || "";
-          return {
-            id: w.id || ("w" + (i + 1)),
-            sector: "words1000",
-            level: String(w.level || "a1").toLowerCase(),
-            en,
-            tr: w.tr || "",
-            synonyms: Array.isArray(w.synonyms) ? w.synonyms : [],
-            exEn: w.exEn || w.example || `Use "${en}" in daily English.`,
-            exTr: w.exTr || `"${en}" kelimesini günlük İngilizcede kullan.`,
-            memo: w.memo || `words-1000 • ${i + 1}/${rawList.length}`
-          };
-        }).filter(x => x.en && x.tr);
-        notes.push(`words-1000 (${words1000.length})`);
-      }
-    }
-  } catch {}
-
-  // 2. words-3000.json (ek kelime paketi)
-  try {
-    const res = await fetch("./words-3000.json", { cache: "no-store" });
-    if (res.ok) {
-      const data = await res.json();
-      const rawList = Array.isArray(data) ? data : (Array.isArray(data?.words) ? data.words : []);
-      if (rawList.length > 0) {
-        const existingIds = new Set(words1000.map(x => x.id));
-        const extraWords = rawList.map((w, i) => {
-          const en = w.en || w.word || "";
-          const id = w.id || ("w3_" + (i + 1));
-          return {
-            id,
-            sector: "words1000",
-            level: String(w.level || "b1").toLowerCase(),
-            en,
-            tr: w.tr || "",
-            synonyms: Array.isArray(w.synonyms) ? w.synonyms : [],
-            exEn: w.exEn || w.example || `Use "${en}" in daily English.`,
-            exTr: w.exTr || `"${en}" kelimesini günlük İngilizcede kullan.`,
-            memo: w.memo || `words-3000 • ${i + 1}/${rawList.length}`
-          };
-        }).filter(x => x.en && x.tr && !existingIds.has(x.id));
-        words1000 = [...words1000, ...extraWords];
-        notes.push(`words-3000 (+${extraWords.length})`);
-      }
-    }
-  } catch {}
-
-  // 3. sectors.json (konu ve senaryo havuzu)
-  try {
-    const res = await fetch("./sectors.json", { cache: "no-store" });
-    if (res.ok) {
-      const data = await res.json();
-      const rawEntries = Array.isArray(data) ? data : (Array.isArray(data?.entries) ? data.entries : []);
-      if (rawEntries.length > 0) {
-        const existingIds = new Set(sectorEntries.map(x => x.id));
-        const extraSectors = rawEntries.map((e, i) => ({
-          id: e.id || ("sec_" + (i + 1)),
-          sector: String(e.sector || "phrases").toLowerCase(),
-          en: e.en || e.word || "",
-          tr: e.tr || "",
-          synonyms: Array.isArray(e.synonyms) ? e.synonyms : [],
-          exEn: e.exEn || e.example || "",
-          exTr: e.exTr || "",
-          memo: e.memo || "sectors.json"
-        })).filter(x => x.en && x.tr && !existingIds.has(x.id));
-        sectorEntries.push(...extraSectors);
-        notes.push(`sectors (+${extraSectors.length})`);
-      }
-    }
-  } catch {}
-
-  ALL = [...sectorEntries, ...words1000];
-  document.getElementById("pool-note").textContent = notes.length
-    ? `okmen pc • Aktif: ${notes.join(" + ")} (Toplam ${ALL.length})`
-    : `okmen pc • Dahili yedek havuz (${ALL.length} kayıt)`;
-  buildSession();
-}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0f172a">
+  <title>okmen pc — EN ↔ TR</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: #0f172a; color: #f8fafc; padding: 14px; }
+    .app { max-width: 520px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; background: #1e293b; padding: 12px 14px; border-radius: 14px; margin-bottom: 10px; border: 1px solid #334155; }
+    .brand { font-weight: 800; font-size: 18px; color: #facc15; }
+    .stats { display: flex; gap: 8px; font-size: 12px; font-weight: 700; }
+    .pill { background: #0f172a; padding: 5px 9px; border-radius: 999px; border: 1px solid #334155; }
+    .progress-wrap { background: #1e293b; border-radius: 999px; height: 10px; overflow: hidden; margin-bottom: 10px; border: 1px solid #334155; }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #facc15, #22c55e); transition: width 0.25s ease; }
+    .banner { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 9px 12px; font-size: 12px; color: #cbd5e1; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .banner strong { color: #facc15; }
+    .controls { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+    select, button.chip { border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; padding: 9px 10px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    select { flex: 1; min-width: 165px; }
+    button.chip.active { background: #facc15; color: #0f172a; border-color: #facc15; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 18px; padding: 18px; margin-bottom: 12px; }
+    .meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #94a3b8; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+    .sector-badge { background: #334155; color: #f8fafc; padding: 4px 9px; border-radius: 999px; font-weight: 700; }
+    .srs-badge { background: #0f172a; color: #38bdf8; padding: 4px 9px; border-radius: 999px; font-weight: 700; border: 1px solid #1e3a5f; }
+    .word { font-size: 24px; font-weight: 800; text-align: center; margin: 8px 0 6px; color: #fff; }
+    .sub { font-size: 15px; text-align: center; color: #cbd5e1; margin-bottom: 10px; min-height: 20px; }
+    .example-box { background: #0f172a; border: 1px solid #334155; padding: 10px 12px; border-radius: 12px; font-size: 13px; color: #e2e8f0; margin-bottom: 10px; line-height: 1.45; }
+    .example-tr { color: #94a3b8; font-size: 12.5px; margin-top: 3px; }
+    .memo { background: #0f172a; border-left: 4px solid #facc15; padding: 9px 12px; border-radius: 10px; font-size: 12.5px; color: #e2e8f0; margin-bottom: 12px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    button.btn { flex: 1; min-width: 88px; padding: 11px 12px; border: none; border-radius: 12px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .btn-yellow { background: #facc15; color: #0f172a; }
+    .btn-blue { background: #2563eb; color: #fff; }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-slate { background: #334155; color: #f8fafc; }
+    .btn-red { background: #dc2626; color: #fff; }
+    .opt { display: block; width: 100%; text-align: left; padding: 12px 13px; margin: 7px 0; border-radius: 12px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; font-size: 14.5px; font-weight: 600; cursor: pointer; }
+    .opt.ok { background: #14532d; border-color: #22c55e; color: #dcfce7; }
+    .opt.bad { background: #7f1d1d; border-color: #ef4444; color: #fee2e2; }
+    input.type-box { width: 100%; padding: 12px 13px; border-radius: 12px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 15px; margin-bottom: 9px; }
+    .feedback { margin-top: 11px; font-size: 13.5px; font-weight: 700; min-height: 22px; text-align: center; }
+    .ok-text { color: #4ade80; }
+    .bad-text { color: #f87171; }
+    .hidden { display: none; }
+    .backup-bar { display: flex; gap: 8px; margin-bottom: 8px; }
+    .footer-note { font-size: 11.5px; color: #94a3b8; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">okmen pc</div>
+      <div class="stats">
+        <div class="pill" id="streak-pill">🔥 0 gün</div>
+        <div class="pill" id="xp-pill">⚡ 0 XP</div>
+      </div>
+    </div>
+    <div class="progress-wrap"><div class="progress-bar" id="session-bar"></div></div>
+    <div class="banner">
+      <span id="level-status">Seviye Kilitli: <strong>A1 Temel</strong></span>
+      <button class="chip" id="retry-btn" onclick="startRetrySession()">Telafi (0)</button>
+    </div>
+    <div class="controls">
+      <select id="deck-select" onchange="changeDeck()">
+        <option value="a1">A1 Seviyesi (Temel)</option>
+        <option value="a2">A2 Seviyesi (Günlük Akıcı)</option>
+        <option value="b1">B1 Seviyesi (Orta)</option>
+        <option value="b2">B2 Seviyesi (Üst-Orta)</option>
+        <option value="phrases">Kalıplar & Deyimler</option>
+        <option value="words1000">1000 Kelime Havuzu</option>
+        <option value="dialogues">Gerçek Senaryolar</option>
+        <option value="traffic">Trafik & Ehliyet</option>
+        <option value="housing">Konut & Fatura</option>
+        <option value="health">Sağlık & Acil</option>
+        <option value="finance">Banka & Resmi</option>
+        <option value="weak">Zorlandıklarım</option>
+      </select>
+      <button class="chip active" id="dir-btn" onclick="toggleDir()">EN → TR</button>
+    </div>
+    <div class="controls">
+      <button class="chip active" id="mode-mcq" onclick="setMode('mcq')">1. Seç</button>
+      <button class="chip" id="mode-type" onclick="setMode('type')">2. Yaz</button>
+      <button class="chip" id="mode-speak" onclick="setMode('speak')">3. Söyle</button>
+      <button class="chip" id="mode-dict" onclick="setMode('dict')">4. Dinle-Yaz</button>
+    </div>
+    <div class="card">
+      <div class="meta">
+        <span id="q-counter">Oturum 1 / 10</span>
+        <div style="display:flex;gap:6px;">
+          <span class="sector-badge" id="sector-badge">A1 Temel</span>
+          <span class="srs-badge" id="srs-level">Kutu 1</span>
+        </div>
+      </div>
+      <div class="word" id="prompt-word"></div>
+      <div class="sub" id="hint-sub"></div>
+      <div class="example-box" id="example-box"></div>
+      <div class="memo" id="memo-box"></div>
+      <div class="row" style="margin-bottom:11px;">
+        <button class="btn btn-blue" onclick="speakPrompt(1.0)">🔊 Dinle</button>
+        <button class="btn btn-slate" onclick="speakPrompt(0.65)">🐢 Yavaş</button>
+        <button class="btn btn-slate" onclick="toggleMemo()">💡 İpucu</button>
+      </div>
+      <div id="view-mcq"><div id="mcq-options"></div></div>
+      <div id="view-type" class="hidden">
+        <input class="type-box" id="type-input" type="text" placeholder="Karşılığını yaz..." onkeydown="if(event.key==='Enter') checkTyped()">
+        <button class="btn btn-yellow" style="width:100%;" onclick="checkTyped()">Kontrol Et</button>
+      </div>
+      <div id="view-speak" class="hidden">
+        <div class="row">
+          <button class="btn btn-green" onclick="startMic()">🎤 Mikrofonu Aç</button>
+          <button class="btn btn-slate" onclick="gradeManual(true)">Doğru Söyledim</button>
+          <button class="btn btn-red" onclick="gradeManual(false)">Tekrar</button>
+        </div>
+      </div>
+      <div id="view-dict" class="hidden">
+        <div class="row" style="margin-bottom:8px;"><button class="btn btn-blue" onclick="speakPrompt(0.85)">🎧 İfadeyi Dinle</button></div>
+        <input class="type-box" id="dict-input" type="text" placeholder="Duyduğun İngilizceyi yaz..." onkeydown="if(event.key==='Enter') checkDictation()">
+        <button class="btn btn-yellow" style="width:100%;" onclick="checkDictation()">Yazımı Kontrol Et</button>
+      </div>
+      <div class="feedback" id="feedback"></div>
+      <div class="row" style="margin-top:11px;">
+        <button class="btn btn-yellow hidden" id="next-btn" onclick="nextQuestion()">Sonraki Kart ➡️</button>
+        <button class="btn btn-green hidden" id="repeat-deck-btn" onclick="resetCurrentDeckSeen()">Bu Desteyi Manuel Sıfırla ↩️</button>
+      </div>
+    </div>
+    <div class="backup-bar">
+      <button class="btn btn-slate" onclick="exportProgress()">⬇️ Yedekle (JSON)</button>
+      <button class="btn btn-slate" onclick="document.getElementById('import-file').click()">⬆️ Geri Yükle</button>
+      <input type="file" id="import-file" accept=".json" class="hidden" onchange="importProgress(event)">
+    </div>
+    <div class="footer-note" id="pool-note">okmen pc • JSON havuzu kontrol ediliyor...</div>
+  </div>
+  <script>
+    const SECTOR_LABELS = {
+      a1:"A1 Temel", a2:"A2 Seviye", b1:"B1 Orta", b2:"B2 Üst-Orta",
+      phrases:"Kalıplar", words1000:"1000 Kelime", dialogues:"Senaryo",
+      traffic:"Trafik", housing:"Konut", health:"Sağlık", finance:"Banka"
+    };
+    const sectorEntries = [
+      { id:"a1_1", sector:"a1", en:"My name is...", tr:"Benim adım...", synonyms:["adım"], exEn:"My name is Saban, nice to meet you.", exTr:"Adım Şaban, memnun oldum.", memo:"A1 tanışma." },
+      { id:"a1_2", sector:"a1", en:"Where are you from?", tr:"Nerelisin?", synonyms:["nerelisiniz"], exEn:"I am from Turkey, living in Scotland.", exTr:"Türkiyeliyim, İskoçya'da yaşıyorum.", memo:"Köken sorusu." },
+      { id:"a1_3", sector:"a1", en:"What time is it?", tr:"Saat kaç?", synonyms:["saat kacta"], exEn:"What time is the next bus?", exTr:"Sonraki otobüs saat kaçta?", memo:"Saat sorma." },
+      { id:"a1_4", sector:"a1", en:"Can I pay by card?", tr:"Kartla ödeyebilir miyim?", synonyms:["kart gecer mi"], exEn:"Can I pay by card here?", exTr:"Burada kartla ödeyebilir miyim?", memo:"Kasa sorusu." },
+      { id:"a2_1", sector:"a2", en:"I would like to book an appointment.", tr:"Randevu almak istiyorum.", synonyms:["randevu istiyorum"], exEn:"Book an appointment for tomorrow.", exTr:"Yarın için randevu al.", memo:"Klinik/kurum." },
+      { id:"a2_2", sector:"a2", en:"Could you repeat that?", tr:"Tekrar edebilir misin?", synonyms:["tekrarlar misin"], exEn:"Could you repeat that slowly?", exTr:"Yavaşça tekrar eder misin?", memo:"Anlama desteği." },
+      { id:"a2_3", sector:"a2", en:"There is a problem with the bill.", tr:"Faturada sorun var.", synonyms:["fatura hatali"], exEn:"There is a problem with my bill.", exTr:"Faturamda sorun var.", memo:"İtiraz kalıbı." },
+      { id:"b1_1", sector:"b1", en:"sort out", tr:"çözmek / halletmek", synonyms:["duzenlemek"], exEn:"I will sort out the contract.", exTr:"Sözleşmeyi halledeceğim.", memo:"Phrasal verb." },
+      { id:"b1_2", sector:"b1", en:"depend on", tr:"-e bağlı olmak", synonyms:["bagli olmak"], exEn:"It depends on the total cost.", exTr:"Toplam maliyete bağlı.", memo:"Sık kalıp." },
+      { id:"b2_1", sector:"b2", en:"weigh the pros and cons", tr:"artılarını eksilerini
