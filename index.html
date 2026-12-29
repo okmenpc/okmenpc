@@ -215,7 +215,7 @@
   </div>
 
   <script>
-    const KEY = "okmen_pc_v9";
+    const KEY = "okmen_pc_v11";
     const SURVIVAL_ITEMS = [
       { id: "s1", sector: "survival", icon: "⏱️", en: "Give me a sec.", tr: "Bir saniye.", memo: "Süre kazanma" },
       { id: "s2", sector: "survival", icon: "🔁", en: "Say that again?", tr: "Bir daha söyler misin?", memo: "Halk arası tekrar" },
@@ -276,6 +276,33 @@
     const save = () => localStorage.setItem(KEY, JSON.stringify(state));
     const norm = s => String(s || "").toLowerCase().replace(/[^a-z0-9\s]/g, "").trim();
 
+    function dedupeList(list, bySector = false) {
+      const seen = new Set();
+      return list.filter(item => {
+        const key = bySector ? `${item.sector || "all"}:${norm(item.en)}` : norm(item.en);
+        if (!item?.en || seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+    }
+
+    function spreadConsecutiveSectors(list) {
+      const items = list.slice();
+      const result = [];
+      while (items.length) {
+        const prev = result[result.length - 1];
+        const idx = prev
+          ? items.findIndex(x => x.sector !== prev.sector && norm(x.en) !== norm(prev.en))
+          : 0;
+        const pickIdx = idx >= 0 ? idx : 0;
+        const candidate = items.splice(pickIdx, 1)[0];
+        if (!prev || norm(candidate.en) !== norm(prev.en)) {
+          result.push(candidate);
+        }
+      }
+      return result;
+    }
+
     function quickSpeak(text, rate = 1) {
       if (!("speechSynthesis" in window) || !text) return;
       speechSynthesis.cancel();
@@ -309,12 +336,12 @@
     }
     function startRetrySession() {
       const pool = state.wrongIds.length ? ALL_ITEMS.filter(x => state.wrongIds.includes(x.id)) : ALL_ITEMS;
-      session = pool.slice(0, 10); qIndex = 0; setMode("mcq");
+      session = dedupeList(pool).slice(0, 10); qIndex = 0; setMode("mcq");
     }
     function startDailyChallenge() {
       const surv = ALL_ITEMS.filter(x => x.sector === "survival");
-      session = (surv.length ? surv : ALL_ITEMS).slice().sort(() => Math.random() - 0.5).slice(0, 5);
-      qIndex = 0; setMode("mcq");
+      const pool = dedupeList(surv.length ? surv : ALL_ITEMS).sort(() => Math.random() - 0.5);
+      session = pool.slice(0, 5); qIndex = 0; setMode("mcq");
     }
     function setMode(m) {
       mode = m;
@@ -331,11 +358,12 @@
     }
     function toggleMemo() { showMemo = !showMemo; document.getElementById("memo-box").classList.toggle("hidden", !showMemo); }
     function buildSession() {
-      const pool = deck === "all" ? ALL_ITEMS
+      const rawPool = deck === "all" ? ALL_ITEMS
         : deck === "weak" ? ALL_ITEMS.filter(x => state.wrongIds.includes(x.id))
         : ALL_ITEMS.filter(x => x.sector === deck);
-      const basePool = pool.length ? pool : ALL_ITEMS;
-      session = basePool.slice(0, 20);
+      const uniquePool = dedupeList(rawPool.length ? rawPool : ALL_ITEMS);
+      const ordered = deck === "all" ? spreadConsecutiveSectors(uniquePool) : uniquePool;
+      session = ordered.slice(0, 20);
       qIndex = 0;
       if (mode === "story") renderStory();
       else if (mode === "roleplay") renderRoleplay();
@@ -376,13 +404,13 @@
       document.getElementById("next-btn").classList.add("hidden");
       document.getElementById("repeat-deck-btn").classList.add("hidden");
 
-      const sourcePool = session.length >= 4 ? session : ALL_ITEMS;
-      const distractors = sourcePool.filter(x => x.id !== item.id).sort(() => Math.random() - 0.5).slice(0, 3);
+      const sourcePool = dedupeList(session.length >= 4 ? session : ALL_ITEMS);
+      const distractors = sourcePool.filter(x => x.id !== item.id && norm(x.en) !== norm(item.en)).sort(() => Math.random() - 0.5).slice(0, 3);
       const choices = [item, ...distractors].sort(() => Math.random() - 0.5);
       const box = document.getElementById("mcq-options"); box.innerHTML = "";
       choices.forEach(o => {
         const b = document.createElement("button");
-        b.type = "button"; b.className = "opt";
+        b.type = "button"; b.className = "opt"; b.dataset.id = o.id;
         b.textContent = dir === "en-tr" ? o.tr : o.en;
         b.onclick = () => { if (!answered) finish(o.id === item.id, item, b); };
         box.appendChild(b);
@@ -424,6 +452,10 @@
     function finish(ok, item, btn) {
       answered = true;
       if (btn) btn.classList.add(ok ? "ok" : "bad");
+      if (!ok) {
+        const correctBtn = document.querySelector(`#mcq-options .opt[data-id="${item.id}"]`);
+        if (correctBtn) correctBtn.classList.add("ok");
+      }
       if (ok) {
         state.xp += 15;
         state.wrongIds = state.wrongIds.filter(id => id !== item.id);
@@ -495,8 +527,8 @@
     }
 
     function renderDaily() {
-      const pool = ALL_ITEMS.filter(x => x.sector === "survival");
-      const list = pool.length ? pool : ALL_ITEMS;
+      const pool = dedupeList(ALL_ITEMS.filter(x => x.sector === "survival"));
+      const list = pool.length ? pool : dedupeList(ALL_ITEMS);
       const d = list[new Date().getDate() % list.length] || BASE_ITEMS[0];
       document.getElementById("daily-en").textContent = d.en;
       document.getElementById("daily-tr").textContent = d.tr;
@@ -506,7 +538,7 @@
     function startDailyPractice() {
       const raw = document.getElementById("daily-en").textContent.trim();
       const found = ALL_ITEMS.find(x => x.en === raw) || ALL_ITEMS[0];
-      session = [found, ...ALL_ITEMS.filter(x => x.id !== found.id).slice(0, 9)];
+      session = dedupeList([found, ...ALL_ITEMS.filter(x => x.id !== found.id)]).slice(0, 10);
       qIndex = 0; setMode("mcq");
       document.getElementById("calisma").scrollIntoView({ behavior: "smooth" });
     }
@@ -514,7 +546,7 @@
       const q = norm(document.getElementById("search-input").value);
       const box = document.getElementById("search-results");
       if (!q) { box.innerHTML = ""; return; }
-      const hits = ALL_ITEMS.filter(x => norm(x.en).includes(q) || norm(x.tr).includes(q)).slice(0, 5);
+      const hits = dedupeList(ALL_ITEMS.filter(x => norm(x.en).includes(q) || norm(x.tr).includes(q))).slice(0, 5);
       box.innerHTML = hits.length
         ? hits.map(h => `<div class="list-item"><span><strong>${h.en}</strong> — ${h.tr}</span><button type="button" onclick="quickSpeak('${h.en.replace(/'/g, "\\'")}')">🔊</button></div>`).join("")
         : `<div class="muted" style="margin-top:6px;">Sonuç bulunamadı.</div>`;
@@ -561,16 +593,8 @@
         });
       });
 
-      const mergedSurvival = [...externalSurvival, ...SURVIVAL_ITEMS];
-      const seenKeys = new Set();
-      const dedupedSurvival = mergedSurvival.filter(item => {
-        const key = `${item.sector || "survival"}:${norm(item.en)}`;
-        if (!item?.en || seenKeys.has(key)) return false;
-        seenKeys.add(key);
-        return true;
-      });
-
-      ALL_ITEMS = [...dedupedSurvival, ...BASE_ITEMS, ...extra];
+      const dedupedSurvival = dedupeList([...externalSurvival, ...SURVIVAL_ITEMS], true);
+      ALL_ITEMS = dedupeList([...dedupedSurvival, ...BASE_ITEMS, ...extra], true);
 
       const stList = Array.isArray(stories) ? stories : (stories?.stories || []);
       STORIES = stList.filter(s => Array.isArray(s.lines) && s.lines.length);
