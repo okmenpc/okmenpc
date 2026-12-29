@@ -1,4 +1,4 @@
-const CACHE_NAME = "okmen-pc-v9"; // Önceki sürümden (ör. v8) bir adım yukarı taşı
+const CACHE_NAME = "okmen-pc-v10"; // Önceki sürümden (ör. v8) bir adım yukarı taşı
 const CORE_ASSETS = [
   "./",
   "./index.html",
