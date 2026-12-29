@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0f172a">
-  <title>Okmen Pc — İngilizce &amp; Günlük Pratik</title>
+  <title>Okmen Pc — Görselli Kart &amp; Rol-Play</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: #0f172a; color: #f8fafc; padding: 14px; }
     .app { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-    .topbar, .card, .panel, .hero { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 14px; }
+    .topbar, .card, .panel { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 14px; }
     .topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .progress-wrap { background: #0f172a; border: 1px solid #334155; border-radius: 999px; height: 10px; overflow: hidden; }
     .progress-bar { height: 100%; width: 0%; background: #facc15; transition: width .25s ease; }
@@ -22,14 +22,20 @@
     .opt.ok { background: #14532d; border-color: #22c55e; }
     .opt.bad { background: #7f1d1d; border-color: #ef4444; }
     .hidden { display: none; }
-    .word { font-size: 26px; font-weight: 800; text-align: center; margin: 10px 0; }
+    .visual-card { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 10px 0; }
+    .visual-icon { width: 56px; height: 56px; border-radius: 14px; background: #0f172a; border: 1px solid #475569; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+    .visual-img { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; border: 1px solid #475569; }
+    .word { font-size: 26px; font-weight: 800; text-align: center; }
     .feedback { min-height: 22px; text-align: center; font-weight: 700; margin-top: 8px; }
     .muted { color: #94a3b8; font-size: 13px; }
     .pill { background: #0f172a; border: 1px solid #334155; border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 700; }
     .list-item { padding: 8px 10px; border-radius: 10px; background: #0f172a; border: 1px solid #334155; margin-top: 6px; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+    .bubble { padding: 10px 12px; border-radius: 12px; background: #0f172a; border: 1px solid #334155; margin-bottom: 8px; }
+    .bubble.npc { border-left: 4px solid #38bdf8; }
+    .bubble.user { border-left: 4px solid #facc15; }
     body.light-mode { background: #eef4f8; color: #0f172a; }
-    body.light-mode .topbar, body.light-mode .card, body.light-mode .panel, body.light-mode .hero { background: #fff; border-color: #cbd5e1; }
-    body.light-mode .pill, body.light-mode .list-item, body.light-mode .progress-wrap { background: #f1f5f9; border-color: #cbd5e1; }
+    body.light-mode .topbar, body.light-mode .card, body.light-mode .panel { background: #fff; border-color: #cbd5e1; }
+    body.light-mode .pill, body.light-mode .list-item, body.light-mode .progress-wrap, body.light-mode .visual-icon, body.light-mode .bubble { background: #f1f5f9; border-color: #cbd5e1; }
     body.light-mode select, body.light-mode button, body.light-mode input { background: #f8fafc; color: #0f172a; border-color: #cbd5e1; }
   </style>
 </head>
@@ -78,8 +84,9 @@
           <button type="button" id="mode-dict" onclick="setMode('dict')">4. Dinle-Yaz</button>
           <button type="button" id="mode-build" onclick="setMode('build')">5. Birleştir</button>
           <button type="button" id="mode-story" onclick="setMode('story')">6. Hikaye</button>
+          <button type="button" id="mode-roleplay" onclick="setMode('roleplay')">7. Rol-Play</button>
         </div>
-        <div class="muted" id="data-status" style="margin-top:8px;">Dahili havuz hazır; harici JSON kaynakları kontrol ediliyor...</div>
+        <div class="muted" id="data-status" style="margin-top:8px;">Görselli kart havuzu hazır.</div>
       </div>
 
       <div class="card">
@@ -88,7 +95,11 @@
             <span id="q-counter">Oturum 1 / 10</span>
             <span id="sector-badge">A1 TEMEL</span>
           </div>
-          <div class="word" id="prompt-word"></div>
+          <div class="visual-card">
+            <div class="visual-icon" id="card-icon">💳</div>
+            <img id="card-img" class="visual-img hidden" alt="Kart görseli">
+            <div class="word" id="prompt-word"></div>
+          </div>
           <div id="hint-sub" class="muted" style="text-align:center;"></div>
           <div class="row" style="margin:10px 0;">
             <button type="button" onclick="speakPrompt(1)">🔊 Dinle</button>
@@ -133,6 +144,26 @@
           </div>
         </div>
 
+        <!-- 7. Rol-Play Modu -->
+        <div id="view-roleplay" class="hidden">
+          <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong id="rp-title">Eczane / Reçete</strong>
+            <div class="row">
+              <button type="button" onclick="speakRoleplayNpc()">🔊 Karşı Tarafı Dinle</button>
+              <button type="button" onclick="stepRoleplay(-1)">⏮️</button>
+              <button type="button" onclick="stepRoleplay(1)">⏭️</button>
+            </div>
+          </div>
+          <div class="bubble npc" id="rp-npc-line"></div>
+          <div class="bubble user hidden" id="rp-user-line"></div>
+          <div id="rp-options"></div>
+          <div class="row" style="margin-top:8px;">
+            <button type="button" onclick="startRoleplayMic()">🎤 Sesli Cevapla</button>
+            <button type="button" onclick="toggleRoleplayTip()">💬 Doğal Alternatif</button>
+          </div>
+          <div id="rp-tip" class="muted hidden" style="margin-top:6px;"></div>
+        </div>
+
         <div class="feedback" id="feedback"></div>
         <div class="row" style="margin-top:10px;">
           <button type="button" class="hidden" id="next-btn" onclick="nextQuestion()">Sonraki Kart ➡️</button>
@@ -141,7 +172,7 @@
       </div>
     </section>
 
-    <!-- Günün ifadesi + Hızlı arama -->
+    <!-- Günün ifadesi + Arama -->
     <div class="grid-2">
       <section class="panel" id="daily-box">
         <strong>📌 Günün İfadesi</strong>
@@ -177,60 +208,6 @@
       </div>
     </section>
 
-    <!-- Korunan ek araçlar -->
-    <section class="panel" id="extra-tools">
-      <div class="row" style="justify-content:space-between;align-items:center;">
-        <strong>🧰 Ek Pratik Araçları</strong>
-        <div class="row">
-          <button type="button" class="active" id="tab-scenario" onclick="openFeature('scenario')">Senaryo</button>
-          <button type="button" id="tab-listening" onclick="openFeature('listening')">Dinleme</button>
-          <button type="button" id="tab-pron" onclick="openFeature('pron')">Telaffuz</button>
-          <button type="button" id="tab-plan" onclick="openFeature('plan')">7 Gün Plan</button>
-        </div>
-      </div>
-
-      <div id="feat-scenario" style="margin-top:10px;">
-        <div id="scenario-prompt" style="font-weight:700;"></div>
-        <div id="scenario-answer" class="muted hidden" style="margin-top:6px;"></div>
-        <div class="row" style="margin-top:8px;">
-          <button type="button" onclick="speakScenario()">🔊 Dinle</button>
-          <button type="button" onclick="toggleScenarioAnswer()">Cevabı Göster</button>
-          <button type="button" onclick="renderScenario(1)">Sonraki Senaryo</button>
-        </div>
-      </div>
-
-      <div id="feat-listening" class="hidden" style="margin-top:10px;">
-        <div class="row">
-          <button type="button" onclick="playListening()">▶️ Dinle</button>
-          <button type="button" onclick="newListening()">Yeni Cümle</button>
-        </div>
-        <div class="row" style="margin-top:8px;">
-          <input id="listening-input" type="text" placeholder="Duyduğunu yaz..." onkeydown="if(event.key==='Enter') checkListening()">
-          <button type="button" onclick="checkListening()">Kontrol Et</button>
-        </div>
-        <div id="listening-feedback" class="muted" style="margin-top:6px;"></div>
-      </div>
-
-      <div id="feat-pron" class="hidden" style="margin-top:10px;">
-        <div id="pron-word" style="font-size:20px;font-weight:800;"></div>
-        <div id="pron-tr" class="muted"></div>
-        <div class="row" style="margin-top:8px;">
-          <button type="button" onclick="speakPronunciation()">🔊 Dinle</button>
-          <button type="button" onclick="startPronunciation()">🎤 Dene</button>
-          <button type="button" onclick="nextPronunciation()">Sonraki</button>
-        </div>
-        <div id="pron-feedback" class="muted" style="margin-top:6px;"></div>
-      </div>
-
-      <div id="feat-plan" class="hidden" style="margin-top:10px;">
-        <div id="plan-summary" class="muted"></div>
-        <div class="row" style="margin-top:8px;">
-          <button type="button" onclick="startPlanDay()">Bugünün Destesini Aç</button>
-          <button type="button" onclick="markPlanDay()">Bugünü Tamamlandı İşaretle</button>
-        </div>
-      </div>
-    </section>
-
     <!-- Yedekleme -->
     <div class="panel row">
       <button type="button" onclick="exportLearningData()">⬇️ Yedekle (JSON)</button>
@@ -240,33 +217,61 @@
   </div>
 
   <script>
-    const KEY = "okmen_pc_v6";
+    const KEY = "okmen_pc_v7";
     const BASE_ITEMS = [
-      { id: "1", sector: "a1", en: "Can I pay by card?", tr: "Kartla ödeyebilir miyim?", memo: "Kasa sorusu" },
-      { id: "2", sector: "a2", en: "Could you repeat that?", tr: "Tekrar edebilir misin?", memo: "Anlama desteği" },
-      { id: "3", sector: "phrases", en: "Excuse me, where is the station?", tr: "Affedersiniz, istasyon nerede?", memo: "Yön sorma" },
-      { id: "4", sector: "traffic", en: "roundabout", tr: "döner kavşak", memo: "UK kavşak" },
-      { id: "5", sector: "traffic", en: "give way", tr: "yol ver", memo: "Öncelik kuralı" },
-      { id: "6", sector: "housing", en: "flat", tr: "daire", memo: "UK kira notu" },
-      { id: "7", sector: "housing", en: "council tax", tr: "belediye vergisi", memo: "Aylık gider" },
-      { id: "8", sector: "health", en: "chemist", tr: "eczane", memo: "İlaç / reçete" },
-      { id: "9", sector: "finance", en: "direct debit", tr: "otomatik ödeme", memo: "Fatura talimatı" },
-      { id: "10", sector: "words1000", en: "appointment", tr: "randevu", memo: "1000 kelime" }
+      { id: "1", sector: "a1", icon: "💳", en: "Can I pay by card?", tr: "Kartla ödeyebilir miyim?", memo: "Kasa sorusu" },
+      { id: "2", sector: "a2", icon: "🔁", en: "Could you repeat that?", tr: "Tekrar edebilir misin?", memo: "Anlama desteği" },
+      { id: "3", sector: "phrases", icon: "🚉", en: "Excuse me, where is the station?", tr: "Affedersiniz, istasyon nerede?", memo: "Yön sorma" },
+      { id: "4", sector: "traffic", icon: "🔄", en: "roundabout", tr: "döner kavşak", memo: "UK kavşak" },
+      { id: "5", sector: "traffic", icon: "⚠️", en: "give way", tr: "yol ver", memo: "Öncelik kuralı" },
+      { id: "6", sector: "housing", icon: "🏢", en: "flat", tr: "daire", memo: "UK kira notu" },
+      { id: "7", sector: "housing", icon: "🧾", en: "council tax", tr: "belediye vergisi", memo: "Aylık gider" },
+      { id: "8", sector: "health", icon: "💊", en: "chemist", tr: "eczane", memo: "İlaç / reçete" },
+      { id: "9", sector: "finance", icon: "🏦", en: "direct debit", tr: "otomatik ödeme", memo: "Fatura talimatı" },
+      { id: "10", sector: "words1000", icon: "🗓️", en: "appointment", tr: "randevu", memo: "1000 kelime" }
     ];
-    const SCENARIOS = [
-      { en: "I would like to book a GP appointment.", tr: "Aile hekiminden randevu almak istiyorum." },
-      { en: "Is this bus going to the city centre?", tr: "Bu otobüs şehir merkezine gidiyor mu?" },
-      { en: "Can I get a receipt, please?", tr: "Fiş alabilir miyim lütfen?" }
+
+    const ROLEPLAYS = [
+      {
+        title: "Eczane / Reçete",
+        npc: "Pharmacist: Good morning. How can I help you today?",
+        npcTr: "Eczacı: Günaydın. Bugün size nasıl yardımcı olabilirim?",
+        options: [
+          { text: "I'd like to collect a prescription, please.", ok: true, reply: "You: Reçetemi almak istiyorum lütfen." },
+          { text: "Where is the roundabout?", ok: false, reply: "You: Döner kavşak nerede?" },
+          { text: "My council tax is paid.", ok: false, reply: "You: Belediye vergim ödendi." }
+        ],
+        tip: "Daha kısa alternatif: 'Can I pick up my prescription?'"
+      },
+      {
+        title: "Otobüs & Yön",
+        npc: "Driver: Are you going into the city centre?",
+        npcTr: "Şoför: Şehir merkezine mi gidiyorsunuz?",
+        options: [
+          { text: "Yes, a single ticket to Princes Street, please.", ok: true, reply: "You: Evet, Princes Street'e tek yön bilet lütfen." },
+          { text: "I need a chemist.", ok: false, reply: "You: Bana eczane lazım." },
+          { text: "No direct debit today.", ok: false, reply: "You: Bugün otomatik ödeme yok." }
+        ],
+        tip: "Daha kibar alternatif: 'Could I have a single to the centre, please?'"
+      },
+      {
+        title: "Kira & Fatura",
+        npc: "Agent: Do you have any questions about the flat?",
+        npcTr: "Emlakçı: Daireyle ilgili sorunuz var mı?",
+        options: [
+          { text: "Is council tax included in the rent?", ok: true, reply: "You: Belediye vergisi kiraya dahil mi?" },
+          { text: "Give way on the left.", ok: false, reply: "You: Soldan yol ver." },
+          { text: "Repeat that slowly.", ok: false, reply: "You: Bunu yavaşça tekrarla." }
+        ],
+        tip: "Doğal not: 'bills included' (faturalar dahil) ifadesini sık duyarsın."
+      }
     ];
+
     let ALL_ITEMS = BASE_ITEMS.slice();
     let STORIES = [];
-    let state = Object.assign(
-      { xp: 0, streak: 1, wrongIds: [], seenIds: [], completedDays: [] },
-      JSON.parse(localStorage.getItem(KEY) || "null") || {}
-    );
-    let deck = "all", dir = "en-tr", mode = "mcq", session = [], qIndex = 0, storyIndex = 0;
+    let state = Object.assign({ xp: 0, streak: 1, wrongIds: [] }, JSON.parse(localStorage.getItem(KEY) || "null") || {});
+    let deck = "all", dir = "en-tr", mode = "mcq", session = [], qIndex = 0, storyIndex = 0, rpIndex = 0;
     let answered = false, showMemo = true, builtTiles = [];
-    let scenarioIndex = 0, listeningItem = BASE_ITEMS[0], pronIndex = 0;
 
     const save = () => localStorage.setItem(KEY, JSON.stringify(state));
     const norm = s => String(s || "").toLowerCase().replace(/[^a-z0-9\s]/g, "").trim();
@@ -306,55 +311,70 @@
     }
     function setMode(m) {
       mode = m;
-      ["mcq","type","speak","dict","build","story"].forEach(k => {
+      ["mcq","type","speak","dict","build","story","roleplay"].forEach(k => {
         document.getElementById("mode-" + k).classList.toggle("active", k === m);
         document.getElementById("view-" + k).classList.toggle("hidden", k !== m);
       });
-      document.getElementById("quiz-chrome").classList.toggle("hidden", m === "story");
-      m === "story" ? renderStory() : renderQuestion();
+      const hideChrome = m === "story" || m === "roleplay";
+      document.getElementById("quiz-chrome").classList.toggle("hidden", hideChrome);
+      document.getElementById("feedback").textContent = "";
+      if (m === "story") renderStory();
+      else if (m === "roleplay") renderRoleplay();
+      else renderQuestion();
     }
     function toggleMemo() { showMemo = !showMemo; document.getElementById("memo-box").classList.toggle("hidden", !showMemo); }
     function buildSession() {
-      const pool = deck === "all"
-        ? ALL_ITEMS
-        : deck === "weak"
-          ? ALL_ITEMS.filter(x => state.wrongIds.includes(x.id))
-          : ALL_ITEMS.filter(x => x.sector === deck);
+      const pool = deck === "all" ? ALL_ITEMS
+        : deck === "weak" ? ALL_ITEMS.filter(x => state.wrongIds.includes(x.id))
+        : ALL_ITEMS.filter(x => x.sector === deck);
       session = (pool.length ? pool : ALL_ITEMS).slice(0, 10);
       qIndex = 0;
-      mode === "story" ? renderStory() : renderQuestion();
+      if (mode === "story") renderStory();
+      else if (mode === "roleplay") renderRoleplay();
+      else renderQuestion();
     }
     function currentItem() { return session[qIndex] || ALL_ITEMS[0]; }
     function updateHud() {
-      const level = Math.floor(state.xp / 100) + 1;
       document.getElementById("streak-pill").textContent = `🔥 ${state.streak} gün`;
       document.getElementById("xp-pill").textContent = `⚡ ${state.xp} XP`;
-      document.getElementById("level-pill").textContent = `Seviye ${level}`;
+      document.getElementById("level-pill").textContent = `Seviye ${Math.floor(state.xp / 100) + 1}`;
       document.getElementById("retry-btn").textContent = `Telafi (${state.wrongIds.length})`;
       const pct = session.length ? Math.round(((qIndex + (answered ? 1 : 0)) / session.length) * 100) : 0;
       document.getElementById("progress-bar").style.width = `${pct}%`;
+    }
+    function renderVisual(item) {
+      const iconEl = document.getElementById("card-icon");
+      const imgEl = document.getElementById("card-img");
+      iconEl.textContent = item.icon || "📘";
+      if (item.img) {
+        imgEl.src = item.img;
+        imgEl.classList.remove("hidden");
+        imgEl.onerror = () => imgEl.classList.add("hidden");
+      } else {
+        imgEl.classList.add("hidden");
+      }
     }
     function renderQuestion() {
       answered = false;
       const item = currentItem();
       updateHud();
+      renderVisual(item);
       document.getElementById("q-counter").textContent = `Oturum ${qIndex + 1} / ${session.length}`;
       document.getElementById("sector-badge").textContent = item.sector.toUpperCase();
       document.getElementById("prompt-word").textContent = dir === "en-tr" ? item.en : item.tr;
       document.getElementById("hint-sub").textContent = mode === "speak" ? (dir === "en-tr" ? item.tr : item.en) : "";
-      document.getElementById("memo-box").textContent = "💡 " + item.memo;
+      document.getElementById("memo-box").textContent = "💡 " + (item.memo || "");
       document.getElementById("feedback").textContent = "";
       document.getElementById("next-btn").classList.add("hidden");
       document.getElementById("repeat-deck-btn").classList.add("hidden");
 
-      const pool = ALL_ITEMS.length >= 4 ? ALL_ITEMS : session;
-      const distractors = pool.filter(x => x.id !== item.id).sort(() => Math.random() - 0.5).slice(0, 3);
+      const distractors = ALL_ITEMS.filter(x => x.id !== item.id).sort(() => Math.random() - 0.5).slice(0, 3);
       const choices = [item, ...distractors].sort(() => Math.random() - 0.5);
       const box = document.getElementById("mcq-options"); box.innerHTML = "";
       choices.forEach(o => {
         const b = document.createElement("button");
         b.type = "button"; b.className = "opt";
-        b.textContent = dir === "en-tr" ? o.tr : o.en;
+        b.textContent = `${o.icon || "📘"} ${dir === "en-tr" ? o.tr : o.en}`;
         b.onclick = () => { if (!answered) finish(o.id === item.id, item, b); };
         box.appendChild(b);
       });
@@ -377,28 +397,16 @@
       });
     }
     function clearBuiltTiles() { renderBuild(currentItem()); }
-    function checkBuild() {
-      const it = currentItem();
-      finish(norm(builtTiles.map(x => x.w).join(" ")) === norm(it.en), it);
-    }
-    function checkTyped() {
-      const it = currentItem();
-      const target = dir === "en-tr" ? it.tr : it.en;
-      finish(norm(document.getElementById("type-input").value) === norm(target), it);
-    }
-    function checkDictation() {
-      const it = currentItem();
-      finish(norm(document.getElementById("dict-input").value) === norm(it.en), it);
-    }
+    function checkBuild() { const it = currentItem(); finish(norm(builtTiles.map(x => x.w).join(" ")) === norm(it.en), it); }
+    function checkTyped() { const it = currentItem(); finish(norm(document.getElementById("type-input").value) === norm(dir === "en-tr" ? it.tr : it.en), it); }
+    function checkDictation() { const it = currentItem(); finish(norm(document.getElementById("dict-input").value) === norm(it.en), it); }
     function speakPrompt(rate = 1) {
-      const text = mode === "story" && STORIES.length
-        ? (STORIES[0].lines[storyIndex]?.en || currentItem().en)
-        : currentItem().en;
+      const text = mode === "story" && STORIES.length ? (STORIES[0].lines[storyIndex]?.en || currentItem().en) : currentItem().en;
       quickSpeak(text, rate);
     }
     function startMic() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) { document.getElementById("feedback").textContent = "Tarayıcı mikrofon tanımayı desteklemiyor."; return; }
+      if (!SR) { document.getElementById("feedback").textContent = "Mikrofon API desteklenmiyor."; return; }
       const r = new SR(); r.lang = "en-GB";
       r.onresult = e => finish(norm(e.results[0][0].transcript) === norm(currentItem().en), currentItem());
       r.start();
@@ -422,18 +430,17 @@
     }
     function nextQuestion() { if (qIndex + 1 < session.length) { qIndex++; renderQuestion(); } }
     function resetCurrentDeckSeen() { state.wrongIds = []; save(); buildSession(); }
+
     function renderStory() {
       if (STORIES.length) {
         const st = STORIES[0];
         storyIndex = Math.max(0, Math.min(st.lines.length - 1, storyIndex));
         const line = st.lines[storyIndex];
-        document.getElementById("story-line-box").innerHTML =
-          `<div class="muted">${st.title} (${storyIndex + 1}/${st.lines.length})</div>` +
-          `<strong>${line.speaker}: ${line.en}</strong><div class="muted" style="margin-top:4px;">${line.tr}</div>`;
+        document.getElementById("story-line-box").innerHTML = `<div class="muted">${st.title} (${storyIndex + 1}/${st.lines.length})</div><strong>${line.speaker}: ${line.en}</strong><div class="muted">${line.tr}</div>`;
         return;
       }
       const it = currentItem();
-      document.getElementById("story-line-box").innerHTML = `<strong>${it.en}</strong><div class="muted" style="margin-top:4px;">${it.tr}</div>`;
+      document.getElementById("story-line-box").innerHTML = `<strong>${it.icon || "📘"} ${it.en}</strong><div class="muted">${it.tr}</div>`;
     }
     function stepStory(d) {
       if (STORIES.length) storyIndex = Math.max(0, Math.min(STORIES[0].lines.length - 1, storyIndex + d));
@@ -441,88 +448,67 @@
       renderStory();
     }
 
+    function renderRoleplay() {
+      const rp = ROLEPLAYS[rpIndex % ROLEPLAYS.length];
+      document.getElementById("rp-title").textContent = rp.title;
+      document.getElementById("rp-npc-line").innerHTML = `<strong>${rp.npc}</strong><div class="muted">${rp.npcTr}</div>`;
+      document.getElementById("rp-user-line").classList.add("hidden");
+      document.getElementById("rp-tip").textContent = rp.tip;
+      document.getElementById("rp-tip").classList.add("hidden");
+      const box = document.getElementById("rp-options"); box.innerHTML = "";
+      rp.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.type = "button"; btn.className = "opt"; btn.textContent = opt.text;
+        btn.onclick = () => {
+          const userEl = document.getElementById("rp-user-line");
+          userEl.textContent = opt.reply; userEl.classList.remove("hidden");
+          btn.classList.add(opt.ok ? "ok" : "bad");
+          state.xp += opt.ok ? 15 : 3;
+          save(); updateHud();
+          document.getElementById("feedback").textContent = opt.ok ? "Doğal cevap! +15 XP" : "Başka bir cevap dene.";
+        };
+        box.appendChild(btn);
+      });
+    }
+    function speakRoleplayNpc() { quickSpeak(ROLEPLAYS[rpIndex % ROLEPLAYS.length].npc.replace(/^[^:]+:\s*/, "")); }
+    function stepRoleplay(d) { rpIndex = (rpIndex + d + ROLEPLAYS.length) % ROLEPLAYS.length; document.getElementById("feedback").textContent = ""; renderRoleplay(); }
+    function toggleRoleplayTip() { document.getElementById("rp-tip").classList.toggle("hidden"); }
+    function startRoleplayMic() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { document.getElementById("feedback").textContent = "Mikrofon API desteklenmiyor."; return; }
+      const r = new SR(); r.lang = "en-GB";
+      r.onresult = e => {
+        const userEl = document.getElementById("rp-user-line");
+        userEl.textContent = `You: "${e.results[0][0].transcript}"`; userEl.classList.remove("hidden");
+        state.xp += 10; save(); updateHud();
+      };
+      r.start();
+    }
+
     function renderDaily() {
-      const dayIdx = new Date().getDate() % ALL_ITEMS.length;
-      const d = ALL_ITEMS[dayIdx] || BASE_ITEMS[0];
-      document.getElementById("daily-en").textContent = d.en;
+      const d = ALL_ITEMS[new Date().getDate() % ALL_ITEMS.length] || BASE_ITEMS[0];
+      document.getElementById("daily-en").textContent = `${d.icon || "📘"} ${d.en}`;
       document.getElementById("daily-tr").textContent = d.tr;
       document.getElementById("daily-tr").classList.add("hidden");
     }
     function showDailyAnswer() { document.getElementById("daily-tr").classList.remove("hidden"); }
     function startDailyPractice() {
-      const txt = document.getElementById("daily-en").textContent;
-      const found = ALL_ITEMS.find(x => x.en === txt) || BASE_ITEMS[0];
+      const raw = document.getElementById("daily-en").textContent.replace(/^[^\s]+\s/, "");
+      const found = ALL_ITEMS.find(x => x.en === raw) || BASE_ITEMS[0];
       session = [found, ...ALL_ITEMS.filter(x => x.id !== found.id).slice(0, 9)];
       qIndex = 0; setMode("mcq");
       document.getElementById("calisma").scrollIntoView({ behavior: "smooth" });
     }
-
     function renderSearch() {
       const q = norm(document.getElementById("search-input").value);
       const box = document.getElementById("search-results");
       if (!q) { box.innerHTML = ""; return; }
       const hits = ALL_ITEMS.filter(x => norm(x.en).includes(q) || norm(x.tr).includes(q)).slice(0, 5);
       box.innerHTML = hits.length
-        ? hits.map(h => `<div class="list-item"><span><strong>${h.en}</strong> — ${h.tr}</span><button type="button" onclick="quickSpeak('${h.en.replace(/'/g, "\\'")}')">🔊</button></div>`).join("")
+        ? hits.map(h => `<div class="list-item"><span>${h.icon || "📘"} <strong>${h.en}</strong> — ${h.tr}</span><button type="button" onclick="quickSpeak('${h.en.replace(/'/g, "\\'")}')">🔊</button></div>`).join("")
         : `<div class="muted" style="margin-top:6px;">Sonuç bulunamadı.</div>`;
     }
     function clearSearch() { document.getElementById("search-input").value = ""; renderSearch(); }
-
-    function openFeature(tab) {
-      ["scenario","listening","pron","plan"].forEach(k => {
-        document.getElementById("tab-" + k).classList.toggle("active", k === tab);
-        document.getElementById("feat-" + k).classList.toggle("hidden", k !== tab);
-      });
-    }
-    function renderScenario(delta = 0) {
-      scenarioIndex = (scenarioIndex + delta + SCENARIOS.length) % SCENARIOS.length;
-      const s = SCENARIOS[scenarioIndex];
-      document.getElementById("scenario-prompt").textContent = s.en;
-      document.getElementById("scenario-answer").textContent = s.tr;
-      document.getElementById("scenario-answer").classList.add("hidden");
-    }
-    function speakScenario() { quickSpeak(SCENARIOS[scenarioIndex].en); }
-    function toggleScenarioAnswer() { document.getElementById("scenario-answer").classList.remove("hidden"); }
-
-    function newListening() {
-      listeningItem = ALL_ITEMS[Math.floor(Math.random() * ALL_ITEMS.length)] || BASE_ITEMS[0];
-      document.getElementById("listening-input").value = "";
-      document.getElementById("listening-feedback").textContent = "Yeni cümle hazır.";
-    }
-    function playListening() { quickSpeak(listeningItem.en, 0.9); }
-    function checkListening() {
-      const ok = norm(document.getElementById("listening-input").value) === norm(listeningItem.en);
-      document.getElementById("listening-feedback").textContent = ok ? "Doğru!" : `Beklenen: ${listeningItem.en}`;
-    }
-
-    function renderPronunciation() {
-      const p = ALL_ITEMS[pronIndex % ALL_ITEMS.length] || BASE_ITEMS[0];
-      document.getElementById("pron-word").textContent = p.en;
-      document.getElementById("pron-tr").textContent = p.tr;
-    }
-    function speakPronunciation() { quickSpeak(ALL_ITEMS[pronIndex % ALL_ITEMS.length].en); }
-    function startPronunciation() {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) { document.getElementById("pron-feedback").textContent = "Mikrofon API desteklenmiyor."; return; }
-      const r = new SR(); r.lang = "en-GB";
-      r.onresult = e => {
-        const heard = e.results[0][0].transcript;
-        document.getElementById("pron-feedback").textContent = `Duyulan: "${heard}"`;
-      };
-      r.start();
-    }
-    function nextPronunciation() { pronIndex++; renderPronunciation(); document.getElementById("pron-feedback").textContent = ""; }
-
-    function renderPlan() {
-      const done = (state.completedDays || []).length;
-      document.getElementById("plan-summary").textContent = `Tamamlanan gün: ${done} / 7`;
-    }
-    function startPlanDay() { quickDeck("phrases"); }
-    function markPlanDay() {
-      const today = new Date().toISOString().slice(0, 10);
-      state.completedDays = Array.from(new Set([...(state.completedDays || []), today]));
-      save(); renderPlan();
-    }
 
     function exportProgress() {
       const a = document.createElement("a");
@@ -533,7 +519,7 @@
     function importProgress(e) {
       const f = e.target.files?.[0]; if (!f) return;
       const r = new FileReader();
-      r.onload = () => { try { state = Object.assign(state, JSON.parse(r.result)); save(); buildSession(); renderPlan(); } catch {} };
+      r.onload = () => { try { state = Object.assign(state, JSON.parse(r.result)); save(); buildSession(); } catch {} };
       r.readAsText(f);
     }
 
@@ -556,20 +542,17 @@
         arr.forEach((row, i) => {
           const en = row?.en || row?.word || row?.term || "";
           const tr = row?.tr || row?.meaning || row?.translation || "";
-          if (en && tr) extra.push({ id: `${prefix}_${i}`, sector, en, tr, memo: sector });
+          if (en && tr) extra.push({ id: `${prefix}_${i}`, sector, icon: row?.icon || "📘", img: row?.img || "", en, tr, memo: sector });
         });
       });
       if (extra.length) ALL_ITEMS = [...BASE_ITEMS, ...extra];
       const stList = Array.isArray(stories) ? stories : (stories?.stories || []);
       STORIES = stList.filter(s => Array.isArray(s.lines) && s.lines.length);
-      document.getElementById("data-status").textContent = extra.length || STORIES.length
-        ? `Harici veri bağlandı (${ALL_ITEMS.length} kart, ${STORIES.length} hikaye)`
-        : `Dahili havuz aktif (${ALL_ITEMS.length} kart)`;
+      document.getElementById("data-status").textContent = `Aktif havuz: ${ALL_ITEMS.length} görselli kart, ${ROLEPLAYS.length} rol-play senaryosu`;
       renderDaily(); buildSession();
     }
 
-    renderDaily(); renderScenario(); newListening(); renderPronunciation(); renderPlan();
-    buildSession(); loadExternalData();
+    renderDaily(); buildSession(); loadExternalData();
   </script>
 </body>
 </html>
