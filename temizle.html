@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>okmen pc — JSON Temizleyici</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; padding: 20px; max-width: 680px; margin: 0 auto; }
+    .box { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 18px; }
+    h1 { margin: 0 0 12px; font-size: 24px; color: #facc15; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+    button { padding: 10px 14px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; background: #facc15; color: #0f172a; }
+    pre { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 12px; font-size: 12.5px; white-space: pre-wrap; max-height: 280px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>okmen pc JSON Temizleyici</h1>
+    <p><code>words-1000.json</code>, <code>words-3000.json</code> ve <code>sectors.json</code> dosyalarını seç; sondaki sayılar silinir ve tekrarlanan kayıtlar tekilleştirilir.</p>
+    <input type="file" id="files" accept=".json" multiple>
+    <div class="row">
+      <button onclick="cleanSelected()">Temizle ve İndir</button>
+    </div>
+    <pre id="log">Henüz dosya seçilmedi.</pre>
+  </div>
+  <script>
+    function stripTrailingNumbers(str) {
+      return String(str || "")
+        .replace(/[\s\-–—:·]*[\(\[]?\d+[\)\]]?\s*$/g, "")
+        .replace(/\s{2,}/g, " ")
+        .trim();
+    }
+
+    function cleanRecord(rec) {
+      if (!rec || typeof rec !== "object") return rec;
+      const copy = { ...rec };
+      for (const k of ["en", "word", "tr", "exEn", "example", "exTr"]) {
+        if (typeof copy[k] === "string") copy[k] = stripTrailingNumbers(copy[k]);
+      }
+      if (Array.isArray(copy.synonyms)) {
+        copy.synonyms = [...new Set(copy.synonyms.map(stripTrailingNumbers).filter(Boolean))];
+      }
+      return copy;
+    }
+
+    function dedupeList(list, isSector) {
+      const seen = new Map();
+      for (const raw of list) {
+        const item = cleanRecord(raw);
+        const key = isSector
+          ? `${(item.sector || "").toLowerCase()}::${(item.en || "").toLowerCase()}`
+          : `${(item.en || item.word || "").toLowerCase()}::${(item.tr || "").toLowerCase()}`;
+        if (!key.replace(/:/g, "").trim()) continue;
+        if (!seen.has(key)) {
+          seen.set(key, item);
+        } else {
+          const prev = seen.get(key);
+          prev.synonyms = [...new Set([...(prev.synonyms || []), ...(item.synonyms || [])])];
+        }
+      }
+      return [...seen.values()];
+    }
+
+    async function cleanSelected() {
+      const input = document.getElementById("files");
+      const log = document.getElementById("log");
+      if (!input.files?.length) {
+        log.textContent = "Lütfen en az bir JSON dosyası seç.";
+        return;
+      }
+      const lines = [];
+      for (const file of input.files) {
+        const text = await file.text();
+        const data = JSON.parse(text);
+        const isSector = file.name.includes("sector");
+        let cleanedData;
+        let beforeCount = 0;
+        let afterCount = 0;
+
+        if (Array.isArray(data)) {
+          beforeCount = data.length;
+          cleanedData = dedupeList(data, isSector);
+          afterCount = cleanedData.length;
+        } else if (Array.isArray(data?.words)) {
+          beforeCount = data.words.length;
+          const words = dedupeList(data.words, false);
+          afterCount = words.length;
+          cleanedData = { ...data, words };
+        } else if (Array.isArray(data?.entries)) {
+          beforeCount = data.entries.length;
+          const entries = dedupeList(data.entries, true);
+          afterCount = entries.length;
+          cleanedData = { ...data, entries };
+        } else {
+          lines.push(`${file.name}: Tanınmayan JSON yapısı, atlandı.`);
+          continue;
+        }
+
+        const blob = new Blob([JSON.stringify(cleanedData, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = file.name;
+        a.click();
+        lines.push(`${file.name}: ${beforeCount} -> ${afterCount} kayıt (temizlendi ve indirildi)`);
+      }
+      log.textContent = lines.join("\n");
+    }
+  </script>
+</body>
+</html>
