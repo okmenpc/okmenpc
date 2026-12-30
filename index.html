@@ -50,11 +50,9 @@
         <button type="button" id="theme-btn" onclick="toggleTheme()">☀️ Tema</button>
       </div>
     </div>
-
     <div class="progress-wrap" aria-label="Oturum ilerlemesi">
       <div class="progress-bar" id="progress-bar"></div>
     </div>
-
     <section id="calisma" aria-label="Çalışma alanı">
       <div class="panel" style="margin-bottom:10px;">
         <div class="controls" id="deck-controls">
@@ -77,7 +75,6 @@
           <button type="button" onclick="startDailyChallenge()">🎯 Günlük Görev</button>
           <button type="button" onclick="startSurvivalMode()">🆘 Sokak Modu</button>
         </div>
-
         <div class="controls" style="margin-top:8px;">
           <button type="button" class="active" id="mode-mcq" onclick="setMode('mcq')">1. Seç</button>
           <button type="button" id="mode-type" onclick="setMode('type')">2. Yaz</button>
@@ -89,7 +86,6 @@
         </div>
         <div class="muted" id="data-status" style="margin-top:8px;">Görselli kart ve sokak kalıpları havuzu hazır.</div>
       </div>
-
       <div class="card">
         <div id="quiz-chrome">
           <div class="row" style="justify-content:space-between;font-size:12px;">
@@ -109,7 +105,6 @@
           </div>
           <div id="memo-box" style="font-size:13px;color:#facc15;margin-bottom:8px;"></div>
         </div>
-
         <div id="view-mcq"><div id="mcq-options"></div></div>
         <div id="view-type" class="hidden">
           <div class="row">
@@ -144,7 +139,6 @@
             <button type="button" onclick="stepStory(1)">⏭️ Sonraki</button>
           </div>
         </div>
-
         <div id="view-roleplay" class="hidden">
           <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px;">
             <strong id="rp-title">Eczane / Reçete</strong>
@@ -163,7 +157,6 @@
           </div>
           <div id="rp-tip" class="muted hidden" style="margin-top:6px;"></div>
         </div>
-
         <div class="feedback" id="feedback"></div>
         <div class="row" style="margin-top:10px;">
           <button type="button" class="hidden" id="next-btn" onclick="nextQuestion()">Sonraki Kart ➡️</button>
@@ -171,7 +164,6 @@
         </div>
       </div>
     </section>
-
     <div class="grid-2">
       <section class="panel" id="daily-box">
         <strong>📌 Günün İfadesi</strong>
@@ -183,7 +175,6 @@
           <button type="button" onclick="startDailyPractice()">Kartta Çalış</button>
         </div>
       </section>
-
       <section class="panel" id="search-box">
         <strong>🔎 Kelime &amp; Kalıp Arama</strong>
         <div class="row" style="margin-top:8px;">
@@ -193,7 +184,6 @@
         <div id="search-results"></div>
       </section>
     </div>
-
     <section class="panel">
       <strong>⚡ Hızlı Desteler</strong>
       <div class="row" style="margin-top:8px;">
@@ -206,7 +196,6 @@
         <button type="button" onclick="quickDeck('finance')">Banka</button>
       </div>
     </section>
-
     <div class="panel row">
       <button type="button" onclick="exportLearningData()">⬇️ Yedekle (JSON)</button>
       <button type="button" onclick="document.getElementById('import-file').click()">⬆️ Geri Yükle</button>
@@ -228,7 +217,6 @@
       { id: "s9", sector: "survival", icon: "💊", en: "Anything over the counter?", tr: "Reçetesiz bir şey var mı?", memo: "Eczane" },
       { id: "s10", sector: "survival", icon: "😊", en: "No worries.", tr: "Sorun değil.", memo: "En sık duyulan" }
     ];
-
     const BASE_ITEMS = [
       { id: "1", sector: "a1", icon: "💳", en: "Can I pay by card?", tr: "Kartla ödeyebilir miyim?", memo: "Kasa sorusu" },
       { id: "2", sector: "a2", icon: "🔁", en: "Could you repeat that?", tr: "Tekrar edebilir misin?", memo: "Anlama desteği" },
@@ -241,32 +229,10 @@
       { id: "9", sector: "finance", icon: "🏦", en: "direct debit", tr: "otomatik ödeme", memo: "Fatura talimatı" },
       { id: "10", sector: "words1000", icon: "🗓️", en: "appointment", tr: "randevu", memo: "1000 kelime" }
     ];
-
     const ROLEPLAYS = [
-      {
-        title: "Eczane / Reçete",
-        npc: "Pharmacist: Good morning. How can I help you today?",
-        npcTr: "Eczacı: Günaydın. Bugün size nasıl yardımcı olabilirim?",
-        options: [
-          { text: "Anything over the counter for a headache?", ok: true, reply: "You: Baş ağrısı için reçetesiz bir şey var mı?" },
-          { text: "Where is the roundabout?", ok: false, reply: "You: Döner kavşak nerede?" },
-          { text: "Keep the change.", ok: false, reply: "You: Üstü kalsın." }
-        ],
-        tip: "Halk arası kısa alternatif: 'Bit of a headache, anything for it?'"
-      },
-      {
-        title: "Otobüs & Yön",
-        npc: "Driver: Are you going into the city centre?",
-        npcTr: "Şoför: Şehir merkezine mi gidiyorsunuz?",
-        options: [
-          { text: "Single to town, please. Does this stop here?", ok: true, reply: "You: Merkeze tek yön lütfen. Burada duruyor mu?" },
-          { text: "I need a chemist.", ok: false, reply: "You: Bana eczane lazım." },
-          { text: "Sorted, ta.", ok: false, reply: "You: Halledildi, sağ ol." }
-        ],
-        tip: "UK'de 'ta' kısa bir 'thanks' demektir."
-      }
+      { title: "Eczane / Reçete", npc: "Pharmacist: Good morning. How can I help you today?", npcTr: "Eczacı: Günaydın. Bugün size nasıl yardımcı olabilirim?", options: [{ text: "Anything over the counter for a headache?", ok: true, reply: "You: Baş ağrısı için reçetesiz bir şey var mı?" }, { text: "Where is the roundabout?", ok: false, reply: "You: Döner kavşak nerede?" }, { text: "Keep the change.", ok: false, reply: "You: Üstü kalsın." }], tip: "Halk arası kısa alternatif: 'Bit of a headache, anything for it?'" },
+      { title: "Otobüs & Yön", npc: "Driver: Are you going into the city centre?", npcTr: "Şoför: Şehir merkezine mi gidiyorsunuz?", options: [{ text: "Single to town, please. Does this stop here?", ok: true, reply: "You: Merkeze tek yön lütfen. Burada duruyor mu?" }, { text: "I need a chemist.", ok: false, reply: "You: Bana eczane lazım." }, { text: "Sorted, ta.", ok: false, reply: "You: Halledildi, sağ ol." }], tip: "UK'de 'ta' kısa bir 'thanks' demektir." }
     ];
-
     let ALL_ITEMS = [...SURVIVAL_ITEMS, ...BASE_ITEMS];
     let STORIES = [];
     let state = Object.assign({ xp: 0, streak: 1, wrongIds: [] }, JSON.parse(localStorage.getItem(KEY) || "null") || {});
@@ -275,7 +241,6 @@
 
     const save = () => localStorage.setItem(KEY, JSON.stringify(state));
     const norm = s => String(s || "").toLowerCase().replace(/[^a-z0-9\s]/g, "").trim();
-
     function dedupeList(list, bySector = false) {
       const seen = new Set();
       return list.filter(item => {
@@ -285,29 +250,25 @@
         return true;
       });
     }
-
     function spreadConsecutiveSectors(list) {
       const items = list.slice();
       const result = [];
       while (items.length) {
         const prev = result[result.length - 1];
-        const idx = prev
-          ? items.findIndex(x => x.sector !== prev.sector && norm(x.en) !== norm(prev.en))
-          : 0;
+        const idx = prev ? items.findIndex(x => x.sector !== prev.sector && norm(x.en) !== norm(prev.en)) : 0;
         const pickIdx = idx >= 0 ? idx : 0;
         const candidate = items.splice(pickIdx, 1)[0];
-        if (!prev || norm(candidate.en) !== norm(prev.en)) {
-          result.push(candidate);
-        }
+        if (!prev || norm(candidate.en) !== norm(prev.en)) result.push(candidate);
       }
       return result;
     }
-
     function quickSpeak(text, rate = 1) {
       if (!("speechSynthesis" in window) || !text) return;
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = "en-GB"; u.rate = rate; speechSynthesis.speak(u);
+      u.lang = "en-GB";
+      u.rate = rate;
+      speechSynthesis.speak(u);
     }
     function toggleTheme() {
       document.body.classList.toggle("light-mode");
@@ -327,21 +288,19 @@
       buildSession();
       document.getElementById("calisma").scrollIntoView({ behavior: "smooth" });
     }
-    function startSurvivalMode() {
-      dir = "en-tr";
-      document.getElementById("dir-btn").textContent = "EN → TR";
-      quickDeck("survival");
-      setMode("mcq");
-      speakPrompt(0.95);
-    }
+    function startSurvivalMode() { dir = "en-tr"; document.getElementById("dir-btn").textContent = "EN → TR"; quickDeck("survival"); setMode("mcq"); speakPrompt(0.95); }
     function startRetrySession() {
       const pool = state.wrongIds.length ? ALL_ITEMS.filter(x => state.wrongIds.includes(x.id)) : ALL_ITEMS;
-      session = dedupeList(pool).slice(0, 10); qIndex = 0; setMode("mcq");
+      session = dedupeList(pool).slice(0, 10);
+      qIndex = 0;
+      setMode("mcq");
     }
     function startDailyChallenge() {
       const surv = ALL_ITEMS.filter(x => x.sector === "survival");
       const pool = dedupeList(surv.length ? surv : ALL_ITEMS).sort(() => Math.random() - 0.5);
-      session = pool.slice(0, 5); qIndex = 0; setMode("mcq");
+      session = pool.slice(0, 5);
+      qIndex = 0;
+      setMode("mcq");
     }
     function setMode(m) {
       mode = m;
@@ -358,9 +317,7 @@
     }
     function toggleMemo() { showMemo = !showMemo; document.getElementById("memo-box").classList.toggle("hidden", !showMemo); }
     function buildSession() {
-      const rawPool = deck === "all" ? ALL_ITEMS
-        : deck === "weak" ? ALL_ITEMS.filter(x => state.wrongIds.includes(x.id))
-        : ALL_ITEMS.filter(x => x.sector === deck);
+      const rawPool = deck === "all" ? ALL_ITEMS : deck === "weak" ? ALL_ITEMS.filter(x => state.wrongIds.includes(x.id)) : ALL_ITEMS.filter(x => x.sector === deck);
       const uniquePool = dedupeList(rawPool.length ? rawPool : ALL_ITEMS);
       const ordered = deck === "all" ? spreadConsecutiveSectors(uniquePool) : uniquePool;
       session = ordered.slice(0, 20);
@@ -403,14 +360,16 @@
       document.getElementById("feedback").textContent = "";
       document.getElementById("next-btn").classList.add("hidden");
       document.getElementById("repeat-deck-btn").classList.add("hidden");
-
       const sourcePool = dedupeList(session.length >= 4 ? session : ALL_ITEMS);
       const distractors = sourcePool.filter(x => x.id !== item.id && norm(x.en) !== norm(item.en)).sort(() => Math.random() - 0.5).slice(0, 3);
       const choices = [item, ...distractors].sort(() => Math.random() - 0.5);
-      const box = document.getElementById("mcq-options"); box.innerHTML = "";
+      const box = document.getElementById("mcq-options");
+      box.innerHTML = "";
       choices.forEach(o => {
         const b = document.createElement("button");
-        b.type = "button"; b.className = "opt"; b.dataset.id = o.id;
+        b.type = "button";
+        b.className = "opt";
+        b.dataset.id = o.id;
         b.textContent = dir === "en-tr" ? o.tr : o.en;
         b.onclick = () => { if (!answered) finish(o.id === item.id, item, b); };
         box.appendChild(b);
@@ -423,11 +382,16 @@
       const slot = document.getElementById("build-slot"); slot.innerHTML = "";
       const pool = document.getElementById("build-pool"); pool.innerHTML = "";
       words.slice().sort(() => Math.random() - 0.5).forEach(w => {
-        const btn = document.createElement("button"); btn.type = "button"; btn.textContent = w;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = w;
         btn.onclick = () => {
           if (answered || btn.disabled) return;
-          btn.disabled = true; builtTiles.push({ w, btn });
-          const chip = document.createElement("button"); chip.type = "button"; chip.textContent = w;
+          btn.disabled = true;
+          builtTiles.push({ w, btn });
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.textContent = w;
           slot.appendChild(chip);
         };
         pool.appendChild(btn);
@@ -444,7 +408,8 @@
     function startMic() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) { document.getElementById("feedback").textContent = "Mikrofon API desteklenmiyor."; return; }
-      const r = new SR(); r.lang = "en-GB";
+      const r = new SR();
+      r.lang = "en-GB";
       r.onresult = e => finish(norm(e.results[0][0].transcript) === norm(currentItem().en), currentItem());
       r.start();
     }
@@ -465,13 +430,13 @@
         if (!state.wrongIds.includes(item.id)) state.wrongIds.push(item.id);
         document.getElementById("feedback").textContent = `Doğru: ${dir === "en-tr" ? item.tr : item.en}`;
       }
-      save(); updateHud();
+      save();
+      updateHud();
       if (qIndex + 1 < session.length) document.getElementById("next-btn").classList.remove("hidden");
       else document.getElementById("repeat-deck-btn").classList.remove("hidden");
     }
     function nextQuestion() { if (qIndex + 1 < session.length) { qIndex++; renderQuestion(); } }
     function resetCurrentDeckSeen() { state.wrongIds = []; save(); buildSession(); }
-
     function renderStory() {
       if (STORIES.length) {
         const st = STORIES[0];
@@ -488,7 +453,6 @@
       else qIndex = Math.max(0, Math.min(session.length - 1, qIndex + d));
       renderStory();
     }
-
     function renderRoleplay() {
       const rp = ROLEPLAYS[rpIndex % ROLEPLAYS.length];
       document.getElementById("rp-title").textContent = rp.title;
@@ -499,13 +463,17 @@
       const box = document.getElementById("rp-options"); box.innerHTML = "";
       rp.options.forEach(opt => {
         const btn = document.createElement("button");
-        btn.type = "button"; btn.className = "opt"; btn.textContent = opt.text;
+        btn.type = "button";
+        btn.className = "opt";
+        btn.textContent = opt.text;
         btn.onclick = () => {
           const userEl = document.getElementById("rp-user-line");
-          userEl.textContent = opt.reply; userEl.classList.remove("hidden");
+          userEl.textContent = opt.reply;
+          userEl.classList.remove("hidden");
           btn.classList.add(opt.ok ? "ok" : "bad");
           state.xp += opt.ok ? 15 : 3;
-          save(); updateHud();
+          save();
+          updateHud();
           document.getElementById("feedback").textContent = opt.ok ? "Doğal cevap! +15 XP" : "Başka bir cevap dene.";
         };
         box.appendChild(btn);
@@ -517,15 +485,18 @@
     function startRoleplayMic() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) { document.getElementById("feedback").textContent = "Mikrofon API desteklenmiyor."; return; }
-      const r = new SR(); r.lang = "en-GB";
+      const r = new SR();
+      r.lang = "en-GB";
       r.onresult = e => {
         const userEl = document.getElementById("rp-user-line");
-        userEl.textContent = `You: "${e.results[0][0].transcript}"`; userEl.classList.remove("hidden");
-        state.xp += 10; save(); updateHud();
+        userEl.textContent = `You: "${e.results[0][0].transcript}"`;
+        userEl.classList.remove("hidden");
+        state.xp += 10;
+        save();
+        updateHud();
       };
       r.start();
     }
-
     function renderDaily() {
       const pool = dedupeList(ALL_ITEMS.filter(x => x.sector === "survival"));
       const list = pool.length ? pool : dedupeList(ALL_ITEMS);
@@ -539,47 +510,52 @@
       const raw = document.getElementById("daily-en").textContent.trim();
       const found = ALL_ITEMS.find(x => x.en === raw) || ALL_ITEMS[0];
       session = dedupeList([found, ...ALL_ITEMS.filter(x => x.id !== found.id)]).slice(0, 10);
-      qIndex = 0; setMode("mcq");
+      qIndex = 0;
+      setMode("mcq");
       document.getElementById("calisma").scrollIntoView({ behavior: "smooth" });
     }
     function renderSearch() {
       const q = norm(document.getElementById("search-input").value);
       const box = document.getElementById("search-results");
       if (!q) { box.innerHTML = ""; return; }
-      const hits = dedupeList(ALL_ITEMS.filter(x => norm(x.en).includes(q) || norm(x.tr).includes(q))).slice(0, 5);
+      const hits = dedupeList(ALL_ITEMS.filter(x => norm(x.en).includes(q) || norm(x.tr).includes(q))).slice(0, 25);
       box.innerHTML = hits.length
         ? hits.map(h => `<div class="list-item"><span><strong>${h.en}</strong> — ${h.tr}</span><button type="button" onclick="quickSpeak('${h.en.replace(/'/g, "\\'")}')">🔊</button></div>`).join("")
         : `<div class="muted" style="margin-top:6px;">Sonuç bulunamadı.</div>`;
     }
     function clearSearch() { document.getElementById("search-input").value = ""; renderSearch(); }
-
     function exportProgress() {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
-      a.download = "okmen-pc-yedek.json"; a.click();
+      a.download = "okmen-pc-yedek.json";
+      a.click();
     }
     const exportLearningData = exportProgress;
     function importProgress(e) {
-      const f = e.target.files?.[0]; if (!f) return;
+      const f = e.target.files?.[0];
+      if (!f) return;
       const r = new FileReader();
       r.onload = () => { try { state = Object.assign(state, JSON.parse(r.result)); save(); buildSession(); } catch {} };
       r.readAsText(f);
     }
-
     async function fetchJsonSafe(url) {
-      try { const res = await fetch(url, { cache: "no-store" }); return res.ok ? await res.json() : null; }
-      catch { return null; }
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        return res.ok ? await res.json() : null;
+      } catch {
+        return null;
+      }
     }
-
     async function loadExternalData() {
-      const [survivalRaw, w1000, w3000, stories] = await Promise.all([
+      const [survivalRaw, w1000, w3000, stories, everyday300Raw] = await Promise.all([
         fetchJsonSafe("survival.json"),
         fetchJsonSafe("words-1000.json"),
         fetchJsonSafe("words-3000.json"),
-        fetchJsonSafe("stories.json")
+        fetchJsonSafe("stories.json"),
+        fetchJsonSafe("everyday-en-tr-300.json")
       ]);
-
       const externalSurvival = Array.isArray(survivalRaw) ? survivalRaw : (survivalRaw?.items || []);
+      const everyday300Items = Array.isArray(everyday300Raw) ? everyday300Raw : (everyday300Raw?.items || []);
       const extra = [];
       [
         { raw: w1000, sector: "words1000", prefix: "w1k" },
@@ -592,20 +568,25 @@
           if (en && tr) extra.push({ id: `${prefix}_${i}`, sector, icon: row?.icon || "📘", img: row?.img || "", en, tr, memo: sector });
         });
       });
-
-      const dedupedSurvival = dedupeList([...externalSurvival, ...SURVIVAL_ITEMS], true);
-      ALL_ITEMS = dedupeList([...dedupedSurvival, ...BASE_ITEMS, ...extra], true);
-
+      const normalized300 = everyday300Items
+        .filter(row => row?.en && row?.tr)
+        .map((row, i) => ({
+          id: row.id || `e300_${i}`,
+          sector: row.sector || "a1",
+          icon: row.icon || "📘",
+          img: row.img || "",
+          en: row.en,
+          tr: row.tr,
+          memo: row.memo || "everyday-300"
+        }));
+      const dedupedSurvival = dedupeList([...externalSurvival, ...SURVIVAL_ITEMS, ...normalized300.filter(x => x.sector === "survival")], true);
+      ALL_ITEMS = dedupeList([...dedupedSurvival, ...BASE_ITEMS, ...normalized300, ...extra], true);
       const stList = Array.isArray(stories) ? stories : (stories?.stories || []);
       STORIES = stList.filter(s => Array.isArray(s.lines) && s.lines.length);
-
-      document.getElementById("data-status").textContent =
-        `Aktif havuz: ${dedupedSurvival.length} sokak kalıbı, ${ALL_ITEMS.length} toplam kart`;
-
+      document.getElementById("data-status").textContent = `Aktif havuz: ${dedupedSurvival.length} sokak kalıbı, ${ALL_ITEMS.length} toplam kart`;
       renderDaily();
       buildSession();
     }
-
     renderDaily();
     buildSession();
     loadExternalData();
