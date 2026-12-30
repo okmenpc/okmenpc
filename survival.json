@@ -2,305 +2,3165 @@
   "deck": "survival",
   "title": "Sokak / Hayatta Kalma",
   "items": [
-    { "id": "s1", "sector": "survival", "icon": "⏱️", "en": "Give me a sec.", "tr": "Bir saniye.", "memo": "Süre kazanma" },
-    { "id": "s2", "sector": "survival", "icon": "🔁", "en": "Say that again?", "tr": "Bir daha söyler misin?", "memo": "Halk arası tekrar" },
-    { "id": "s3", "sector": "survival", "icon": "🐢", "en": "Bit slower, please.", "tr": "Biraz daha yavaş lütfen.", "memo": "Hız isteme" },
-    { "id": "s4", "sector": "survival", "icon": "🤷", "en": "Not sure yet.", "tr": "Henüz emin değilim.", "memo": "Kararsızlık" },
-    { "id": "s5", "sector": "survival", "icon": "❓", "en": "What’s that mean?", "tr": "O ne demek?", "memo": "Kelime sorma" },
-    { "id": "s6", "sector": "survival", "icon": "🧠", "en": "Lost my train of thought.", "tr": "Aklımın ucu kaçtı.", "memo": "Konuyu unutunca" },
-    { "id": "s7", "sector": "survival", "icon": "👀", "en": "I’m with you.", "tr": "Anladım / seni takip ediyorum.", "memo": "Onay" },
-    { "id": "s8", "sector": "survival", "icon": "✋", "en": "Hold on a second.", "tr": "Bir saniye bekle.", "memo": "Bekletme" },
-    { "id": "s9", "sector": "survival", "icon": "📵", "en": "Bad signal here.", "tr": "Burada hat çekmiyor.", "memo": "Telefon" },
-    { "id": "s10", "sector": "survival", "icon": "💬", "en": "In plain English?", "tr": "Açıkçası / sade dille?", "memo": "Netleştirme" },
-    { "id": "s11", "sector": "survival", "icon": "💳", "en": "Card is fine.", "tr": "Kart olur.", "memo": "Kasada" },
-    { "id": "s12", "sector": "survival", "icon": "🪙", "en": "Keep the change.", "tr": "Üstü kalsın.", "memo": "Ödeme" },
-    { "id": "s13", "sector": "survival", "icon": "👀", "en": "Just looking.", "tr": "Sadece bakıyorum.", "memo": "Mağazada" },
-    { "id": "s14", "sector": "survival", "icon": "🛍️", "en": "Bag for life?", "tr": "Kalıcı poşet ister misin?", "memo": "UK market" },
-    { "id": "s15", "sector": "survival", "icon": "🧾", "en": "Receipt in the bag.", "tr": "Fiş poşetin içinde.", "memo": "Kasa" },
-    { "id": "s16", "sector": "survival", "icon": "☕", "en": "Takeaway, please.", "tr": "Paket olsun lütfen.", "memo": "Kafe" },
-    { "id": "s17", "sector": "survival", "icon": "🥛", "en": "Oat milk, ta.", "tr": "Yulaf sütlü olsun, sağ ol.", "memo": "UK 'ta' = thanks" },
-    { "id": "s18", "sector": "survival", "icon": "🏷️", "en": "Any discount on this?", "tr": "Bunda indirim var mı?", "memo": "Pazarlık/fiyat" },
-    { "id": "s19", "sector": "survival", "icon": "🚫", "en": "Wrong price on the shelf.", "tr": "Raftaki fiyat yanlış.", "memo": "İtiraz" },
-    { "id": "s20", "sector": "survival", "icon": "🧺", "en": "Tap and go.", "tr": "Temassız çek.", "memo": "Kart" },
-    { "id": "s21", "sector": "survival", "icon": "🚌", "en": "Does this stop here?", "tr": "Burada duruyor mu?", "memo": "Otobüste" },
-    { "id": "s22", "sector": "survival", "icon": "🎟️", "en": "Single to town, please.", "tr": "Merkeze tek yön lütfen.", "memo": "Bilet" },
-    { "id": "s23", "sector": "survival", "icon": "➡️", "en": "Right next door.", "tr": "Hemen yan tarafta.", "memo": "Yön" },
-    { "id": "s24", "sector": "survival", "icon": "⬆️", "en": "Straight ahead.", "tr": "Dosdoğru.", "memo": "Yön" },
-    { "id": "s25", "sector": "survival", "icon": "🚕", "en": "Call a cab.", "tr": "Taksi çağır.", "memo": "Ulaşım" },
-    { "id": "s26", "sector": "survival", "icon": "🛑", "en": "Let me off here.", "tr": "Burada ineyim.", "memo": "İniş" },
-    { "id": "s27", "sector": "survival", "icon": "🌧️", "en": "Properly raining.", "tr": "Bayağı yağmur yağıyor.", "memo": "UK hava" },
-    { "id": "s28", "sector": "survival", "icon": "🚶", "en": "Walking distance.", "tr": "Yürüme mesafesi.", "memo": "Konum" },
-    { "id": "s29", "sector": "survival", "icon": "📍", "en": "Around the corner.", "tr": "Köşeyi dönünce.", "memo": "Yön" },
-    { "id": "s30", "sector": "survival", "icon": "🅿️", "en": "Can I park there?", "tr": "Oraya park edebilir miyim?", "memo": "Araç" },
-    { "id": "s31", "sector": "survival", "icon": "🤝", "en": "Need a hand?", "tr": "Yardım lazım mı?", "memo": "Destek" },
-    { "id": "s32", "sector": "survival", "icon": "🤕", "en": "Bit of a headache.", "tr": "Biraz başım ağrıyor.", "memo": "Sağlık" },
-    { "id": "s33", "sector": "survival", "icon": "💊", "en": "Anything over the counter?", "tr": "Reçetesiz bir şey var mı?", "memo": "Eczane" },
-    { "id": "s34", "sector": "survival", "icon": "🔋", "en": "Phone’s about to die.", "tr": "Şarjım bitmek üzere.", "memo": "Acil" },
-    { "id": "s35", "sector": "survival", "icon": "🔑", "en": "Locked myself out.", "tr": "Kapıda kaldım.", "memo": "Ev/anahtar" },
-    { "id": "s36", "sector": "survival", "icon": "🚨", "en": "Call an ambulance.", "tr": "Ambulans çağır.", "memo": "Acil" },
-    { "id": "s37", "sector": "survival", "icon": "🤧", "en": "Caught a cold.", "tr": "Üşüttüm / nezle oldum.", "memo": "Sağlık" },
-    { "id": "s38", "sector": "survival", "icon": "🥜", "en": "I’m allergic to nuts.", "tr": "Kuruyemişe alerjim var.", "memo": "Güvenlik" },
-    { "id": "s39", "sector": "survival", "icon": "🧯", "en": "Watch your step.", "tr": "Basamağa dikkat.", "memo": "Uyarı" },
-    { "id": "s40", "sector": "survival", "icon": "🧳", "en": "Mind my bag.", "tr": "Çantama göz kulak ol.", "memo": "Kısa rica" },
-    { "id": "s41", "sector": "survival", "icon": "📦", "en": "Parcel for next door.", "tr": "Yan komşuya kargo.", "memo": "Kurye" },
-    { "id": "s42", "sector": "survival", "icon": "🌡️", "en": "Heating’s acting up.", "tr": "Kombi/ısıtma arızalı.", "memo": "Ev" },
-    { "id": "s43", "sector": "survival", "icon": "💧", "en": "Leak under the sink.", "tr": "Lavabonun altı su kaçırıyor.", "memo": "Tamir" },
-    { "id": "s44", "sector": "survival", "icon": "🗑️", "en": "Bin day tomorrow.", "tr": "Yarın çöp günü.", "memo": "UK mahalle" },
-    { "id": "s45", "sector": "survival", "icon": "📄", "en": "Sorting out the bills.", "tr": "Faturaları hallediyorum.", "memo": "Finans" },
-    { "id": "s46", "sector": "survival", "icon": "🏦", "en": "Account’s frozen.", "tr": "Hesap bloke oldu.", "memo": "Banka" },
-    { "id": "s47", "sector": "survival", "icon": "🕒", "en": "Running late.", "tr": "Biraz gecikiyorum.", "memo": "Randevu" },
-    { "id": "s48", "sector": "survival", "icon": "📅", "en": "Reschedule for Monday.", "tr": "Pazartesiye alalım.", "memo": "Plan" },
-    { "id": "s49", "sector": "survival", "icon": "✍️", "en": "Sign on the dotted line.", "tr": "Noktalı yere imza.", "memo": "Evrak" },
-    { "id": "s50", "sector": "survival", "icon": "🔌", "en": "Power’s out.", "tr": "Elektrik gitti.", "memo": "Ev" },
-    { "id": "s51", "sector": "survival", "icon": "👌", "en": "Fair enough.", "tr": "Haklısın / mantıklı.", "memo": "Onay" },
-    { "id": "s52", "sector": "survival", "icon": "😊", "en": "No worries.", "tr": "Sorun değil.", "memo": "En sık duyulan" },
-    { "id": "s53", "sector": "survival", "icon": "👋", "en": "See you around.", "tr": "Görüşürüz.", "memo": "Veda" },
-    { "id": "s54", "sector": "survival", "icon": "😅", "en": "My bad.", "tr": "Benim hatam.", "memo": "Kısa özür" },
-    { "id": "s55", "sector": "survival", "icon": "🎯", "en": "Spot on.", "tr": "Tam isabet.", "memo": "Takdir" },
-    { "id": "s56", "sector": "survival", "icon": "🧊", "en": "Keep it down.", "tr": "Sesi biraz kıs.", "memo": "Uyarı" },
-    { "id": "s57", "sector": "survival", "icon": "📣", "en": "Heads up.", "tr": "Haberin olsun / uyarayım.", "memo": "İpucu" },
-    { "id": "s58", "sector": "survival", "icon": "🪫", "en": "Wiped out today.", "tr": "Bugün pestilim çıktı.", "memo": "Yorgunluk" },
-    { "id": "s59", "sector": "survival", "icon": "🤝", "en": "Sorted.", "tr": "Halledildi.", "memo": "UK kapanış" },
-    { "id": "s60", "sector": "survival", "icon": "👍", "en": "Sounds good.", "tr": "Kulağa hoş geliyor / tamam.", "memo": "Kabul" },
-    { "id": "s061", "sector": "survival", "icon": "🛒", "en": "Self-checkout is open.", "tr": "Hızlı kasa açık.", "memo": "Market" },
-    { "id": "s062", "sector": "survival", "icon": "📉", "en": "Reduced to clear.", "tr": "Seri sonu indirimde.", "memo": "Etiket" },
-    { "id": "s063", "sector": "survival", "icon": "🔄", "en": "Can I swap this size?", "tr": "Bunu başka bedenle değişebilir miyim?", "memo": "Mağaza" },
-    { "id": "s064", "sector": "survival", "icon": "↩️", "en": "Got the receipt?", "tr": "Fiş duruyor mu?", "memo": "İade" },
-    { "id": "s065", "sector": "survival", "icon": "💵", "en": "Cash only here.", "tr": "Burada sadece nakit.", "memo": "Uyarı" },
-    { "id": "s066", "sector": "survival", "icon": "🧾", "en": "VAT receipt, please.", "tr": "Vergi faturası lütfen.", "memo": "Fatura" },
-    { "id": "s067", "sector": "survival", "icon": "🍞", "en": "Fresh out the oven.", "tr": "Fırından yeni çıktı.", "memo": "Fırın" },
-    { "id": "s068", "sector": "survival", "icon": "🥗", "en": "Meal deal, please.", "tr": "Menü paketi lütfen.", "memo": "UK market" },
-    { "id": "s069", "sector": "survival", "icon": "📏", "en": "Runs a bit small.", "tr": "Kalıbı biraz dar.", "memo": "Kıyafet" },
-    { "id": "s070", "sector": "survival", "icon": "🧺", "en": "Put it on my tab.", "tr": "Hesabıma yaz.", "memo": "Kafe/bar" },
-    { "id": "s071", "sector": "survival", "icon": "⏳", "en": "Queue’s moving fast.", "tr": "Sıra hızlı ilerliyor.", "memo": "Kasa" },
-    { "id": "s072", "sector": "survival", "icon": "📦", "en": "Out of stock.", "tr": "Stokta yok.", "memo": "Market" },
-    { "id": "s073", "sector": "survival", "icon": "💳", "en": "Declined again.", "tr": "Yine reddedildi.", "memo": "Kart" },
-    { "id": "s074", "sector": "survival", "icon": "🎁", "en": "Gift receipt, ta.", "tr": "Hediye fişi, sağ ol.", "memo": "Alışveriş" },
-    { "id": "s075", "sector": "survival", "icon": "🍵", "en": "Builder’s tea, please.", "tr": "Sütlü koyu çay lütfen.", "memo": "UK çay" },
-    { "id": "s076", "sector": "survival", "icon": "🧊", "en": "No ice, thanks.", "tr": "Buzsuz olsun, sağ ol.", "memo": "İçecek" },
-    { "id": "s077", "sector": "survival", "icon": "🍽️", "en": "Service included?", "tr": "Servis dahil mi?", "memo": "Restoran" },
-    { "id": "s078", "sector": "survival", "icon": "🥔", "en": "Chips on the side.", "tr": "Yanında patates kızartması.", "memo": "Sipariş" },
-    { "id": "s079", "sector": "survival", "icon": "🧂", "en": "Pass the salt, cheers.", "tr": "Tuzu uzatır mısın, sağ ol.", "memo": "Masa" },
-    { "id": "s080", "sector": "survival", "icon": "💸", "en": "Split the bill?", "tr": "Hesabı bölelim mi?", "memo": "Ödeme" },
-    { "id": "s081", "sector": "survival", "icon": "🏷️", "en": "Buy one, get one free.", "tr": "Bir alana bir bedava.", "memo": "Kampanya" },
-    { "id": "s082", "sector": "survival", "icon": "🧼", "en": "Is it machine washable?", "tr": "Makinede yıkanır mı?", "memo": "Etiket" },
-    { "id": "s083", "sector": "survival", "icon": "🪫", "en": "Card reader’s down.", "tr": "POS cihazı bozuk.", "memo": "Kasa" },
-    { "id": "s084", "sector": "survival", "icon": "🥖", "en": "Sliced, please.", "tr": "Dilimlenmiş olsun lütfen.", "memo": "Ekmek" },
-    { "id": "s085", "sector": "survival", "icon": "🧴", "en": "Travel size.", "tr": "Seyahat boyu.", "memo": "Kozmetik" },
-    { "id": "s086", "sector": "survival", "icon": "📦", "en": "Heavy, isn’t it?", "tr": "Ağır, değil mi?", "memo": "Sohbet" },
-    { "id": "s087", "sector": "survival", "icon": "🧾", "en": "Check the expiry date.", "tr": "Son kullanma tarihine bak.", "memo": "Gıda" },
-    { "id": "s088", "sector": "survival", "icon": "🚪", "en": "Fitting room’s over there.", "tr": "Kabin şurada.", "memo": "Mağaza" },
-    { "id": "s089", "sector": "survival", "icon": "💶", "en": "Do you take euros?", "tr": "Euro geçiyor mu?", "memo": "Kur" },
-    { "id": "s090", "sector": "survival", "icon": "👍", "en": "Sorted the payment.", "tr": "Ödemeyi hallettim.", "memo": "Kapanış" },
-    { "id": "s091", "sector": "survival", "icon": "🥐", "en": "Warm that up, please.", "tr": "Bunu ısıtır mısın lütfen?", "memo": "Kafe" },
-    { "id": "s092", "sector": "survival", "icon": "🥤", "en": "Tap water’s fine.", "tr": "Musluk suyu olur.", "memo": "Masa" },
-    { "id": "s093", "sector": "survival", "icon": "🛍️", "en": "Double bag it.", "tr": "Çift poşet yap.", "memo": "Ağır yük" },
-    { "id": "s094", "sector": "survival", "icon": "🔍", "en": "Any in the back?", "tr": "Depoda var mı?", "memo": "Mağaza" },
-    { "id": "s095", "sector": "survival", "icon": "💳", "en": "Contactless limit.", "tr": "Temassız limiti.", "memo": "Kart" },
-    { "id": "s096", "sector": "survival", "icon": "🍩", "en": "On the house.", "tr": "İkramımız.", "memo": "Kafe" },
-    { "id": "s097", "sector": "survival", "icon": "📦", "en": "Click and collect.", "tr": "İnternetten al, mağazadan teslim.", "memo": "Teslimat" },
-    { "id": "s098", "sector": "survival", "icon": "🧾", "en": "No bag needed.", "tr": "Poşet gerekmez.", "memo": "Kasa" },
-    { "id": "s099", "sector": "survival", "icon": "⚖️", "en": "Price per kilo.", "tr": "Kilo fiyatı.", "memo": "Manav" },
-    { "id": "s100", "sector": "survival", "icon": "👋", "en": "Cheers, mate.", "tr": "Eyvallah dostum.", "memo": "UK veda" },
-    { "id": "s101", "sector": "survival", "icon": "🚆", "en": "Mind the gap.", "tr": "Peron ile tren arasındaki boşluğa dikkat.", "memo": "UK istasyon" },
-    { "id": "s102", "sector": "survival", "icon": "🎟️", "en": "Off-peak return, please.", "tr": "Yoğun saat dışı gidiş-dönüş lütfen.", "memo": "Tren bileti" },
-    { "id": "s103", "sector": "survival", "icon": "🚌", "en": "Ring the bell early.", "tr": "Zile erken bas.", "memo": "Otobüs inişi" },
-    { "id": "s104", "sector": "survival", "icon": "🚕", "en": "Cash or card in the cab?", "tr": "Taksiden nakit mi kart mı?", "memo": "Ödeme" },
-    { "id": "s105", "sector": "survival", "icon": "🛣️", "en": "Take the A-road.", "tr": "Ana yoldan git.", "memo": "UK güzergâh" },
-    { "id": "s106", "sector": "survival", "icon": "🚧", "en": "Diversion signs ahead.", "tr": "İleride sapma levhaları var.", "memo": "Yol çalışması" },
-    { "id": "s107", "sector": "survival", "icon": "🅿️", "en": "Permit holders only.", "tr": "Sadece izinli araçlar.", "memo": "Sokak parkı" },
-    { "id": "s108", "sector": "survival", "icon": "🚶", "en": "Zebra crossing’s clear.", "tr": "Yaya geçidi boş.", "memo": "Yaya" },
-    { "id": "s109", "sector": "survival", "icon": "🌧️", "en": "Drizzle’s picking up.", "tr": "Çiseleme artıyor.", "memo": "Hava" },
-    { "id": "s110", "sector": "survival", "icon": "📍", "en": "Just past the pub.", "tr": "Pub'ı geçince hemen.", "memo": "Yön tarifi" },
-    { "id": "s111", "sector": "survival", "icon": "🚆", "en": "Which platform?", "tr": "Hangi peron?", "memo": "Tren" },
-    { "id": "s112", "sector": "survival", "icon": "⏱️", "en": "Train’s delayed.", "tr": "Tren rötarlı.", "memo": "Tren" },
-    { "id": "s113", "sector": "survival", "icon": "🔄", "en": "Change at Waverley.", "tr": "Waverley'de aktarma yap.", "memo": "Aktarma" },
-    { "id": "s114", "sector": "survival", "icon": "🎫", "en": "Day rider, please.", "tr": "Günlük bilet lütfen.", "memo": "Otobüs" },
-    { "id": "s115", "sector": "survival", "icon": "🚏", "en": "Next stop’s mine.", "tr": "Sonraki durak benim.", "memo": "İniş" },
-    { "id": "s116", "sector": "survival", "icon": "🚦", "en": "Lights just changed.", "tr": "Işıklar yeni döndü.", "memo": "Trafik" },
-    { "id": "s117", "sector": "survival", "icon": "🔄", "en": "Take the second exit.", "tr": "İkinci çıkıştan çık.", "memo": "Kavşak" },
-    { "id": "s118", "sector": "survival", "icon": "🚧", "en": "Roadworks ahead.", "tr": "İleride yol çalışması var.", "memo": "Trafik" },
-    { "id": "s119", "sector": "survival", "icon": "🅿️", "en": "Pay and display.", "tr": "Bilet al camına koy.", "memo": "Otopark" },
-    { "id": "s120", "sector": "survival", "icon": "🧭", "en": "Wrong direction.", "tr": "Yanlış yön.", "memo": "Yön" },
-    { "id": "s121", "sector": "survival", "icon": "💺", "en": "Is this seat free?", "tr": "Bu koltuk boş mu?", "memo": "Toplu taşıma" },
-    { "id": "s122", "sector": "survival", "icon": "🧳", "en": "Mind the doors.", "tr": "Kapılara dikkat.", "memo": "Metro/tren" },
-    { "id": "s123", "sector": "survival", "icon": "🌧️", "en": "Slippery pavement.", "tr": "Kaldırım kaygan.", "memo": "Yürüyüş" },
-    { "id": "s124", "sector": "survival", "icon": "🚖", "en": "Drop me by the station.", "tr": "İstasyonun yanında bırak.", "memo": "Taksi" },
-    { "id": "s125", "sector": "survival", "icon": "⛽", "en": "Fill it up, unleaded.", "tr": "Full yap, kurşunsuz.", "memo": "Benzinlik" },
-    { "id": "s126", "sector": "survival", "icon": "🛞", "en": "Flat tyre.", "tr": "Lastik patladı.", "memo": "Araç" },
-    { "id": "s127", "sector": "survival", "icon": "🪪", "en": "Bus pass works here?", "tr": "Kart burada geçiyor mu?", "memo": "Ulaşım" },
-    { "id": "s128", "sector": "survival", "icon": "⏳", "en": "Last bus gone?", "tr": "Son otobüs kaçtı mı?", "memo": "Gece" },
-    { "id": "s129", "sector": "survival", "icon": "🗺️", "en": "Shortcut through the park.", "tr": "Parktan kestirme.", "memo": "Yön" },
-    { "id": "s130", "sector": "survival", "icon": "🚲", "en": "Watch the bike lane.", "tr": "Bisiklet yoluna dikkat.", "memo": "Sokak" },
-    { "id": "s131", "sector": "survival", "icon": "🚋", "en": "Tram’s coming.", "tr": "Tramvay geliyor.", "memo": "Durak" },
-    { "id": "s132", "sector": "survival", "icon": "🎫", "en": "Return ticket, please.", "tr": "Gidiş-dönüş lütfen.", "memo": "Bilet" },
-    { "id": "s133", "sector": "survival", "icon": "📍", "en": "Opposite the bank.", "tr": "Bankanın tam karşısında.", "memo": "Yön" },
-    { "id": "s134", "sector": "survival", "icon": "🚗", "en": "Tight squeeze.", "tr": "Daracık yer.", "memo": "Park" },
-    { "id": "s135", "sector": "survival", "icon": "🌫️", "en": "Visibility’s poor.", "tr": "Görüş zayıf.", "memo": "Hava" },
-    { "id": "s136", "sector": "survival", "icon": "🛑", "en": "No stopping here.", "tr": "Burada durmak yasak.", "memo": "Levha" },
-    { "id": "s137", "sector": "survival", "icon": "🧳", "en": "Overhead rack’s full.", "tr": "Üst raf dolu.", "memo": "Tren" },
-    { "id": "s138", "sector": "survival", "icon": "📱", "en": "Ticket’s on my phone.", "tr": "Bilet telefonumda.", "memo": "Kontrol" },
-    { "id": "s139", "sector": "survival", "icon": "🚶", "en": "Ten mins on foot.", "tr": "Yürüyerek on dakika.", "memo": "Mesafe" },
-    { "id": "s140", "sector": "survival", "icon": "🚕", "en": "Meter’s running.", "tr": "Taksimetre açık.", "memo": "Taksi" },
-    { "id": "s141", "sector": "survival", "icon": "🌉", "en": "Over the bridge.", "tr": "Köprünün üzerinden.", "memo": "Yön" },
-    { "id": "s142", "sector": "survival", "icon": "🚦", "en": "Traffic’s backed up.", "tr": "Trafik kilitlendi.", "memo": "Yol" },
-    { "id": "s143", "sector": "survival", "icon": "🅿️", "en": "Free after six.", "tr": "Altıdan sonra ücretsiz.", "memo": "Park" },
-    { "id": "s144", "sector": "survival", "icon": "🚌", "en": "Wrong bus, mate.", "tr": "Yanlış otobüs dostum.", "memo": "Uyarı" },
-    { "id": "s145", "sector": "survival", "icon": "🧾", "en": "Congestion charge?", "tr": "Merkez ücreti var mı?", "memo": "Sürüş" },
-    { "id": "s146", "sector": "survival", "icon": "💨", "en": "Properly windy.", "tr": "Acayip rüzgâr var.", "memo": "Hava" },
-    { "id": "s147", "sector": "survival", "icon": "🛑", "en": "Pull over here.", "tr": "Burada sağa çek.", "memo": "Araç" },
-    { "id": "s148", "sector": "survival", "icon": "🚆", "en": "Cancelled on the board.", "tr": "Panoda iptal görünüyor.", "memo": "İstasyon" },
-    { "id": "s149", "sector": "survival", "icon": "🧭", "en": "Keep left.", "tr": "Soldan devam.", "memo": "UK sürüş" },
-    { "id": "s150", "sector": "survival", "icon": "👍", "en": "Made it on time.", "tr": "Tam zamanında vardım.", "memo": "Varış" },
-    { "id": "s151", "sector": "survival", "icon": "🩺", "en": "Can I book a callback?", "tr": "Geri arama kaydı açabilir miyim?", "memo": "GP sekreteri" },
-    { "id": "s152", "sector": "survival", "icon": "💊", "en": "Generic’s fine by me.", "tr": "Muadil ilaç da olur.", "memo": "Eczane" },
-    { "id": "s153", "sector": "survival", "icon": "🩹", "en": "Needs a fresh dressing.", "tr": "Temiz pansuman lazım.", "memo": "Yara bakımı" },
-    { "id": "s154", "sector": "survival", "icon": "🌡️", "en": "Shivering on and off.", "tr": "Gelip geçen titremem var.", "memo": "Belirti" },
-    { "id": "s155", "sector": "survival", "icon": "🦷", "en": "Emergency dentist slot.", "tr": "Acil dişçi randevusu.", "memo": "Diş" },
-    { "id": "s156", "sector": "survival", "icon": "👁️", "en": "Gritty feeling in my eye.", "tr": "Gözümde batma var.", "memo": "Sağlık" },
-    { "id": "s157", "sector": "survival", "icon": "🥤", "en": "Sip it slowly.", "tr": "Yavaş yavaş yudumla.", "memo": "Tavsiye" },
-    { "id": "s158", "sector": "survival", "icon": "🚨", "en": "Dial 999 right now.", "tr": "Hemen 999'u ara.", "memo": "UK acil" },
-    { "id": "s159", "sector": "survival", "icon": "🔒", "en": "Chain’s on the door.", "tr": "Kapıda zincir takılı.", "memo": "Güvenlik" },
-    { "id": "s160", "sector": "survival", "icon": "🎒", "en": "Keep it in front of you.", "tr": "Önünde tut.", "memo": "Kalabalık" },
-    { "id": "s161", "sector": "survival", "icon": "🩺", "en": "GP appointment today.", "tr": "Bugün aile hekimi randevum var.", "memo": "Sağlık" },
-    { "id": "s162", "sector": "survival", "icon": "🌡️", "en": "Got a fever.", "tr": "Ateşim var.", "memo": "Sağlık" },
-    { "id": "s163", "sector": "survival", "icon": "🩹", "en": "Got a plaster?", "tr": "Yara bandı var mı?", "memo": "İlk yardım" },
-    { "id": "s164", "sector": "survival", "icon": "🦷", "en": "Toothache’s killing me.", "tr": "Diş ağrısından duramıyorum.", "memo": "Dişçi" },
-    { "id": "s165", "sector": "survival", "icon": "💊", "en": "Repeat prescription.", "tr": "Devam reçetesi.", "memo": "Eczane" },
-    { "id": "s166", "sector": "survival", "icon": "🤢", "en": "Feeling dizzy.", "tr": "Başım dönüyor.", "memo": "Sağlık" },
-    { "id": "s167", "sector": "survival", "icon": "🦴", "en": "Twisted my ankle.", "tr": "Ayak bileğimi burktum.", "memo": "Sakatlık" },
-    { "id": "s168", "sector": "survival", "icon": "📞", "en": "Call 111 for advice.", "tr": "Danışma için 111'i ara.", "memo": "UK sağlık" },
-    { "id": "s169", "sector": "survival", "icon": "🫁", "en": "Chest feels tight.", "tr": "Göğsüm sıkışıyor.", "memo": "Acil" },
-    { "id": "s170", "sector": "survival", "icon": "💧", "en": "Need some water.", "tr": "Biraz su lazım.", "memo": "Yardım" },
-    { "id": "s171", "sector": "survival", "icon": "👀", "en": "Keep an eye out.", "tr": "Gözün açık olsun.", "memo": "Güvenlik" },
-    { "id": "s172", "sector": "survival", "icon": "🔦", "en": "Use your torch.", "tr": "Feneri aç.", "memo": "Karanlık" },
-    { "id": "s173", "sector": "survival", "icon": "🎒", "en": "Zip your pocket.", "tr": "Cebini fermuarla.", "memo": "Kalabalık" },
-    { "id": "s174", "sector": "survival", "icon": "🚫", "en": "Don’t touch that.", "tr": "Ona dokunma.", "memo": "Uyarı" },
-    { "id": "s175", "sector": "survival", "icon": "🔥", "en": "Smells like gas.", "tr": "Gaz kokuyor.", "memo": "Acil" },
-    { "id": "s176", "sector": "survival", "icon": "🛡️", "en": "Stay safe.", "tr": "Kendine dikkat et.", "memo": "Veda" },
-    { "id": "s177", "sector": "survival", "icon": "😷", "en": "Sore throat.", "tr": "Boğazım ağrıyor.", "memo": "Sağlık" },
-    { "id": "s178", "sector": "survival", "icon": "💤", "en": "Need to lie down.", "tr": "Uzanmam lazım.", "memo": "Halsizlik" },
-    { "id": "s179", "sector": "survival", "icon": "📋", "en": "No known allergies.", "tr": "Bilinen alerjim yok.", "memo": "Klinik" },
-    { "id": "s180", "sector": "survival", "icon": "🚑", "en": "Clear the way.", "tr": "Yolu açın.", "memo": "Acil" },
-    { "id": "s181", "sector": "survival", "icon": "🧠", "en": "Can’t sleep lately.", "tr": "Son günlerde uyuyamıyorum.", "memo": "Sağlık" },
-    { "id": "s182", "sector": "survival", "icon": "🧴", "en": "Antiseptic cream.", "tr": "Antiseptik krem.", "memo": "Eczane" },
-    { "id": "s183", "sector": "survival", "icon": "⏱️", "en": "Take it easy.", "tr": "Kendini yorma.", "memo": "Tavsiye" },
-    { "id": "s184", "sector": "survival", "icon": "🕶️", "en": "Glare’s bad.", "tr": "Güneş/far çok alıyor.", "memo": "Güvenlik" },
-    { "id": "s185", "sector": "survival", "icon": "🔔", "en": "Call security.", "tr": "Güvenliği çağır.", "memo": "Yardım" },
-    { "id": "s186", "sector": "survival", "icon": "🪪", "en": "Lost my wallet.", "tr": "Cüzdanımı kaybettim.", "memo": "Acil" },
-    { "id": "s187", "sector": "survival", "icon": "🧊", "en": "Put ice on it.", "tr": "Buz koy.", "memo": "İlk yardım" },
-    { "id": "s188", "sector": "survival", "icon": "🩺", "en": "Just a check-up.", "tr": "Sadece kontrol.", "memo": "Klinik" },
-    { "id": "s189", "sector": "survival", "icon": "💊", "en": "After meals.", "tr": "Yemeklerden sonra.", "memo": "İlaç" },
-    { "id": "s190", "sector": "survival", "icon": "🛑", "en": "Step back, please.", "tr": "Bir adım geri lütfen.", "memo": "Güvenlik" },
-    { "id": "s191", "sector": "survival", "icon": "🌧️", "en": "Soaked to the bone.", "tr": "İliklerime kadar ıslandım.", "memo": "Hava" },
-    { "id": "s192", "sector": "survival", "icon": "🔋", "en": "Got a charger?", "tr": "Şarj aleti var mı?", "memo": "Rica" },
-    { "id": "s193", "sector": "survival", "icon": "🏥", "en": "Walk-in centre.", "tr": "Randevusuz sağlık merkezi.", "memo": "UK sağlık" },
-    { "id": "s194", "sector": "survival", "icon": "🤧", "en": "Bless you.", "tr": "Çok yaşa.", "memo": "Sosyalleşme" },
-    { "id": "s195", "sector": "survival", "icon": "🧪", "en": "Blood test tomorrow.", "tr": "Yarın kan tahlili.", "memo": "Sağlık" },
-    { "id": "s196", "sector": "survival", "icon": "🔑", "en": "Spare key’s inside.", "tr": "Yedek anahtar içeride.", "memo": "Ev" },
-    { "id": "s197", "sector": "survival", "icon": "🚫", "en": "Not feeling right.", "tr": "Kendimi iyi hissetmiyorum.", "memo": "Sağlık" },
-    { "id": "s198", "sector": "survival", "icon": "🧯", "en": "Fire exit’s locked.", "tr": "Yangın çıkışı kilitli.", "memo": "Güvenlik" },
-    { "id": "s199", "sector": "survival", "icon": "📞", "en": "Emergency contact.", "tr": "Acil durum kişisi.", "memo": "Kayıt" },
-    { "id": "s200", "sector": "survival", "icon": "👍", "en": "On the mend.", "tr": "İyileşiyorum.", "memo": "Sağlık" },
-    { "id": "s201", "sector": "survival", "icon": "🔑", "en": "Spare set with the agency.", "tr": "Yedek anahtar ajansda.", "memo": "Kira" },
-    { "id": "s202", "sector": "survival", "icon": "🌡️", "en": "Radiator’s stone cold.", "tr": "Petek buz gibi.", "memo": "Isıtma" },
-    { "id": "s203", "sector": "survival", "icon": "💧", "en": "Turn the stopcock off.", "tr": "Ana vanayı kapat.", "memo": "Su kaçağı" },
-    { "id": "s204", "sector": "survival", "icon": "🗑️", "en": "Food caddy’s full.", "tr": "Organik çöp kutusu doldu.", "memo": "UK geri dönüşüm" },
-    { "id": "s205", "sector": "survival", "icon": "🧾", "en": "Quarterly bill’s out.", "tr": "Üç aylık fatura geldi.", "memo": "Enerji" },
-    { "id": "s206", "sector": "survival", "icon": "🏦", "en": "Cleared in two working days.", "tr": "İki iş gününde geçer.", "memo": "Banka" },
-    { "id": "s207", "sector": "survival", "icon": "🕒", "en": "Stuck in a queue.", "tr": "Sırada takıldım.", "memo": "Gecikme" },
-    { "id": "s208", "sector": "survival", "icon": "📅", "en": "Same time next week?", "tr": "Gelecek hafta aynı saatte?", "memo": "Randevu" },
-    { "id": "s209", "sector": "survival", "icon": "✍️", "en": "Initial by the change.", "tr": "Değişikliğin yanına paraf at.", "memo": "Sözleşme" },
-    { "id": "s210", "sector": "survival", "icon": "🔌", "en": "Trip switch popped.", "tr": "Sigorta attı.", "memo": "Elektrik" },
-    { "id": "s211", "sector": "survival", "icon": "🏠", "en": "Bills included?", "tr": "Faturalar dahil mi?", "memo": "Kira" },
-    { "id": "s212", "sector": "survival", "icon": "🔑", "en": "Deposit’s protected.", "tr": "Depozito güvende.", "memo": "UK kira" },
-    { "id": "s213", "sector": "survival", "icon": "🚿", "en": "No hot water.", "tr": "Sıcak su yok.", "memo": "Ev" },
-    { "id": "s214", "sector": "survival", "icon": "📬", "en": "Wrong post.", "tr": "Yanlış posta.", "memo": "Mektup" },
-    { "id": "s215", "sector": "survival", "icon": "🧾", "en": "Meter reading’s due.", "tr": "Sayaç okuma zamanı.", "memo": "Fatura" },
-    { "id": "s216", "sector": "survival", "icon": "🏦", "en": "Set up a direct debit.", "tr": "Otomatik ödeme aç.", "memo": "Banka" },
-    { "id": "s217", "sector": "survival", "icon": "💳", "en": "Transfer went through.", "tr": "Transfer geçti.", "memo": "Banka" },
-    { "id": "s218", "sector": "survival", "icon": "📄", "en": "Proof of address.", "tr": "Adres belgesi.", "memo": "Evrak" },
-    { "id": "s219", "sector": "survival", "icon": "🪟", "en": "Draughty windows.", "tr": "Pencereler hava alıyor.", "memo": "Ev" },
-    { "id": "s220", "sector": "survival", "icon": "🔧", "en": "Landlord’s sending someone.", "tr": "Ev sahibi birini yolluyor.", "memo": "Tamir" },
-    { "id": "s221", "sector": "survival", "icon": "🗑️", "en": "Blue bin’s recycling.", "tr": "Mavi bidon geri dönüşüm.", "memo": "Çöp" },
-    { "id": "s222", "sector": "survival", "icon": "📶", "en": "Wi-Fi’s dropped.", "tr": "İnternet koptu.", "memo": "Ev" },
-    { "id": "s223", "sector": "survival", "icon": "🔔", "en": "Doorbell’s broken.", "tr": "Zil bozuk.", "memo": "Ev" },
-    { "id": "s224", "sector": "survival", "icon": "🧾", "en": "Council tax band.", "tr": "Belediye vergisi dilimi.", "memo": "UK ev" },
-    { "id": "s225", "sector": "survival", "icon": "📦", "en": "Left in the porch.", "tr": "Sundurmaya bırakıldı.", "memo": "Kargo" },
-    { "id": "s226", "sector": "survival", "icon": "💸", "en": "Pending payment.", "tr": "Bekleyen ödeme.", "memo": "Banka" },
-    { "id": "s227", "sector": "survival", "icon": "📅", "en": "Lease ends in June.", "tr": "Kontrat Haziran'da bitiyor.", "memo": "Kira" },
-    { "id": "s228", "sector": "survival", "icon": "🔒", "en": "Deadbolt’s jammed.", "tr": "Sürgü sıkıştı.", "memo": "Kapı" },
-    { "id": "s229", "sector": "survival", "icon": "🧼", "en": "Mold in the corner.", "tr": "Köşede küf var.", "memo": "Ev" },
-    { "id": "s230", "sector": "survival", "icon": "📞", "en": "Put me on hold.", "tr": "Beni beklemeye al.", "memo": "Müşteri hiz." },
-    { "id": "s231", "sector": "survival", "icon": "🧾", "en": "Reference number.", "tr": "Referans numarası.", "memo": "Kayıt" },
-    { "id": "s232", "sector": "survival", "icon": "🏦", "en": "Sort code and account.", "tr": "Sort code ve hesap no.", "memo": "UK banka" },
-    { "id": "s233", "sector": "survival", "icon": "💡", "en": "Bulb’s blown.", "tr": "Ampul patladı.", "memo": "Ev" },
-    { "id": "s234", "sector": "survival", "icon": "📦", "en": "Return label’s inside.", "tr": "İade etiketi içinde.", "memo": "Kargo" },
-    { "id": "s235", "sector": "survival", "icon": "🕒", "en": "Between nine and five.", "tr": "Dokuzla beş arası.", "memo": "Saat" },
-    { "id": "s236", "sector": "survival", "icon": "🧾", "en": "Overcharged on the bill.", "tr": "Faturada fazla çekilmiş.", "memo": "İtiraz" },
-    { "id": "s237", "sector": "survival", "icon": "🧯", "en": "Boiler pressure’s low.", "tr": "Kombi basıncı düşük.", "memo": "Ev" },
-    { "id": "s238", "sector": "survival", "icon": "✉️", "en": "Final reminder.", "tr": "Son ihtar.", "memo": "Fatura" },
-    { "id": "s239", "sector": "survival", "icon": "🤝", "en": "Good neighbours.", "tr": "İyi komşular.", "memo": "Mahalle" },
-    { "id": "s240", "sector": "survival", "icon": "🔑", "en": "Hand the keys back.", "tr": "Anahtarları teslim et.", "memo": "Çıkış" },
-    { "id": "s241", "sector": "survival", "icon": "💳", "en": "No overdraft fees.", "tr": "Eksi bakiye ücreti yok.", "memo": "Banka" },
-    { "id": "s242", "sector": "survival", "icon": "📶", "en": "Router needs a reboot.", "tr": "Modemi yeniden başlat.", "memo": "İnternet" },
-    { "id": "s243", "sector": "survival", "icon": "🗑️", "en": "Overflowing bin.", "tr": "Taşan çöp.", "memo": "Mahalle" },
-    { "id": "s244", "sector": "survival", "icon": "📄", "en": "Inventory list.", "tr": "Demirbaş listesi.", "memo": "Kira" },
-    { "id": "s245", "sector": "survival", "icon": "🏦", "en": "Card’s expiring soon.", "tr": "Kartın süresi doluyor.", "memo": "Banka" },
-    { "id": "s246", "sector": "survival", "icon": "🔧", "en": "Quick fix for now.", "tr": "Şimdilik idarelik tamir.", "memo": "Ev" },
-    { "id": "s247", "sector": "survival", "icon": "📦", "en": "Missed delivery card.", "tr": "Gelmedik notu bırakılmış.", "memo": "Kargo" },
-    { "id": "s248", "sector": "survival", "icon": "🧾", "en": "Paid in full.", "tr": "Tamamı ödendi.", "memo": "Ödeme" },
-    { "id": "s249", "sector": "survival", "icon": "🚪", "en": "Draft excluder.", "tr": "Kapı altı rüzgârlığı.", "memo": "Ev" },
-    { "id": "s250", "sector": "survival", "icon": "👍", "en": "All moved in.", "tr": "Tamamen taşındık.", "memo": "Ev" },
-    { "id": "s251", "sector": "survival", "icon": "☕", "en": "Brew’s ready.", "tr": "Çay/kahve demlendi.", "memo": "Günlük" },
-    { "id": "s252", "sector": "survival", "icon": "🌧️", "en": "Typical Scottish weather.", "tr": "Klasik İskoçya havası.", "memo": "Yerel şaka" },
-    { "id": "s253", "sector": "survival", "icon": "🙌", "en": "Cheers for the heads-up.", "tr": "Uyardığın için sağ ol.", "memo": "Teşekkür" },
-    { "id": "s254", "sector": "survival", "icon": "⏱️", "en": "Give it ten minutes.", "tr": "Bir on dakika bekle.", "memo": "Süre" },
-    { "id": "s255", "sector": "survival", "icon": "🤔", "en": "Either way works.", "tr": "İkisi de uyar.", "memo": "Esneklik" },
-    { "id": "s256", "sector": "survival", "icon": "💬", "en": "Don’t mention it.", "tr": "Lafı bile olmaz.", "memo": "Kibar yanıt" },
-    { "id": "s257", "sector": "survival", "icon": "🎯", "en": "Bang on.", "tr": "Tam üstüne bastın.", "memo": "UK onay" },
-    { "id": "s258", "sector": "survival", "icon": "🧳", "en": "Pack an umbrella.", "tr": "Şemsiye al.", "memo": "Tavsiye" },
-    { "id": "s259", "sector": "survival", "icon": "👍", "en": "We’re good to go.", "tr": "Çıkmaya hazırız.", "memo": "Hareket" },
-    { "id": "s260", "sector": "survival", "icon": "👋", "en": "Have a cracking day.", "tr": "Harika bir gün geçir.", "memo": "UK veda" },
-    { "id": "s261", "sector": "survival", "icon": "☕", "en": "How’s it going?", "tr": "Nasıl gidiyor?", "memo": "Selam" },
-    { "id": "s262", "sector": "survival", "icon": "🌧️", "en": "Can’t complain.", "tr": "Şikâyet yok / idare eder.", "memo": "Cevap" },
-    { "id": "s263", "sector": "survival", "icon": "🙌", "en": "Much appreciated.", "tr": "Çok sağ ol.", "memo": "Teşekkür" },
-    { "id": "s264", "sector": "survival", "icon": "⏱️", "en": "Catch you later.", "tr": "Sonra görüşürüz.", "memo": "Veda" },
-    { "id": "s265", "sector": "survival", "icon": "🤔", "en": "Up to you.", "tr": "Sana kalmış.", "memo": "Seçim" },
-    { "id": "s266", "sector": "survival", "icon": "🔥", "en": "Tell me about it.", "tr": "Hiç sorma / aynen.", "memo": "Katılım" },
-    { "id": "s267", "sector": "survival", "icon": "🛑", "en": "Cut it out.", "tr": "Yapma artık / kes.", "memo": "Uyarı" },
-    { "id": "s268", "sector": "survival", "icon": "🎉", "en": "Good on you.", "tr": "Helal olsun.", "memo": "Tebrik" },
-    { "id": "s269", "sector": "survival", "icon": "💬", "en": "Just saying.", "tr": "Öylesine dedim.", "memo": "Not" },
-    { "id": "s270", "sector": "survival", "icon": "🧊", "en": "Take a breather.", "tr": "Bir nefes al.", "memo": "Mola" },
-    { "id": "s271", "sector": "survival", "icon": "📌", "en": "Count me in.", "tr": "Ben de varım.", "memo": "Katılım" },
-    { "id": "s272", "sector": "survival", "icon": "🚫", "en": "Count me out.", "tr": "Ben yokum.", "memo": "Ret" },
-    { "id": "s273", "sector": "survival", "icon": "⚡", "en": "No rush.", "tr": "Acelem yok.", "memo": "Rahatlık" },
-    { "id": "s274", "sector": "survival", "icon": "👀", "en": "Makes sense to me.", "tr": "Bana mantıklı geldi.", "memo": "Onay" },
-    { "id": "s275", "sector": "survival", "icon": "🕰️", "en": "Been a while.", "tr": "Görüşmeyeli bayağı oldu.", "memo": "Selam" },
-    { "id": "s276", "sector": "survival", "icon": "🎯", "en": "Nailed it.", "tr": "Tam tutturdun.", "memo": "Övgü" },
-    { "id": "s277", "sector": "survival", "icon": "🤷", "en": "Search me.", "tr": "Ne bileyim ben.", "memo": "Bilmeme" },
-    { "id": "s278", "sector": "survival", "icon": "🧳", "en": "Travel light.", "tr": "Az eşyayla çık.", "memo": "Tavsiye" },
-    { "id": "s279", "sector": "survival", "icon": "💡", "en": "Worth a shot.", "tr": "Denemeye değer.", "memo": "Cesaret" },
-    { "id": "s280", "sector": "survival", "icon": "🛑", "en": "Not my problem.", "tr": "Benim derdim değil.", "memo": "Sınır" },
-    { "id": "s281", "sector": "survival", "icon": "☀️", "en": "Enjoy the weekend.", "tr": "İyi hafta sonları.", "memo": "Veda" },
-    { "id": "s282", "sector": "survival", "icon": "🤝", "en": "Deal.", "tr": "Anlaştık.", "memo": "Kabul" },
-    { "id": "s283", "sector": "survival", "icon": "📉", "en": "Could be worse.", "tr": "Daha kötüsü olabilirdi.", "memo": "Teselli" },
-    { "id": "s284", "sector": "survival", "icon": "🔋", "en": "Recharging.", "tr": "Kendime geliyorum.", "memo": "Dinlenme" },
-    { "id": "s285", "sector": "survival", "icon": "🗣️", "en": "Word of mouth.", "tr": "Kulaktan dolma / tavsiye.", "memo": "Kaynak" },
-    { "id": "s286", "sector": "survival", "icon": "🚫", "en": "Off the record.", "tr": "Kayıt dışı / aramızda.", "memo": "Not" },
-    { "id": "s287", "sector": "survival", "icon": "⏱️", "en": "Any minute now.", "tr": "Her an olabilir.", "memo": "Bekleme" },
-    { "id": "s288", "sector": "survival", "icon": "🧭", "en": "Play it by ear.", "tr": "Duruma göre bakarız.", "memo": "Esneklik" },
-    { "id": "s289", "sector": "survival", "icon": "👋", "en": "Safe travels.", "tr": "Hayırlı yolculuklar.", "memo": "Veda" },
-    { "id": "s290", "sector": "survival", "icon": "💬", "en": "Long story.", "tr": "Uzun hikâye.", "memo": "Geçiş" },
-    { "id": "s291", "sector": "survival", "icon": "👍", "en": "Works for me.", "tr": "Bana uyar.", "memo": "Kabul" },
-    { "id": "s292", "sector": "survival", "icon": "😅", "en": "Slip of the tongue.", "tr": "Dilim sürçtü.", "memo": "Hata" },
-    { "id": "s293", "sector": "survival", "icon": "🧯", "en": "Crisis averted.", "tr": "Kriz atlatıldı.", "memo": "Rahatlama" },
-    { "id": "s294", "sector": "survival", "icon": "📌", "en": "Keep me posted.", "tr": "Bana haber ver.", "memo": "Takip" },
-    { "id": "s295", "sector": "survival", "icon": "🌧️", "en": "Same old, same old.", "tr": "Aynı tas aynı hamam.", "memo": "Sohbet" },
-    { "id": "s296", "sector": "survival", "icon": "🎧", "en": "All ears.", "tr": "Seni dinliyorum.", "memo": "Dikkat" },
-    { "id": "s297", "sector": "survival", "icon": "🛑", "en": "No way.", "tr": "Yok artık / imkânsız.", "memo": "Şaşkınlık" },
-    { "id": "s298", "sector": "survival", "icon": "💳", "en": "Worth every penny.", "tr": "Her kuruşuna değer.", "memo": "Fiyat/değer" },
-    { "id": "s299", "sector": "survival", "icon": "🤝", "en": "Pleasure doing business.", "tr": "Memnun oldum / güzel iş.", "memo": "Kapanış" },
-    { "id": "s300", "sector": "survival", "icon": "🌟", "en": "Take care of yourself.", "tr": "Kendine iyi bak.", "memo": "Veda" }
+    {
+      "id": "s1",
+      "sector": "survival",
+      "icon": "⏱️",
+      "en": "Give me a sec.",
+      "tr": "Bir saniye.",
+      "memo": "Süre kazanma"
+    },
+    {
+      "id": "s2",
+      "sector": "survival",
+      "icon": "🔁",
+      "en": "Say that again?",
+      "tr": "Bir daha söyler misin?",
+      "memo": "Halk arası tekrar"
+    },
+    {
+      "id": "s3",
+      "sector": "survival",
+      "icon": "🐢",
+      "en": "Bit slower, please.",
+      "tr": "Biraz daha yavaş lütfen.",
+      "memo": "Hız isteme"
+    },
+    {
+      "id": "s4",
+      "sector": "survival",
+      "icon": "🤷",
+      "en": "Not sure yet.",
+      "tr": "Henüz emin değilim.",
+      "memo": "Kararsızlık"
+    },
+    {
+      "id": "s5",
+      "sector": "survival",
+      "icon": "❓",
+      "en": "What’s that mean?",
+      "tr": "O ne demek?",
+      "memo": "Kelime sorma"
+    },
+    {
+      "id": "s6",
+      "sector": "survival",
+      "icon": "🧠",
+      "en": "Lost my train of thought.",
+      "tr": "Aklımın ucu kaçtı.",
+      "memo": "Konuyu unutunca"
+    },
+    {
+      "id": "s7",
+      "sector": "survival",
+      "icon": "👀",
+      "en": "I’m with you.",
+      "tr": "Anladım / seni takip ediyorum.",
+      "memo": "Onay"
+    },
+    {
+      "id": "s8",
+      "sector": "survival",
+      "icon": "✋",
+      "en": "Hold on a second.",
+      "tr": "Bir saniye bekle.",
+      "memo": "Bekletme"
+    },
+    {
+      "id": "s9",
+      "sector": "survival",
+      "icon": "📵",
+      "en": "Bad signal here.",
+      "tr": "Burada hat çekmiyor.",
+      "memo": "Telefon"
+    },
+    {
+      "id": "s10",
+      "sector": "survival",
+      "icon": "💬",
+      "en": "In plain English?",
+      "tr": "Açıkçası / sade dille?",
+      "memo": "Netleştirme"
+    },
+    {
+      "id": "s11",
+      "sector": "survival",
+      "icon": "💳",
+      "en": "Card is fine.",
+      "tr": "Kart olur.",
+      "memo": "Kasada"
+    },
+    {
+      "id": "s12",
+      "sector": "survival",
+      "icon": "🪙",
+      "en": "Keep the change.",
+      "tr": "Üstü kalsın.",
+      "memo": "Ödeme"
+    },
+    {
+      "id": "s13",
+      "sector": "survival",
+      "icon": "👀",
+      "en": "Just looking.",
+      "tr": "Sadece bakıyorum.",
+      "memo": "Mağazada"
+    },
+    {
+      "id": "s14",
+      "sector": "survival",
+      "icon": "🛍️",
+      "en": "Bag for life?",
+      "tr": "Kalıcı poşet ister misin?",
+      "memo": "UK market"
+    },
+    {
+      "id": "s15",
+      "sector": "survival",
+      "icon": "🧾",
+      "en": "Receipt in the bag.",
+      "tr": "Fiş poşetin içinde.",
+      "memo": "Kasa"
+    },
+    {
+      "id": "s16",
+      "sector": "survival",
+      "icon": "☕",
+      "en": "Takeaway, please.",
+      "tr": "Paket olsun lütfen.",
+      "memo": "Kafe"
+    },
+    {
+      "id": "s17",
+      "sector": "survival",
+      "icon": "🥛",
+      "en": "Oat milk, ta.",
+      "tr": "Yulaf sütlü olsun, sağ ol.",
+      "memo": "UK 'ta' = thanks"
+    },
+    {
+      "id": "s18",
+      "sector": "survival",
+      "icon": "🏷️",
+      "en": "Any discount on this?",
+      "tr": "Bunda indirim var mı?",
+      "memo": "Pazarlık/fiyat"
+    },
+    {
+      "id": "s19",
+      "sector": "survival",
+      "icon": "🚫",
+      "en": "Wrong price on the shelf.",
+      "tr": "Raftaki fiyat yanlış.",
+      "memo": "İtiraz"
+    },
+    {
+      "id": "s20",
+      "sector": "survival",
+      "icon": "🧺",
+      "en": "Tap and go.",
+      "tr": "Temassız çek.",
+      "memo": "Kart"
+    },
+    {
+      "id": "s21",
+      "sector": "survival",
+      "icon": "🚌",
+      "en": "Does this stop here?",
+      "tr": "Burada duruyor mu?",
+      "memo": "Otobüste"
+    },
+    {
+      "id": "s22",
+      "sector": "survival",
+      "icon": "🎟️",
+      "en": "Single to town, please.",
+      "tr": "Merkeze tek yön lütfen.",
+      "memo": "Bilet"
+    },
+    {
+      "id": "s23",
+      "sector": "survival",
+      "icon": "➡️",
+      "en": "Right next door.",
+      "tr": "Hemen yan tarafta.",
+      "memo": "Yön"
+    },
+    {
+      "id": "s24",
+      "sector": "survival",
+      "icon": "⬆️",
+      "en": "Straight ahead.",
+      "tr": "Dosdoğru.",
+      "memo": "Yön"
+    },
+    {
+      "id": "s25",
+      "sector": "survival",
+      "icon": "🚕",
+      "en": "Call a cab.",
+      "tr": "Taksi çağır.",
+      "memo": "Ulaşım"
+    },
+    {
+      "id": "s26",
+      "sector": "survival",
+      "icon": "🛑",
+      "en": "Let me off here.",
+      "tr": "Burada ineyim.",
+      "memo": "İniş"
+    },
+    {
+      "id": "s27",
+      "sector": "survival",
+      "icon": "🌧️",
+      "en": "Properly raining.",
+      "tr": "Bayağı yağmur yağıyor.",
+      "memo": "UK hava"
+    },
+    {
+      "id": "s28",
+      "sector": "survival",
+      "icon": "🚶",
+      "en": "Walking distance.",
+      "tr": "Yürüme mesafesi.",
+      "memo": "Konum"
+    },
+    {
+      "id": "s29",
+      "sector": "survival",
+      "icon": "📍",
+      "en": "Around the corner.",
+      "tr": "Köşeyi dönünce.",
+      "memo": "Yön"
+    },
+    {
+      "id": "s30",
+      "sector": "survival",
+      "icon": "🅿️",
+      "en": "Can I park there?",
+      "tr": "Oraya park edebilir miyim?",
+      "memo": "Araç"
+    },
+    {
+      "id": "s31",
+      "sector": "survival",
+      "icon": "🤝",
+      "en": "Need a hand?",
+      "tr": "Yardım lazım mı?",
+      "memo": "Destek"
+    },
+    {
+      "id": "s32",
+      "sector": "survival",
+      "icon": "🤕",
+      "en": "Bit of a headache.",
+      "tr": "Biraz başım ağrıyor.",
+      "memo": "Sağlık"
+    },
+    {
+      "id": "s33",
+      "sector": "survival",
+      "icon": "💊",
+      "en": "Anything over the counter?",
+      "tr": "Reçetesiz bir şey var mı?",
+      "memo": "Eczane"
+    },
+    {
+      "id": "s34",
+      "sector": "survival",
+      "icon": "🔋",
+      "en": "Phone’s about to die.",
+      "tr": "Şarjım bitmek üzere.",
+      "memo": "Acil"
+    },
+    {
+      "id": "s35",
+      "sector": "survival",
+      "icon": "🔑",
+      "en": "Locked myself out.",
+      "tr": "Kapıda kaldım.",
+      "memo": "Ev/anahtar"
+    },
+    {
+      "id": "s36",
+      "sector": "survival",
+      "icon": "🚨",
+      "en": "Call an ambulance.",
+      "tr": "Ambulans çağır.",
+      "memo": "Acil"
+    },
+    {
+      "id": "s37",
+      "sector": "survival",
+      "icon": "🤧",
+      "en": "Caught a cold.",
+      "tr": "Üşüttüm / nezle oldum.",
+      "memo": "Sağlık"
+    },
+    {
+      "id": "s38",
+      "sector": "survival",
+      "icon": "🥜",
+      "en": "I’m allergic to nuts.",
+      "tr": "Kuruyemişe alerjim var.",
+      "memo": "Güvenlik"
+    },
+    {
+      "id": "s39",
+      "sector": "survival",
+      "icon": "🧯",
+      "en": "Watch your step.",
+      "tr": "Basamağa dikkat.",
+      "memo": "Uyarı"
+    },
+    {
+      "id": "s40",
+      "sector": "survival",
+      "icon": "🧳",
+      "en": "Mind my bag.",
+      "tr": "Çantama göz kulak ol.",
+      "memo": "Kısa rica"
+    },
+    {
+      "id": "s41",
+      "sector": "survival",
+      "icon": "📦",
+      "en": "Parcel for next door.",
+      "tr": "Yan komşuya kargo.",
+      "memo": "Kurye"
+    },
+    {
+      "id": "s42",
+      "sector": "survival",
+      "icon": "🌡️",
+      "en": "Heating’s acting up.",
+      "tr": "Kombi/ısıtma arızalı.",
+      "memo": "Ev"
+    },
+    {
+      "id": "s43",
+      "sector": "survival",
+      "icon": "💧",
+      "en": "Leak under the sink.",
+      "tr": "Lavabonun altı su kaçırıyor.",
+      "memo": "Tamir"
+    },
+    {
+      "id": "s44",
+      "sector": "survival",
+      "icon": "🗑️",
+      "en": "Bin day tomorrow.",
+      "tr": "Yarın çöp günü.",
+      "memo": "UK mahalle"
+    },
+    {
+      "id": "s45",
+      "sector": "survival",
+      "icon": "📄",
+      "en": "Sorting out the bills.",
+      "tr": "Faturaları hallediyorum.",
+      "memo": "Finans"
+    },
+    {
+      "id": "s46",
+      "sector": "survival",
+      "icon": "🏦",
+      "en": "Account’s frozen.",
+      "tr": "Hesap bloke oldu.",
+      "memo": "Banka"
+    },
+    {
+      "id": "s47",
+      "sector": "survival",
+      "icon": "🕒",
+      "en": "Running late.",
+      "tr": "Biraz gecikiyorum.",
+      "memo": "Randevu"
+    },
+    {
+      "id": "s48",
+      "sector": "survival",
+      "icon": "📅",
+      "en": "Reschedule for Monday.",
+      "tr": "Pazartesiye alalım.",
+      "memo": "Plan"
+    },
+    {
+      "id": "s49",
+      "sector": "survival",
+      "icon": "✍️",
+      "en": "Sign on the dotted line.",
+      "tr": "Noktalı yere imza.",
+      "memo": "Evrak"
+    },
+    {
+      "id": "s50",
+      "sector": "survival",
+      "icon": "🔌",
+      "en": "Power’s out.",
+      "tr": "Elektrik gitti.",
+      "memo": "Ev"
+    },
+    {
+      "id": "s51",
+      "sector": "survival",
+      "icon": "👌",
+      "en": "Fair enough.",
+      "tr": "Haklısın / mantıklı.",
+      "memo": "Onay"
+    },
+    {
+      "id": "s52",
+      "sector": "survival",
+      "icon": "😊",
+      "en": "No worries.",
+      "tr": "Sorun değil.",
+      "memo": "En sık duyulan"
+    },
+    {
+      "id": "s53",
+      "sector": "survival",
+      "icon": "👋",
+      "en": "See you around.",
+      "tr": "Görüşürüz.",
+      "memo": "Veda"
+    },
+    {
+      "id": "s54",
+      "sector": "survival",
+      "icon": "😅",
+      "en": "My bad.",
+      "tr": "Benim hatam.",
+      "memo": "Kısa özür"
+    },
+    {
+      "id": "s55",
+      "sector": "survival",
+      "icon": "🎯",
+      "en": "Spot on.",
+      "tr": "Tam isabet.",
+      "memo": "Takdir"
+    },
+    {
+      "id": "s56",
+      "sector": "survival",
+      "icon": "🧊",
+      "en": "Keep it down.",
+      "tr": "Sesi biraz kıs.",
+      "memo": "Uyarı"
+    },
+    {
+      "id": "s57",
+      "sector": "survival",
+      "icon": "📣",
+      "en": "Heads up.",
+      "tr": "Haberin olsun / uyarayım.",
+      "memo": "İpucu"
+    },
+    {
+      "id": "s58",
+      "sector": "survival",
+      "icon": "🪫",
+      "en": "Wiped out today.",
+      "tr": "Bugün pestilim çıktı.",
+      "memo": "Yorgunluk"
+    },
+    {
+      "id": "s59",
+      "sector": "survival",
+      "icon": "🤝",
+      "en": "Sorted.",
+      "tr": "Halledildi.",
+      "memo": "UK kapanış"
+    },
+    {
+      "id": "s60",
+      "sector": "survival",
+      "icon": "👍",
+      "en": "Sounds good.",
+      "tr": "Kulağa hoş geliyor / tamam.",
+      "memo": "Kabul"
+    },
+    {
+      "id": "s061",
+      "sector": "survival",
+      "icon": "🛒",
+      "en": "Self-checkout is open.",
+      "tr": "Hızlı kasa açık.",
+      "memo": "Market"
+    },
+    {
+      "id": "s062",
+      "sector": "survival",
+      "icon": "📉",
+      "en": "Reduced to clear.",
+      "tr": "Seri sonu indirimde.",
+      "memo": "Etiket"
+    },
+    {
+      "id": "s063",
+      "sector": "survival",
+      "icon": "🔄",
+      "en": "Can I swap this size?",
+      "tr": "Bunu başka bedenle değişebilir miyim?",
+      "memo": "Mağaza"
+    },
+    {
+      "id": "s064",
+      "sector": "survival",
+      "icon": "↩️",
+      "en": "Got the receipt?",
+      "tr": "Fiş duruyor mu?",
+      "memo": "İade"
+    },
+    {
+      "id": "s065",
+      "sector": "survival",
+      "icon": "💵",
+      "en": "Cash only here.",
+      "tr": "Burada sadece nakit.",
+      "memo": "Uyarı"
+    },
+    {
+      "id": "s066",
+      "sector": "survival",
+      "icon": "🧾",
+      "en": "VAT receipt, please.",
+      "tr": "Vergi faturası lütfen.",
+      "memo": "Fatura"
+    },
+    {
+      "id": "s067",
+      "sector": "survival",
+      "icon": "🍞",
+      "en": "Fresh out the oven.",
+      "tr": "Fırından yeni çıktı.",
+      "memo": "Fırın"
+    },
+    {
+      "id": "s068",
+      "sector": "survival",
+      "icon": "🥗",
+      "en": "Meal deal, please.",
+      "tr": "Menü paketi lütfen.",
+      "memo": "UK market"
+    },
+    {
+      "id": "s069",
+      "sector": "survival",
+      "icon": "📏",
+      "en": "Runs a bit small.",
+      "tr": "Kalıbı biraz dar.",
+      "memo": "Kıyafet"
+    },
+    {
+      "id": "s070",
+      "sector": "survival",
+      "icon": "🧺",
+      "en": "Put it on my tab.",
+      "tr": "Hesabıma yaz.",
+      "memo": "Kafe/bar"
+    },
+    {
+      "id": "s071",
+      "sector": "survival",
+      "icon": "⏳",
+      "en": "Queue’s moving fast.",
+      "tr": "Sıra hızlı ilerliyor.",
+      "memo": "Kasa"
+    },
+    {
+      "id": "s072",
+      "sector": "survival",
+      "icon": "📦",
+      "en": "Out of stock.",
+      "tr": "Stokta yok.",
+      "memo": "Market"
+    },
+    {
+      "id": "s073",
+      "sector": "survival",
+      "icon": "💳",
+      "en": "Declined again.",
+      "tr": "Yine reddedildi.",
+      "memo": "Kart"
+    },
+    {
+      "id": "s074",
+      "sector": "survival",
+      "icon": "🎁",
+      "en": "Gift receipt, ta.",
+      "tr": "Hediye fişi, sağ ol.",
+      "memo": "Alışveriş"
+    },
+    {
+      "id": "s075",
+      "sector": "survival",
+      "icon": "🍵",
+      "en": "Builder’s tea, please.",
+      "tr": "Sütlü koyu çay lütfen.",
+      "memo": "UK çay"
+    },
+    {
+      "id": "s076",
+      "sector": "survival",
+      "icon": "🧊",
+      "en": "No ice, thanks.",
+      "tr": "Buzsuz olsun, sağ ol.",
+      "memo": "İçecek"
+    },
+    {
+      "id": "s077",
+      "sector": "survival",
+      "icon": "🍽️",
+      "en": "Service included?",
+      "tr": "Servis dahil mi?",
+      "memo": "Restoran"
+    },
+    {
+      "id": "s078",
+      "sector": "survival",
+      "icon": "🥔",
+      "en": "Chips on the side.",
+      "tr": "Yanında patates kızartması.",
+      "memo": "Sipariş"
+    },
+    {
+      "id": "s079",
+      "sector": "survival",
+      "icon": "🧂",
+      "en": "Pass the salt, cheers.",
+      "tr": "Tuzu uzatır mısın, sağ ol.",
+      "memo": "Masa"
+    },
+    {
+      "id": "s080",
+      "sector": "survival",
+      "icon": "💸",
+      "en": "Split the bill?",
+      "tr": "Hesabı bölelim mi?",
+      "memo": "Ödeme"
+    },
+    {
+      "id": "s081",
+      "sector": "survival",
+      "icon": "🏷️",
+      "en": "Buy one, get one free.",
+      "tr": "Bir alana bir bedava.",
+      "memo": "Kampanya"
+    },
+    {
+      "id": "s082",
+      "sector": "survival",
+      "icon": "🧼",
+      "en": "Is it machine washable?",
+      "tr": "Makinede yıkanır mı?",
+      "memo": "Etiket"
+    },
+    {
+      "id": "s083",
+      "sector": "survival",
+      "icon": "🪫",
+      "en": "Card reader’s down.",
+      "tr": "POS cihazı bozuk.",
+      "memo": "Kasa"
+    },
+    {
+      "id": "s084",
+      "sector": "survival",
+      "icon": "🥖",
+      "en": "Sliced, please.",
+      "tr": "Dilimlenmiş olsun lütfen.",
+      "memo": "Ekmek"
+    },
+    {
+      "id": "s085",
+      "sector": "survival",
+      "icon": "🧴",
+      "en": "Travel size.",
+      "tr": "Seyahat boyu.",
+      "memo": "Kozmetik"
+    },
+    {
+      "id": "s086",
+      "sector": "survival",
+      "icon": "📦",
+      "en": "Heavy, isn’t it?",
+      "tr": "Ağır, değil mi?",
+      "memo": "Sohbet"
+    },
+    {
+      "id": "s087",
+      "sector": "survival",
+      "icon": "🧾",
+      "en": "Check the expiry date.",
+      "tr": "Son kullanma tarihine bak.",
+      "memo": "Gıda"
+    },
+    {
+      "id": "s088",
+      "sector": "survival",
+      "icon": "🚪",
+      "en": "Fitting room’s over there.",
+      "tr": "Kabin şurada.",
+      "memo": "Mağaza"
+    },
+    {
+      "id": "s089",
+      "sector": "survival",
+      "icon": "💶",
+      "en": "Do you take euros?",
+      "tr": "Euro geçiyor mu?",
+      "memo": "Kur"
+    },
+    {
+      "id": "s090",
+      "sector": "survival",
+      "icon": "👍",
+      "en": "Sorted the payment.",
+      "tr": "Ödemeyi hallettim.",
+      "memo": "Kapanış"
+    },
+    {
+      "id": "s091",
+      "sector": "survival",
+      "icon": "🥐",
+      "en": "Warm that up, please.",
+      "tr": "Bunu ısıtır mısın lütfen.",
+      "memo": "Kafe"
+    },
+    {
+      "id": "s092",
+      "sector": "survival",
+      "icon": "🥤",
+      "en": "Tap water’s fine.",
+      "tr": "Musluk suyu olur.",
+      "memo": "Masa"
+    },
+    {
+      "id": "s093",
+      "sector": "survival",
+      "icon": "🛍️",
+      "en": "Double bag it.",
+      "tr": "Çift poşet yap.",
+      "memo": "Ağır yük"
+    },
+    {
+      "id": "s094",
+      "sector": "survival",
+      "icon": "🔍",
+      "en": "Any in the back?",
+      "tr": "Depoda var mı?",
+      "memo": "Mağaza"
+    },
+    {
+      "id": "s095",
+      "sector": "survival",
+      "icon": "💳",
+      "en": "Contactless limit.",
+      "tr": "Temassız limiti.",
+      "memo": "Kart"
+    },
+    {
+      "id": "s096",
+      "sector": "survival",
+      "icon": "🍩",
+      "en": "On the house.",
+      "tr": "İkramımız.",
+      "memo": "Kafe"
+    },
+    {
+      "id": "s097",
+      "sector": "survival",
+      "icon": "📦",
+      "en": "Click and collect.",
+      "tr": "İnternetten al, mağazadan teslim.",
+      "memo": "Teslimat"
+    },
+    {
+      "id": "s098",
+      "sector": "survival",
+      "icon": "🧾",
+      "en": "No bag needed.",
+      "tr": "Poşet gerekmez.",
+      "memo": "Kasa"
+    },
+    {
+      "id": "s099",
+      "sector": "survival",
+      "icon": "⚖️",
+      "en": "Price per kilo.",
+      "tr": "Kilo fiyatı.",
+      "memo": "Manav"
+    },
+    {
+      "id": "s100",
+      "sector": "survival",
+      "icon": "👋",
+      "en": "Cheers, mate.",
+      "tr": "Eyvallah dostum.",
+      "memo": "UK veda"
+    },
+    {
+      "id": "s101",
+      "sector": "survival",
+      "icon": "🚆",
+      "en": "Mind the gap.",
+      "tr": "Peron ile tren arasındaki boşluğa dikkat.",
+      "memo": "UK istasyon"
+    },
+    {
+      "id": "s102",
+      "sector": "survival",
+      "icon": "🎟️",
+      "en": "Off-peak return, please.",
+      "tr": "Yoğun saat dışı gidiş-dönüş lütfen.",
+      "memo": "Tren bileti"
+    },
+    {
+      "id": "s103",
+      "sector": "survival",
+      "icon": "🚌",
+      "en": "Ring the bell early.",
+      "tr": "Zile erken bas.",
+      "memo": "Otobüs inişi"
+    },
+    {
+      "id": "s104",
+      "sector": "survival",
+      "icon": "🚕",
+      "en": "Cash or card in the cab?",
+      "tr": "Taksiden nakit mi kart mı?",
+      "memo": "Ödeme"
+    },
+    {
+      "id": "s105",
+      "sector": "survival",
+      "icon": "🛣️",
+      "en": "Take the A-road.",
+      "tr": "Ana yoldan git.",
+      "memo": "UK güzergâh"
+    },
+    {
+      "id": "s106",
+      "sector": "survival",
+      "icon": "🚧",
+      "en": "Diversion signs ahead.",
+      "tr": "İleride sapma levhaları var.",
+      "memo": "Yol çalışması"
+    },
+    {
+      "id": "s107",
+      "sector": "survival",
+      "icon": "🅿️",
+      "en": "Permit holders only.",
+      "tr": "Sadece izinli araçlar.",
+      "memo": "Sokak parkı"
+    },
+    {
+      "id": "s108",
+      "sector": "survival",
+      "icon": "🚶",
+      "en": "Zebra crossing’s clear.",
+      "tr": "Yaya geçidi boş.",
+      "memo": "Yaya"
+    },
+    {
+      "id": "s109",
+      "sector": "survival",
+      "icon": "🌧️",
+      "en": "Drizzle’s picking up.",
+      "tr": "Çiseleme artıyor.",
+      "memo": "Hava"
+    },
+    {
+      "id": "s110",
+      "sector": "survival",
+      "icon": "📍",
+      "en": "Just past the pub.",
+      "tr": "Pub'ı geçince hemen.",
+      "memo": "Yön tarifi"
+    },
+    {
+      "id": "s111",
+      "sector": "survival",
+      "icon": "🚆",
+      "en": "Which platform?",
+      "tr": "Hangi peron?",
+      "memo": "Tren"
+    },
+    {
+      "id": "s112",
+      "sector": "survival",
+      "icon": "⏱️",
+      "en": "Train’s delayed.",
+      "tr": "Tren rötarlı.",
+      "memo": "Tren"
+    },
+    {
+      "id": "s113",
+      "sector": "survival",
+      "icon": "🔄",
+      "en": "Change at Waverley.",
+      "tr": "Waverley'de aktarma yap.",
+      "memo": "Aktarma"
+    },
+    {
+      "id": "s114",
+      "sector": "survival",
+      "icon": "🎫",
+      "en": "Day rider, please.",
+      "tr": "Günlük bilet lütfen.",
+      "memo": "Otobüs"
+    },
+    {
+      "id": "s115",
+      "sector": "survival",
+      "icon": "🚏",
+      "en": "Next stop’s mine.",
+      "tr": "Sonraki durak benim.",
+      "memo": "İniş"
+    },
+    {
+      "id": "s116",
+      "sector": "survival",
+      "icon": "🚦",
+      "en": "Lights just changed.",
+      "tr": "Işıklar yeni döndü.",
+      "memo": "Trafik"
+    },
+    {
+      "id": "s117",
+      "sector": "survival",
+      "icon": "🔄",
+      "en": "Take the second exit.",
+      "tr": "İkinci çıkıştan çık.",
+      "memo": "Kavşak"
+    },
+    {
+      "id": "s118",
+      "sector": "survival",
+      "icon": "🚧",
+      "en": "Roadworks ahead.",
+      "tr": "İleride yol çalışması var.",
+      "memo": "Trafik"
+    },
+    {
+      "id": "s119",
+      "sector": "survival",
+      "icon": "🅿️",
+      "en": "Pay and display.",
+      "tr": "Bilet al camına koy.",
+      "memo": "Otopark"
+    },
+    {
+      "id": "s120",
+      "sector": "survival",
+      "icon": "🧭",
+      "en": "Wrong direction.",
+      "tr": "Yanlış yön.",
+      "memo": "Yön"
+    },
+    {
+      "id": "s121",
+      "sector": "survival",
+      "icon": "💺",
+      "en": "Is this seat free?",
+      "tr": "Bu koltuk boş mu?",
+      "memo": "Toplu taşıma"
+    },
+    {
+      "id": "s122",
+      "sector": "survival",
+      "icon": "🧳",
+      "en": "Mind the doors.",
+      "tr": "Kapılara dikkat.",
+      "memo": "Metro/tren"
+    },
+    {
+      "id": "s123",
+      "sector": "survival",
+      "icon": "🌧️",
+      "en": "Slippery pavement.",
+      "tr": "Kaldırım kaygan.",
+      "memo": "Yürüyüş"
+    },
+    {
+      "id": "s124",
+      "sector": "survival",
+      "icon": "🚖",
+      "en": "Drop me by the station.",
+      "tr": "İstasyonun yanında bırak.",
+      "memo": "Taksi"
+    },
+    {
+      "id": "s125",
+      "sector": "survival",
+      "icon": "⛽",
+      "en": "Fill it up, unleaded.",
+      "tr": "Full yap, kurşunsuz.",
+      "memo": "Benzinlik"
+    },
+    {
+      "id": "s126",
+      "sector": "survival",
+      "icon": "🛞",
+      "en": "Flat tyre.",
+      "tr": "Lastik patladı.",
+      "memo": "Araç"
+    },
+    {
+      "id": "s127",
+      "sector": "survival",
+      "icon": "🪪",
+      "en": "Bus pass works here?",
+      "tr": "Kart burada geçiyor mu?",
+      "memo": "Ulaşım"
+    },
+    {
+      "id": "s128",
+      "sector": "survival",
+      "icon": "⏳",
+      "en": "Last bus gone?",
+      "tr": "Son otobüs kaçtı mı?",
+      "memo": "Gece"
+    },
+    {
+      "id": "s129",
+      "sector": "survival",
+      "icon": "🗺️",
+      "en": "Shortcut through the park.",
+      "tr": "Parktan kestirme.",
+      "memo": "Yön"
+    },
+    {
+      "id": "s130",
+      "sector": "survival",
+      "icon": "🚲",
+      "en": "Watch the bike lane.",
+      "tr": "Bisiklet yoluna dikkat.",
+      "memo": "Sokak"
+    },
+    {
+      "id": "s131",
+      "sector": "survival",
+      "icon": "🚋",
+      "en": "Tram’s coming.",
+      "tr": "Tramvay geliyor.",
+      "memo": "Durak"
+    },
+    {
+      "id": "s132",
+      "sector": "survival",
+      "icon": "🎫",
+      "en": "Return ticket, please.",
+      "tr": "Gidiş-dönüş lütfen.",
+      "memo": "Bilet"
+    },
+    {
+      "id": "s133",
+      "sector": "survival",
+      "icon": "📍",
+      "en": "Opposite the bank.",
+      "tr": "Bankanın tam karşısında.",
+      "memo": "Yön"
+    },
+    {
+      "id": "s134",
+      "sector": "survival",
+      "icon": "🚗",
+      "en": "Tight squeeze.",
+      "tr": "Daracık yer.",
+      "memo": "Park"
+    },
+    {
+      "id": "s135",
+      "sector": "survival",
+      "icon": "🌫️",
+      "en": "Visibility’s poor.",
+      "tr": "Görüş zayıf.",
+      "memo": "Hava"
+    },
+    {
+      "id": "s136",
+      "sector": "survival",
+      "icon": "🛑",
+      "en": "No stopping here.",
+      "tr": "Burada durmak yasak.",
+      "memo": "Levha"
+    },
+    {
+      "id": "s137",
+      "sector": "survival",
+      "icon": "🧳",
+      "en": "Overhead rack’s full.",
+      "tr": "Üst raf dolu.",
+      "memo": "Tren"
+    },
+    {
+      "id": "s138",
+      "sector": "survival",
+      "icon": "📱",
+      "en": "Ticket’s on my phone.",
+      "tr": "Bilet telefonumda.",
+      "memo": "Kontrol"
+    },
+    {
+      "id": "s139",
+      "sector": "survival",
+      "icon": "🚶",
+      "en": "Ten mins on foot.",
+      "tr": "Yürüyerek on dakika.",
+      "memo": "Mesafe"
+    },
+    {
+      "id": "s140",
+      "sector": "survival",
+      "icon": "🚕",
+      "en": "Meter’s running.",
+      "tr": "Taksimetre açık.",
+      "memo": "Taksi"
+    },
+    {
+      "id": "s141",
+      "sector": "survival",
+      "icon": "🌉",
+      "en": "Over the bridge.",
+      "tr": "Köprünün üzerinden.",
+      "memo": "Yön"
+    },
+    {
+      "id": "s142",
+      "sector": "survival",
+      "icon": "🚦",
+      "en": "Traffic’s backed up.",
+      "tr": "Trafik kilitlendi.",
+      "memo": "Yol"
+    },
+    {
+      "id": "s143",
+      "sector": "survival",
+      "icon": "🅿️",
+      "en": "Free after six.",
+      "tr": "Altıdan sonra ücretsiz.",
+      "memo": "Park"
+    },
+    {
+      "id": "s144",
+      "sector": "survival",
+      "icon": "🚌",
+      "en": "Wrong bus, mate.",
+      "tr": "Yanlış otobüs dostum.",
+      "memo": "Uyarı"
+    },
+    {
+      "id": "s145",
+      "sector": "survival",
+      "icon": "🧾",
+      "en": "Congestion charge?",
+      "tr": "Merkez ücreti var mı?",
+      "memo": "Sürüş"
+    },
+    {
+      "id": "s146",
+      "sector": "survival",
+      "icon": "💨",
+      "en": "Properly windy.",
+      "tr": "Acayip rüzgâr var.",
+      "memo": "Hava"
+    },
+    {
+      "id": "s147",
+      "sector": "survival",
+      "icon": "🛑",
+      "en": "Pull over here.",
+      "tr": "Burada sağa çek.",
+      "memo": "Araç"
+    },
+    {
+      "id": "s148",
+      "sector": "survival",
+      "icon": "🚆",
+      "en": "Cancelled on the board.",
+      "tr": "Panoda iptal görünüyor.",
+      "memo": "İstasyon"
+    },
+    {
+      "id": "s149",
+      "sector": "survival",
+      "icon": "🧭",
+      "en": "Keep left.",
+      "tr": "Soldan devam.",
+      "memo": "UK sürüş"
+    },
+    {
+      "id": "s150",
+      "sector": "survival",
+      "icon": "👍",
+      "en": "Made it on time.",
+      "tr": "Tam zamanında vardım.",
+      "memo": "Varış"
+    },
+    {
+      "id": "s151",
+      "sector": "survival",
+      "icon": "🩺",
+      "en": "Can I book a callback?",
+      "tr": "Geri arama kaydı açabilir miyim?",
+      "memo": "GP sekreteri"
+    },
+    {
+      "id": "s152",
+      "sector": "survival",
+      "icon": "💊",
+      "en": "Generic’s fine by me.",
+      "tr": "Muadil ilaç da olur.",
+      "memo": "Eczane"
+    },
+    {
+      "id": "s153",
+      "sector": "survival",
+      "icon": "🩹",
+      "en": "Needs a fresh dressing.",
+      "tr": "Temiz pansuman lazım.",
+      "memo": "Yara bakımı"
+    },
+    {
+      "id": "s154",
+      "sector": "survival",
+      "icon": "🌡️",
+      "en": "Shivering on and off.",
+      "tr": "Gelip geçen titremem var.",
+      "memo": "Belirti"
+    },
+    {
+      "id": "s155",
+      "sector": "survival",
+      "icon": "🦷",
+      "en": "Emergency dentist slot.",
+      "tr": "Acil dişçi randevusu.",
+      "memo": "Diş"
+    },
+    {
+      "id": "s156",
+      "sector": "survival",
+      "icon": "👁️",
+      "en": "Gritty feeling in my eye.",
+      "tr": "Gözümde batma var.",
+      "memo": "Sağlık"
+    },
+    {
+      "id": "s157",
+      "sector": "survival",
+      "icon": "🥤",
+      "en": "Sip it slowly.",
+      "tr": "Yavaş yavaş yudumla.",
+      "memo": "Tavsiye"
+    },
+    {
+      "id": "s158",
+      "sector": "survival",
+      "icon": "🚨",
+      "en": "Dial 999 right now.",
+      "tr": "Hemen 999'u ara.",
+      "memo": "UK acil"
+    },
+    {
+      "id": "s159",
+      "sector": "survival",
+      "icon": "🔒",
+      "en": "Chain’s on the door.",
+      "tr": "Kapıda zincir takılı.",
+      "memo": "Güvenlik"
+    },
+    {
+      "id": "s160",
+      "sector": "survival",
+      "icon": "🎒",
+      "en": "Keep it in front of you.",
+      "tr": "Önünde tut.",
+      "memo": "Kalabalık"
+    },
+    {
+      "id": "s161",
+      "sector": "survival",
+      "icon": "🩺",
+      "en": "GP appointment today.",
+      "tr": "Bugün aile hekimi randevum var.",
+      "memo": "Sağlık"
+    },
+    {
+      "id": "s162",
+      "sector": "survival",
+      "icon": "🌡️",
+      "en": "Got a fever.",
+      "tr": "Ateşim var.",
+      "memo": "Sağlık"
+    },
+    {
+      "id": "s163",
+      "sector": "survival",
+      "icon": "🩹",
+      "en": "Got a plaster?",
+      "tr": "Yara bandı var mı?",
+      "memo": "İlk yardım"
+    },
+    {
+      "id": "s164",
+      "sector": "survival",
+      "icon": "🦷",
+      "en": "Toothache’s killing me.",
+      "tr": "Diş ağrısından duramıyorum.",
+      "memo": "Dişçi"
+    },
+    {
+      "id": "s165",
+      "sector": "survival",
+      "icon": "💊",
+      "en": "Repeat prescription.",
+      "tr": "Devam reçetesi.",
+      "memo": "Eczane"
+    },
+    {
+      "id": "s166",
+      "sector": "survival",
+      "icon": "🤢",
+      "en": "Feeling dizzy.",
+      "tr": "Başım dönüyor.",
+      "memo": "Sağlık"
+    },
+    {
+      "id": "s167",
+      "sector": "survival",
+      "icon": "🦴",
+      "en": "Twisted my ankle.",
+      "tr": "Ayak bileğimi burktum.",
+      "memo": "Sakatlık"
+    },
+    {
+      "id": "s168",
+      "sector": "survival",
+      "icon": "📞",
+      "en": "Call 111 for advice.",
+      "tr": "Danışma için 111'i ara.",
+      "memo": "UK sağlık"
+    },
+    {
+      "id": "s169",
+      "sector": "survival",
+      "icon": "🫁",
+      "en": "Chest feels tight.",
+      "tr": "Göğsüm sıkışıyor.",
+      "memo": "Acil"
+    },
+    {
+      "id": "s170",
+      "sector": "survival",
+      "icon": "💧",
+      "en": "Need some water.",
+      "tr": "Biraz su lazım.",
+      "memo": "Yardım"
+    },
+    {
+      "id": "s171",
+      "sector": "survival",
+      "icon": "👀",
+      "en": "Keep an eye out.",
+      "tr": "Gözün açık olsun.",
+      "memo": "Güvenlik"
+    },
+    {
+      "id": "s172",
+      "sector": "survival",
+      "icon": "🔦",
+      "en": "Use your torch.",
+      "tr": "Feneri aç.",
+      "memo": "Karanlık"
+    },
+    {
+      "id": "s173",
+      "sector": "survival",
+      "icon": "🎒",
+      "en": "Zip your pocket.",
+      "tr": "Cebini fermuarla.",
+      "memo": "Kalabalık"
+    },
+    {
+      "id": "s174",
+      "sector": "survival",
+      "icon": "🚫",
+      "en": "Don’t touch that.",
+      "tr": "Ona dokunma.",
+      "memo": "Uyarı"
+    },
+    {
+      "id": "s175",
+      "sector": "survival",
+      "icon": "🔥",
+      "en": "Smells like gas.",
+      "tr": "Gaz kokuyor.",
+      "memo": "Acil"
+    },
+    {
+      "id": "s176",
+      "sector": "survival",
+      "icon": "🛡️",
+      "en": "Stay safe.",
+      "tr": "Kendine dikkat et.",
+      "memo": "Veda"
+    },
+    {
+      "id": "s177",
+      "sector": "survival",
+      "icon": "😷",
+      "en": "Sore throat.",
+      "tr": "Boğazım ağrıyor.",
+      "memo": "Sağlık"
+    },
+    {
+      "id": "s178",
+      "sector": "survival",
+      "icon": "💤",
+      "en": "Need to lie down.",
+      "tr": "Uzanmam lazım.",
+      "memo": "Halsizlik"
+    },
+    {
+      "id": "s179",
+      "sector": "survival",
+      "icon": "📋",
+      "en": "No known allergies.",
+      "tr": "Bilinen alerjim yok.",
+      "memo": "Klinik"
+    },
+    {
+      "id": "s180",
+      "sector": "survival",
+      "icon": "🚑",
+      "en": "Clear the way.",
+      "tr": "Yolu açın.",
+      "memo": "Acil"
+    },
+    {
+      "id": "s181",
+      "sector": "survival",
+      "icon": "🧠",
+      "en": "Can’t sleep lately.",
+      "tr": "Son günlerde uyuyamıyorum.",
+      "memo": "Sağlık"
+    },
+    {
+      "id": "s182",
+      "sector": "survival",
+      "icon": "🧴",
+      "en": "Antiseptic cream.",
+      "tr": "Antiseptik krem.",
+      "memo": "Eczane"
+    },
+    {
+      "id": "s183",
+      "sector": "survival",
+      "icon": "⏱️",
+      "en": "Take it easy.",
+      "tr": "Kendini yorma.",
+      "memo": "Tavsiye"
+    },
+    {
+      "id": "s184",
+      "sector": "survival",
+      "icon": "🕶️",
+      "en": "Glare’s bad.",
+      "tr": "Güneş/far çok alıyor.",
+      "memo": "Güvenlik"
+    },
+    {
+      "id": "s185",
+      "sector": "survival",
+      "icon": "🔔",
+      "en": "Call security.",
+      "tr": "Güvenliği çağır.",
+      "memo": "Yardım"
+    },
+    {
+      "id": "s186",
+      "sector": "survival",
+      "icon": "🪪",
+      "en": "Lost my wallet.",
+      "tr": "Cüzdanımı kaybettim.",
+      "memo": "Acil"
+    },
+    {
+      "id": "s187",
+      "sector": "survival",
+      "icon": "🧊",
+      "en": "Put ice on it.",
+      "tr": "Buz koy.",
+      "memo": "İlk yardım"
+    },
+    {
+      "id": "s188",
+      "sector": "survival",
+      "icon": "🩺",
+      "en": "Just a check-up.",
+      "tr": "Sadece kontrol.",
+      "memo": "Klinik"
+    },
+    {
+      "id": "s189",
+      "sector": "survival",
+      "icon": "💊",
+      "en": "After meals.",
+      "tr": "Yemeklerden sonra.",
+      "memo": "İlaç"
+    },
+    {
+      "id": "s190",
+      "sector": "survival",
+      "icon": "🛑",
+      "en": "Step back, please.",
+      "tr": "Bir adım geri lütfen.",
+      "memo": "Güvenlik"
+    },
+    {
+      "id": "s191",
+      "sector": "survival",
+      "icon": "🌧️",
+      "en": "Soaked to the bone.",
+      "tr": "İliklerime kadar ıslandım.",
+      "memo": "Hava"
+    },
+    {
+      "id": "s192",
+      "sector": "survival",
+      "icon": "🔋",
+      "en": "Got a charger?",
+      "tr": "Şarj aleti var mı?",
+      "memo": "Rica"
+    },
+    {
+      "id": "s193",
+      "sector": "survival",
+      "icon": "🏥",
+      "en": "Walk-in centre.",
+      "tr": "Randevusuz sağlık merkezi.",
+      "memo": "UK sağlık"
+    },
+    {
+      "id": "s194",
+      "sector": "survival",
+      "icon": "🤧",
+      "en": "Bless you.",
+      "tr": "Çok yaşa.",
+      "memo": "Sosyalleşme"
+    },
+    {
+      "id": "s195",
+      "sector": "survival",
+      "icon": "🧪",
+      "en": "Blood test tomorrow.",
+      "tr": "Yarın kan tahlili.",
+      "memo": "Sağlık"
+    },
+    {
+      "id": "s196",
+      "sector": "survival",
+      "icon": "🔑",
+      "en": "Spare key’s inside.",
+      "tr": "Yedek anahtar içeride.",
+      "memo": "Ev"
+    },
+    {
+      "id": "s197",
+      "sector": "survival",
+      "icon": "🚫",
+      "en": "Not feeling right.",
+      "tr": "Kendimi iyi hissetmiyorum.",
+      "memo": "Sağlık"
+    },
+    {
+      "id": "s198",
+      "sector": "survival",
+      "icon": "🧯",
+      "en": "Fire exit’s locked.",
+      "tr": "Yangın çıkışı kilitli.",
+      "memo": "Güvenlik"
+    },
+    {
+      "id": "s199",
+      "sector": "survival",
+      "icon": "📞",
+      "en": "Emergency contact.",
+      "tr": "Acil durum kişisi.",
+      "memo": "Kayıt"
+    },
+    {
+      "id": "s200",
+      "sector": "survival",
+      "icon": "👍",
+      "en": "On the mend.",
+      "tr": "İyileşiyorum.",
+      "memo": "Sağlık"
+    },
+    {
+      "id": "s201",
+      "sector": "survival",
+      "icon": "🔑",
+      "en": "Spare set with the agency.",
+      "tr": "Yedek anahtar ajansda.",
+      "memo": "Kira"
+    },
+    {
+      "id": "s202",
+      "sector": "survival",
+      "icon": "🌡️",
+      "en": "Radiator’s stone cold.",
+      "tr": "Petek buz gibi.",
+      "memo": "Isıtma"
+    },
+    {
+      "id": "s203",
+      "sector": "survival",
+      "icon": "💧",
+      "en": "Turn the stopcock off.",
+      "tr": "Ana vanayı kapat.",
+      "memo": "Su kaçağı"
+    },
+    {
+      "id": "s204",
+      "sector": "survival",
+      "icon": "🗑️",
+      "en": "Food caddy’s full.",
+      "tr": "Organik çöp kutusu doldu.",
+      "memo": "UK geri dönüşüm"
+    },
+    {
+      "id": "s205",
+      "sector": "survival",
+      "icon": "🧾",
+      "en": "Quarterly bill’s out.",
+      "tr": "Üç aylık fatura geldi.",
+      "memo": "Enerji"
+    },
+    {
+      "id": "s206",
+      "sector": "survival",
+      "icon": "🏦",
+      "en": "Cleared in two working days.",
+      "tr": "İki iş gününde geçer.",
+      "memo": "Banka"
+    },
+    {
+      "id": "s207",
+      "sector": "survival",
+      "icon": "🕒",
+      "en": "Stuck in a queue.",
+      "tr": "Sırada takıldım.",
+      "memo": "Gecikme"
+    },
+    {
+      "id": "s208",
+      "sector": "survival",
+      "icon": "📅",
+      "en": "Same time next week?",
+      "tr": "Gelecek hafta aynı saatte?",
+      "memo": "Randevu"
+    },
+    {
+      "id": "s209",
+      "sector": "survival",
+      "icon": "✍️",
+      "en": "Initial by the change.",
+      "tr": "Değişikliğin yanına paraf at.",
+      "memo": "Sözleşme"
+    },
+    {
+      "id": "s210",
+      "sector": "survival",
+      "icon": "🔌",
+      "en": "Trip switch popped.",
+      "tr": "Sigorta attı.",
+      "memo": "Elektrik"
+    },
+    {
+      "id": "s211",
+      "sector": "survival",
+      "icon": "🏠",
+      "en": "Bills included?",
+      "tr": "Faturalar dahil mi?",
+      "memo": "Kira"
+    },
+    {
+      "id": "s212",
+      "sector": "survival",
+      "icon": "🔑",
+      "en": "Deposit’s protected.",
+      "tr": "Depozito güvende.",
+      "memo": "UK kira"
+    },
+    {
+      "id": "s213",
+      "sector": "survival",
+      "icon": "🚿",
+      "en": "No hot water.",
+      "tr": "Sıcak su yok.",
+      "memo": "Ev"
+    },
+    {
+      "id": "s214",
+      "sector": "survival",
+      "icon": "📬",
+      "en": "Wrong post.",
+      "tr": "Yanlış posta.",
+      "memo": "Mektup"
+    },
+    {
+      "id": "s215",
+      "sector": "survival",
+      "icon": "🧾",
+      "en": "Meter reading’s due.",
+      "tr": "Sayaç okuma zamanı.",
+      "memo": "Fatura"
+    },
+    {
+      "id": "s216",
+      "sector": "survival",
+      "icon": "🏦",
+      "en": "Set up a direct debit.",
+      "tr": "Otomatik ödeme aç.",
+      "memo": "Banka"
+    },
+    {
+      "id": "s217",
+      "sector": "survival",
+      "icon": "💳",
+      "en": "Transfer went through.",
+      "tr": "Transfer geçti.",
+      "memo": "Banka"
+    },
+    {
+      "id": "s218",
+      "sector": "survival",
+      "icon": "📄",
+      "en": "Proof of address.",
+      "tr": "Adres belgesi.",
+      "memo": "Evrak"
+    },
+    {
+      "id": "s219",
+      "sector": "survival",
+      "icon": "🪟",
+      "en": "Draughty windows.",
+      "tr": "Pencereler hava alıyor.",
+      "memo": "Ev"
+    },
+    {
+      "id": "s220",
+      "sector": "survival",
+      "icon": "🔧",
+      "en": "Landlord’s sending someone.",
+      "tr": "Ev sahibi birini yolluyor.",
+      "memo": "Tamir"
+    },
+    {
+      "id": "s221",
+      "sector": "survival",
+      "icon": "🗑️",
+      "en": "Blue bin’s recycling.",
+      "tr": "Mavi bidon geri dönüşüm.",
+      "memo": "Çöp"
+    },
+    {
+      "id": "s222",
+      "sector": "survival",
+      "icon": "📶",
+      "en": "Wi-Fi’s dropped.",
+      "tr": "İnternet koptu.",
+      "memo": "Ev"
+    },
+    {
+      "id": "s223",
+      "sector": "survival",
+      "icon": "🔔",
+      "en": "Doorbell’s broken.",
+      "tr": "Zil bozuk.",
+      "memo": "Ev"
+    },
+    {
+      "id": "s224",
+      "sector": "survival",
+      "icon": "🧾",
+      "en": "Council tax band.",
+      "tr": "Belediye vergisi dilimi.",
+      "memo": "UK ev"
+    },
+    {
+      "id": "s225",
+      "sector": "survival",
+      "icon": "📦",
+      "en": "Left in the porch.",
+      "tr": "Sundurmaya bırakıldı.",
+      "memo": "Kargo"
+    },
+    {
+      "id": "s226",
+      "sector": "survival",
+      "icon": "💸",
+      "en": "Pending payment.",
+      "tr": "Bekleyen ödeme.",
+      "memo": "Banka"
+    },
+    {
+      "id": "s227",
+      "sector": "survival",
+      "icon": "📅",
+      "en": "Lease ends in June.",
+      "tr": "Kontrat Haziran'da bitiyor.",
+      "memo": "Kira"
+    },
+    {
+      "id": "s228",
+      "sector": "survival",
+      "icon": "🔒",
+      "en": "Deadbolt’s jammed.",
+      "tr": "Sürgü sıkıştı.",
+      "memo": "Kapı"
+    },
+    {
+      "id": "s229",
+      "sector": "survival",
+      "icon": "🧼",
+      "en": "Mold in the corner.",
+      "tr": "Köşede küf var.",
+      "memo": "Ev"
+    },
+    {
+      "id": "s230",
+      "sector": "survival",
+      "icon": "📞",
+      "en": "Put me on hold.",
+      "tr": "Beni beklemeye al.",
+      "memo": "Müşteri hiz."
+    },
+    {
+      "id": "s231",
+      "sector": "survival",
+      "icon": "🧾",
+      "en": "Reference number.",
+      "tr": "Referans numarası.",
+      "memo": "Kayıt"
+    },
+    {
+      "id": "s232",
+      "sector": "survival",
+      "icon": "🏦",
+      "en": "Sort code and account.",
+      "tr": "Sort code ve hesap no.",
+      "memo": "UK banka"
+    },
+    {
+      "id": "s233",
+      "sector": "survival",
+      "icon": "💡",
+      "en": "Bulb’s blown.",
+      "tr": "Ampul patladı.",
+      "memo": "Ev"
+    },
+    {
+      "id": "s234",
+      "sector": "survival",
+      "icon": "📦",
+      "en": "Return label’s inside.",
+      "tr": "İade etiketi içinde.",
+      "memo": "Kargo"
+    },
+    {
+      "id": "s235",
+      "sector": "survival",
+      "icon": "🕒",
+      "en": "Between nine and five.",
+      "tr": "Dokuzla beş arası.",
+      "memo": "Saat"
+    },
+    {
+      "id": "s236",
+      "sector": "survival",
+      "icon": "🧾",
+      "en": "Overcharged on the bill.",
+      "tr": "Faturada fazla çekilmiş.",
+      "memo": "İtiraz"
+    },
+    {
+      "id": "s237",
+      "sector": "survival",
+      "icon": "🧯",
+      "en": "Boiler pressure’s low.",
+      "tr": "Kombi basıncı düşük.",
+      "memo": "Ev"
+    },
+    {
+      "id": "s238",
+      "sector": "survival",
+      "icon": "✉️",
+      "en": "Final reminder.",
+      "tr": "Son ihtar.",
+      "memo": "Fatura"
+    },
+    {
+      "id": "s239",
+      "sector": "survival",
+      "icon": "🤝",
+      "en": "Good neighbours.",
+      "tr": "İyi komşular.",
+      "memo": "Mahalle"
+    },
+    {
+      "id": "s240",
+      "sector": "survival",
+      "icon": "🔑",
+      "en": "Hand the keys back.",
+      "tr": "Anahtarları teslim et.",
+      "memo": "Çıkış"
+    },
+    {
+      "id": "s241",
+      "sector": "survival",
+      "icon": "💳",
+      "en": "No overdraft fees.",
+      "tr": "Eksi bakiye ücreti yok.",
+      "memo": "Banka"
+    },
+    {
+      "id": "s242",
+      "sector": "survival",
+      "icon": "📶",
+      "en": "Router needs a reboot.",
+      "tr": "Modemi yeniden başlat.",
+      "memo": "İnternet"
+    },
+    {
+      "id": "s243",
+      "sector": "survival",
+      "icon": "🗑️",
+      "en": "Overflowing bin.",
+      "tr": "Taşan çöp.",
+      "memo": "Mahalle"
+    },
+    {
+      "id": "s244",
+      "sector": "survival",
+      "icon": "📄",
+      "en": "Inventory list.",
+      "tr": "Demirbaş listesi.",
+      "memo": "Kira"
+    },
+    {
+      "id": "s245",
+      "sector": "survival",
+      "icon": "🏦",
+      "en": "Card’s expiring soon.",
+      "tr": "Kartın süresi doluyor.",
+      "memo": "Banka"
+    },
+    {
+      "id": "s246",
+      "sector": "survival",
+      "icon": "🔧",
+      "en": "Quick fix for now.",
+      "tr": "Şimdilik idarelik tamir.",
+      "memo": "Ev"
+    },
+    {
+      "id": "s247",
+      "sector": "survival",
+      "icon": "📦",
+      "en": "Missed delivery card.",
+      "tr": "Gelmedik notu bırakılmış.",
+      "memo": "Kargo"
+    },
+    {
+      "id": "s248",
+      "sector": "survival",
+      "icon": "🧾",
+      "en": "Paid in full.",
+      "tr": "Tamamı ödendi.",
+      "memo": "Ödeme"
+    },
+    {
+      "id": "s249",
+      "sector": "survival",
+      "icon": "🚪",
+      "en": "Draft excluder.",
+      "tr": "Kapı altı rüzgârlığı.",
+      "memo": "Ev"
+    },
+    {
+      "id": "s250",
+      "sector": "survival",
+      "icon": "👍",
+      "en": "All moved in.",
+      "tr": "Tamamen taşındık.",
+      "memo": "Ev"
+    },
+    {
+      "id": "s251",
+      "sector": "survival",
+      "icon": "☕",
+      "en": "Brew’s ready.",
+      "tr": "Çay/kahve demlendi.",
+      "memo": "Günlük"
+    },
+    {
+      "id": "s252",
+      "sector": "survival",
+      "icon": "🌧️",
+      "en": "Typical Scottish weather.",
+      "tr": "Klasik İskoçya havası.",
+      "memo": "Yerel şaka"
+    },
+    {
+      "id": "s253",
+      "sector": "survival",
+      "icon": "🙌",
+      "en": "Cheers for the heads-up.",
+      "tr": "Uyardığın için sağ ol.",
+      "memo": "Teşekkür"
+    },
+    {
+      "id": "s254",
+      "sector": "survival",
+      "icon": "⏱️",
+      "en": "Give it ten minutes.",
+      "tr": "Bir on dakika bekle.",
+      "memo": "Süre"
+    },
+    {
+      "id": "s255",
+      "sector": "survival",
+      "icon": "🤔",
+      "en": "Either way works.",
+      "tr": "İkisi de uyar.",
+      "memo": "Esneklik"
+    },
+    {
+      "id": "s256",
+      "sector": "survival",
+      "icon": "💬",
+      "en": "Don’t mention it.",
+      "tr": "Lafı bile olmaz.",
+      "memo": "Kibar yanıt"
+    },
+    {
+      "id": "s257",
+      "sector": "survival",
+      "icon": "🎯",
+      "en": "Bang on.",
+      "tr": "Tam üstüne bastın.",
+      "memo": "UK onay"
+    },
+    {
+      "id": "s258",
+      "sector": "survival",
+      "icon": "🧳",
+      "en": "Pack an umbrella.",
+      "tr": "Şemsiye al.",
+      "memo": "Tavsiye"
+    },
+    {
+      "id": "s259",
+      "sector": "survival",
+      "icon": "👍",
+      "en": "We’re good to go.",
+      "tr": "Çıkmaya hazırız.",
+      "memo": "Hareket"
+    },
+    {
+      "id": "s260",
+      "sector": "survival",
+      "icon": "👋",
+      "en": "Have a cracking day.",
+      "tr": "Harika bir gün geçir.",
+      "memo": "UK veda"
+    },
+    {
+      "id": "s261",
+      "sector": "survival",
+      "icon": "☕",
+      "en": "How’s it going?",
+      "tr": "Nasıl gidiyor?",
+      "memo": "Selam"
+    },
+    {
+      "id": "s262",
+      "sector": "survival",
+      "icon": "🌧️",
+      "en": "Can’t complain.",
+      "tr": "Şikâyet yok / idare eder.",
+      "memo": "Cevap"
+    },
+    {
+      "id": "s263",
+      "sector": "survival",
+      "icon": "🙌",
+      "en": "Much appreciated.",
+      "tr": "Çok sağ ol.",
+      "memo": "Teşekkür"
+    },
+    {
+      "id": "s264",
+      "sector": "survival",
+      "icon": "⏱️",
+      "en": "Catch you later.",
+      "tr": "Sonra görüşürüz.",
+      "memo": "Veda"
+    },
+    {
+      "id": "s265",
+      "sector": "survival",
+      "icon": "🤔",
+      "en": "Up to you.",
+      "tr": "Sana kalmış.",
+      "memo": "Seçim"
+    },
+    {
+      "id": "s266",
+      "sector": "survival",
+      "icon": "🔥",
+      "en": "Tell me about it.",
+      "tr": "Hiç sorma / aynen.",
+      "memo": "Katılım"
+    },
+    {
+      "id": "s267",
+      "sector": "survival",
+      "icon": "🛑",
+      "en": "Cut it out.",
+      "tr": "Yapma artık / kes.",
+      "memo": "Uyarı"
+    },
+    {
+      "id": "s268",
+      "sector": "survival",
+      "icon": "🎉",
+      "en": "Good on you.",
+      "tr": "Helal olsun.",
+      "memo": "Tebrik"
+    },
+    {
+      "id": "s269",
+      "sector": "survival",
+      "icon": "💬",
+      "en": "Just saying.",
+      "tr": "Öylesine dedim.",
+      "memo": "Not"
+    },
+    {
+      "id": "s270",
+      "sector": "survival",
+      "icon": "🧊",
+      "en": "Take a breather.",
+      "tr": "Bir nefes al.",
+      "memo": "Mola"
+    },
+    {
+      "id": "s271",
+      "sector": "survival",
+      "icon": "📌",
+      "en": "Count me in.",
+      "tr": "Ben de varım.",
+      "memo": "Katılım"
+    },
+    {
+      "id": "s272",
+      "sector": "survival",
+      "icon": "🚫",
+      "en": "Count me out.",
+      "tr": "Ben yokum.",
+      "memo": "Ret"
+    },
+    {
+      "id": "s273",
+      "sector": "survival",
+      "icon": "⚡",
+      "en": "No rush.",
+      "tr": "Acelem yok.",
+      "memo": "Rahatlık"
+    },
+    {
+      "id": "s274",
+      "sector": "survival",
+      "icon": "👀",
+      "en": "Makes sense to me.",
+      "tr": "Bana mantıklı geldi.",
+      "memo": "Onay"
+    },
+    {
+      "id": "s275",
+      "sector": "survival",
+      "icon": "🕰️",
+      "en": "Been a while.",
+      "tr": "Görüşmeyeli bayağı oldu.",
+      "memo": "Selam"
+    },
+    {
+      "id": "s276",
+      "sector": "survival",
+      "icon": "🎯",
+      "en": "Nailed it.",
+      "tr": "Tam tutturdun.",
+      "memo": "Övgü"
+    },
+    {
+      "id": "s277",
+      "sector": "survival",
+      "icon": "🤷",
+      "en": "Search me.",
+      "tr": "Ne bileyim ben.",
+      "memo": "Bilmeme"
+    },
+    {
+      "id": "s278",
+      "sector": "survival",
+      "icon": "🧳",
+      "en": "Travel light.",
+      "tr": "Az eşyayla çık.",
+      "memo": "Tavsiye"
+    },
+    {
+      "id": "s279",
+      "sector": "survival",
+      "icon": "💡",
+      "en": "Worth a shot.",
+      "tr": "Denemeye değer.",
+      "memo": "Cesaret"
+    },
+    {
+      "id": "s280",
+      "sector": "survival",
+      "icon": "🛑",
+      "en": "Not my problem.",
+      "tr": "Benim derdim değil.",
+      "memo": "Sınır"
+    },
+    {
+      "id": "s281",
+      "sector": "survival",
+      "icon": "☀️",
+      "en": "Enjoy the weekend.",
+      "tr": "İyi hafta sonları.",
+      "memo": "Veda"
+    },
+    {
+      "id": "s282",
+      "sector": "survival",
+      "icon": "🤝",
+      "en": "Deal.",
+      "tr": "Anlaştık.",
+      "memo": "Kabul"
+    },
+    {
+      "id": "s283",
+      "sector": "survival",
+      "icon": "📉",
+      "en": "Could be worse.",
+      "tr": "Daha kötüsü olabilirdi.",
+      "memo": "Teselli"
+    },
+    {
+      "id": "s284",
+      "sector": "survival",
+      "icon": "🔋",
+      "en": "Recharging.",
+      "tr": "Kendime geliyorum.",
+      "memo": "Dinlenme"
+    },
+    {
+      "id": "s285",
+      "sector": "survival",
+      "icon": "🗣️",
+      "en": "Word of mouth.",
+      "tr": "Kulaktan dolma / tavsiye.",
+      "memo": "Kaynak"
+    },
+    {
+      "id": "s286",
+      "sector": "survival",
+      "icon": "🚫",
+      "en": "Off the record.",
+      "tr": "Kayıt dışı / aramızda.",
+      "memo": "Not"
+    },
+    {
+      "id": "s287",
+      "sector": "survival",
+      "icon": "⏱️",
+      "en": "Any minute now.",
+      "tr": "Her an olabilir.",
+      "memo": "Bekleme"
+    },
+    {
+      "id": "s288",
+      "sector": "survival",
+      "icon": "🧭",
+      "en": "Play it by ear.",
+      "tr": "Duruma göre bakarız.",
+      "memo": "Esneklik"
+    },
+    {
+      "id": "s289",
+      "sector": "survival",
+      "icon": "👋",
+      "en": "Safe travels.",
+      "tr": "Hayırlı yolculuklar.",
+      "memo": "Veda"
+    },
+    {
+      "id": "s290",
+      "sector": "survival",
+      "icon": "💬",
+      "en": "Long story.",
+      "tr": "Uzun hikâye.",
+      "memo": "Geçiş"
+    },
+    {
+      "id": "s291",
+      "sector": "survival",
+      "icon": "👍",
+      "en": "Works for me.",
+      "tr": "Bana uyar.",
+      "memo": "Kabul"
+    },
+    {
+      "id": "s292",
+      "sector": "survival",
+      "icon": "😅",
+      "en": "Slip of the tongue.",
+      "tr": "Dilim sürçtü.",
+      "memo": "Hata"
+    },
+    {
+      "id": "s293",
+      "sector": "survival",
+      "icon": "🧯",
+      "en": "Crisis averted.",
+      "tr": "Kriz atlatıldı.",
+      "memo": "Rahatlama"
+    },
+    {
+      "id": "s294",
+      "sector": "survival",
+      "icon": "📌",
+      "en": "Keep me posted.",
+      "tr": "Bana haber ver.",
+      "memo": "Takip"
+    },
+    {
+      "id": "s295",
+      "sector": "survival",
+      "icon": "🌧️",
+      "en": "Same old, same old.",
+      "tr": "Aynı tas aynı hamam.",
+      "memo": "Sohbet"
+    },
+    {
+      "id": "s296",
+      "sector": "survival",
+      "icon": "🎧",
+      "en": "All ears.",
+      "tr": "Seni dinliyorum.",
+      "memo": "Dikkat"
+    },
+    {
+      "id": "s297",
+      "sector": "survival",
+      "icon": "🛑",
+      "en": "No way.",
+      "tr": "Yok artık / imkânsız.",
+      "memo": "Şaşkınlık"
+    },
+    {
+      "id": "s298",
+      "sector": "survival",
+      "icon": "💳",
+      "en": "Worth every penny.",
+      "tr": "Her kuruşuna değer.",
+      "memo": "Fiyat/değer"
+    },
+    {
+      "id": "s299",
+      "sector": "survival",
+      "icon": "🤝",
+      "en": "Pleasure doing business.",
+      "tr": "Memnun oldum / güzel iş.",
+      "memo": "Kapanış"
+    },
+    {
+      "id": "s300",
+      "sector": "survival",
+      "icon": "🌟",
+      "en": "Take care of yourself.",
+      "tr": "Kendine iyi bak.",
+      "memo": "Veda"
+    },
+    {
+      "id": "s301",
+      "sector": "survival",
+      "icon": "💼",
+      "en": "Starting my shift now.",
+      "tr": "Şimdi vardiyama başlıyorum.",
+      "memo": "İş"
+    },
+    {
+      "id": "s302",
+      "sector": "survival",
+      "icon": "⏱️",
+      "en": "Can I take a quick break?",
+      "tr": "Kısa bir mola verebilir miyim?",
+      "memo": "İş"
+    },
+    {
+      "id": "s303",
+      "sector": "survival",
+      "icon": "🔄",
+      "en": "Covering someone’s shift.",
+      "tr": "Birinin vardiyasını devralıyorum.",
+      "memo": "İş"
+    },
+    {
+      "id": "s304",
+      "sector": "survival",
+      "icon": "🧤",
+      "en": "Where are the gloves?",
+      "tr": "Eldivenler nerede?",
+      "memo": "İş güvenlik"
+    },
+    {
+      "id": "s305",
+      "sector": "survival",
+      "icon": "🦺",
+      "en": "Put your hi-vis on.",
+      "tr": "Reflektörlü yeleğini giy.",
+      "memo": "UK iş"
+    },
+    {
+      "id": "s306",
+      "sector": "survival",
+      "icon": "📦",
+      "en": "Stack’s getting high.",
+      "tr": "İstif yükseliyor.",
+      "memo": "Depo"
+    },
+    {
+      "id": "s307",
+      "sector": "survival",
+      "icon": "🧹",
+      "en": "Sweep down before you leave.",
+      "tr": "Çıkmadan önce süpür.",
+      "memo": "Kapanış"
+    },
+    {
+      "id": "s308",
+      "sector": "survival",
+      "icon": "📋",
+      "en": "Sign the handover sheet.",
+      "tr": "Devir formunu imzala.",
+      "memo": "Vardiya"
+    },
+    {
+      "id": "s309",
+      "sector": "survival",
+      "icon": "⏰",
+      "en": "Clocking in late today.",
+      "tr": "Bugün karta geç bastım.",
+      "memo": "İş"
+    },
+    {
+      "id": "s310",
+      "sector": "survival",
+      "icon": "🚪",
+      "en": "End of my shift.",
+      "tr": "Vardiyam bitti.",
+      "memo": "İş"
+    },
+    {
+      "id": "s311",
+      "sector": "survival",
+      "icon": "🗣️",
+      "en": "Didn’t catch the manager.",
+      "tr": "Müdürün dediğini duymadım.",
+      "memo": "İş"
+    },
+    {
+      "id": "s312",
+      "sector": "survival",
+      "icon": "🛠️",
+      "en": "Scanner’s playing up.",
+      "tr": "Barkod okuyucu arızalı.",
+      "memo": "İş"
+    },
+    {
+      "id": "s313",
+      "sector": "survival",
+      "icon": "📞",
+      "en": "Call in sick early.",
+      "tr": "Hastaysan erken haber ver.",
+      "memo": "İK"
+    },
+    {
+      "id": "s314",
+      "sector": "survival",
+      "icon": "🗓️",
+      "en": "Rota’s out for next week.",
+      "tr": "Gelecek haftanın vardiyası çıktı.",
+      "memo": "UK iş"
+    },
+    {
+      "id": "s315",
+      "sector": "survival",
+      "icon": "💰",
+      "en": "Payslip looks short.",
+      "tr": "Bordro eksik görünüyor.",
+      "memo": "Maaş"
+    },
+    {
+      "id": "s316",
+      "sector": "survival",
+      "icon": "🤝",
+      "en": "Good teamwork today.",
+      "tr": "Bugün iyi iş çıkardık.",
+      "memo": "Ekip"
+    },
+    {
+      "id": "s317",
+      "sector": "survival",
+      "icon": "🚫",
+      "en": "Don’t lift that alone.",
+      "tr": "Bunu tek başına kaldırma.",
+      "memo": "Güvenlik"
+    },
+    {
+      "id": "s318",
+      "sector": "survival",
+      "icon": "🧊",
+      "en": "Chiller door’s open.",
+      "tr": "Soğutucu kapısı açık.",
+      "memo": "Depo"
+    },
+    {
+      "id": "s319",
+      "sector": "survival",
+      "icon": "📦",
+      "en": "Wrong pallet loaded.",
+      "tr": "Yanlış palet yüklendi.",
+      "memo": "Lojistik"
+    },
+    {
+      "id": "s320",
+      "sector": "survival",
+      "icon": "🕒",
+      "en": "Overtime’s optional.",
+      "tr": "Fazla mesai isteğe bağlı.",
+      "memo": "İş"
+    },
+    {
+      "id": "s321",
+      "sector": "survival",
+      "icon": "🧾",
+      "en": "Keep your staff badge.",
+      "tr": "Personel kartını yanında tut.",
+      "memo": "Güvenlik"
+    },
+    {
+      "id": "s322",
+      "sector": "survival",
+      "icon": "☕",
+      "en": "Fancy a tea on break?",
+      "tr": "Molada çay içer misin?",
+      "memo": "İş sohbeti"
+    },
+    {
+      "id": "s323",
+      "sector": "survival",
+      "icon": "📣",
+      "en": "Briefing in two mins.",
+      "tr": "İki dakika sonra toplantı.",
+      "memo": "Vardiya"
+    },
+    {
+      "id": "s324",
+      "sector": "survival",
+      "icon": "🔧",
+      "en": "Need a hand with this?",
+      "tr": "Bunda yardım lazım mı?",
+      "memo": "Destek"
+    },
+    {
+      "id": "s325",
+      "sector": "survival",
+      "icon": "👋",
+      "en": "See you on Thursday.",
+      "tr": "Perşembe görüşürüz.",
+      "memo": "Vardiya"
+    },
+    {
+      "id": "s326",
+      "sector": "survival",
+      "icon": "✉️",
+      "en": "Letter from the council.",
+      "tr": "Belediyeden mektup geldi.",
+      "memo": "Resmi"
+    },
+    {
+      "id": "s327",
+      "sector": "survival",
+      "icon": "🏛️",
+      "en": "Book a registry slot.",
+      "tr": "Nüfus/resmi randevu al.",
+      "memo": "Resmi"
+    },
+    {
+      "id": "s328",
+      "sector": "survival",
+      "icon": "📮",
+      "en": "Post office’s shut.",
+      "tr": "Postane kapalı.",
+      "memo": "Posta"
+    },
+    {
+      "id": "s329",
+      "sector": "survival",
+      "icon": "🧾",
+      "en": "Tax code changed.",
+      "tr": "Vergi dilimi değişti.",
+      "memo": "HMRC"
+    },
+    {
+      "id": "s330",
+      "sector": "survival",
+      "icon": "🪪",
+      "en": "NI number handy?",
+      "tr": "Ulusal sigorta no yanında mı?",
+      "memo": "UK resmi"
+    },
+    {
+      "id": "s331",
+      "sector": "survival",
+      "icon": "📄",
+      "en": "Fill this form in block caps.",
+      "tr": "Büyük harfle doldur.",
+      "memo": "Evrak"
+    },
+    {
+      "id": "s332",
+      "sector": "survival",
+      "icon": "🖊️",
+      "en": "Black ink only.",
+      "tr": "Sadece siyah tükenmez.",
+      "memo": "Form"
+    },
+    {
+      "id": "s333",
+      "sector": "survival",
+      "icon": "📬",
+      "en": "Redirect my mail.",
+      "tr": "Postamı yönlendir.",
+      "memo": "Royal Mail"
+    },
+    {
+      "id": "s334",
+      "sector": "survival",
+      "icon": "🗓️",
+      "en": "Interview’s at ten sharp.",
+      "tr": "Mülakat tam onda.",
+      "memo": "Randevu"
+    },
+    {
+      "id": "s335",
+      "sector": "survival",
+      "icon": "❓",
+      "en": "Do I need an interpreter?",
+      "tr": "Tercüman gerekir mi?",
+      "memo": "Resmi"
+    },
+    {
+      "id": "s336",
+      "sector": "survival",
+      "icon": "🧾",
+      "en": "Stamp this copy, please.",
+      "tr": "Bunu kaşeler misiniz?",
+      "memo": "Evrak"
+    },
+    {
+      "id": "s337",
+      "sector": "survival",
+      "icon": "📦",
+      "en": "Customs held the parcel.",
+      "tr": "Gümrük kargoyu tuttu.",
+      "memo": "Posta"
+    },
+    {
+      "id": "s338",
+      "sector": "survival",
+      "icon": "🏛️",
+      "en": "Citizen’s advice desk.",
+      "tr": "Vatandaş danışma masası.",
+      "memo": "UK destek"
+    },
+    {
+      "id": "s339",
+      "sector": "survival",
+      "icon": "📄",
+      "en": "Keep the original safe.",
+      "tr": "Aslını sağlam sakla.",
+      "memo": "Belge"
+    },
+    {
+      "id": "s340",
+      "sector": "survival",
+      "icon": "✉️",
+      "en": "Recorded delivery, please.",
+      "tr": "Taahhütlü gönder lütfen.",
+      "memo": "Posta"
+    },
+    {
+      "id": "s341",
+      "sector": "survival",
+      "icon": "🔍",
+      "en": "Check the postcode.",
+      "tr": "Posta kodunu kontrol et.",
+      "memo": "Adres"
+    },
+    {
+      "id": "s342",
+      "sector": "survival",
+      "icon": "🪪",
+      "en": "ID check at the door.",
+      "tr": "Kapıda kimlik kontrolü.",
+      "memo": "Güvenlik"
+    },
+    {
+      "id": "s343",
+      "sector": "survival",
+      "icon": "🧾",
+      "en": "Council discount applied.",
+      "tr": "Belediye indirimi işlendi.",
+      "memo": "Fatura"
+    },
+    {
+      "id": "s344",
+      "sector": "survival",
+      "icon": "📞",
+      "en": "Automated line’s long.",
+      "tr": "Otomatik hat uzun.",
+      "memo": "Telefon"
+    },
+    {
+      "id": "s345",
+      "sector": "survival",
+      "icon": "📌",
+      "en": "Bring two proofs.",
+      "tr": "İki belge getir.",
+      "memo": "Başvuru"
+    },
+    {
+      "id": "s346",
+      "sector": "survival",
+      "icon": "🗓️",
+      "en": "Deadline’s Friday.",
+      "tr": "Son gün Cuma.",
+      "memo": "Resmi"
+    },
+    {
+      "id": "s347",
+      "sector": "survival",
+      "icon": "💬",
+      "en": "Speak to a supervisor.",
+      "tr": "Yetkiliyle görüşeyim.",
+      "memo": "Müşteri hiz."
+    },
+    {
+      "id": "s348",
+      "sector": "survival",
+      "icon": "📄",
+      "en": "Copy’s attached.",
+      "tr": "Kopyası ekte.",
+      "memo": "Evrak"
+    },
+    {
+      "id": "s349",
+      "sector": "survival",
+      "icon": "👍",
+      "en": "Application went through.",
+      "tr": "Başvuru alındı.",
+      "memo": "Onay"
+    },
+    {
+      "id": "s350",
+      "sector": "survival",
+      "icon": "🧾",
+      "en": "No fee for this.",
+      "tr": "Bunun ücreti yok.",
+      "memo": "Resmi"
+    },
+    {
+      "id": "s351",
+      "sector": "survival",
+      "icon": "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+      "en": "Aye, that’s right.",
+      "tr": "Evet, doğru.",
+      "memo": "İskoçya"
+    },
+    {
+      "id": "s352",
+      "sector": "survival",
+      "icon": "🙅",
+      "en": "Naw, I’m good.",
+      "tr": "Yok, sağ ol.",
+      "memo": "İskoçya"
+    },
+    {
+      "id": "s353",
+      "sector": "survival",
+      "icon": "🌧️",
+      "en": "Baltic outside today.",
+      "tr": "Dışarısı buz gibi.",
+      "memo": "UK/İskoçya"
+    },
+    {
+      "id": "s354",
+      "sector": "survival",
+      "icon": "☕",
+      "en": "Fancy a wee brew?",
+      "tr": "Küçük bir çay/kahve ister misin?",
+      "memo": "İskoçya"
+    },
+    {
+      "id": "s355",
+      "sector": "survival",
+      "icon": "👋",
+      "en": "Haste ye back.",
+      "tr": "Yine bekleriz / çabuk dön.",
+      "memo": "İskoçya"
+    },
+    {
+      "id": "s356",
+      "sector": "survival",
+      "icon": "⏱️",
+      "en": "Just a wee sec.",
+      "tr": "Bir saniye.",
+      "memo": "İskoçya"
+    },
+    {
+      "id": "s357",
+      "sector": "survival",
+      "icon": "👍",
+      "en": "Grand, cheers.",
+      "tr": "Harika, sağ ol.",
+      "memo": "UK/İskoçya"
+    },
+    {
+      "id": "s358",
+      "sector": "survival",
+      "icon": "🚌",
+      "en": "Where’s the bus stance?",
+      "tr": "Otobüs peronu nerede?",
+      "memo": "İskoçya"
+    },
+    {
+      "id": "s359",
+      "sector": "survival",
+      "icon": "🥖",
+      "en": "Roll and square sausage.",
+      "tr": "Sandviç ve kare sosis.",
+      "memo": "İskoçya"
+    },
+    {
+      "id": "s360",
+      "sector": "survival",
+      "icon": "🌧️",
+      "en": "Dreary morning, eh?",
+      "tr": "Kasvetli sabah, değil mi?",
+      "memo": "Sohbet"
+    },
+    {
+      "id": "s361",
+      "sector": "survival",
+      "icon": "💬",
+      "en": "Pure dead brilliant.",
+      "tr": "Acayip güzel.",
+      "memo": "İskoçya"
+    },
+    {
+      "id": "s362",
+      "sector": "survival",
+      "icon": "🛑",
+      "en": "Whit’s that again?",
+      "tr": "Ne dedin anlamadım?",
+      "memo": "İskoçya"
+    },
+    {
+      "id": "s363",
+      "sector": "survival",
+      "icon": "🚶",
+      "en": "Down the close.",
+      "tr": "Apartman girişinden aşağı.",
+      "memo": "İskoçya"
+    },
+    {
+      "id": "s364",
+      "sector": "survival",
+      "icon": "💰",
+      "en": "Saved a few quid.",
+      "tr": "Birkaç pound kaldı.",
+      "memo": "UK"
+    },
+    {
+      "id": "s365",
+      "sector": "survival",
+      "icon": "🎉",
+      "en": "Lang may yer lum reek.",
+      "tr": "Evin ocağı tütsün.",
+      "memo": "İskoçya"
+    },
+    {
+      "id": "s366",
+      "sector": "survival",
+      "icon": "🤝",
+      "en": "Sound bloke.",
+      "tr": "Düzgün adam.",
+      "memo": "UK/İskoçya"
+    },
+    {
+      "id": "s367",
+      "sector": "survival",
+      "icon": "📍",
+      "en": "Up the road a bit.",
+      "tr": "Biraz ileride.",
+      "memo": "Yön"
+    },
+    {
+      "id": "s368",
+      "sector": "survival",
+      "icon": "🧊",
+      "en": "Stone cold by now.",
+      "tr": "Şimdiye buz gibi olmuştur.",
+      "memo": "Günlük"
+    },
+    {
+      "id": "s369",
+      "sector": "survival",
+      "icon": "🙌",
+      "en": "Cheers for that.",
+      "tr": "Bunun için sağ ol.",
+      "memo": "Teşekkür"
+    },
+    {
+      "id": "s370",
+      "sector": "survival",
+      "icon": "😅",
+      "en": "Aye, fair point.",
+      "tr": "Evet, haklısın.",
+      "memo": "Onay"
+    },
+    {
+      "id": "s371",
+      "sector": "survival",
+      "icon": "🔧",
+      "en": "Tap’s dripping nonstop.",
+      "tr": "Musluk durmadan damlıyor.",
+      "memo": "Tamir"
+    },
+    {
+      "id": "s372",
+      "sector": "survival",
+      "icon": "🔌",
+      "en": "No power in the kitchen.",
+      "tr": "Mutfakta elektrik yok.",
+      "memo": "Elektrik"
+    },
+    {
+      "id": "s373",
+      "sector": "survival",
+      "icon": "🔥",
+      "en": "Pilot light went out.",
+      "tr": "Kombi pilotu söndü.",
+      "memo": "Isınma"
+    },
+    {
+      "id": "s374",
+      "sector": "survival",
+      "icon": "🚿",
+      "en": "Drain’s blocked.",
+      "tr": "Gider tıkalı.",
+      "memo": "Banyo"
+    },
+    {
+      "id": "s375",
+      "sector": "survival",
+      "icon": "🔑",
+      "en": "Key snapped in the lock.",
+      "tr": "Anahtar kilitte kırıldı.",
+      "memo": "Acil"
+    },
+    {
+      "id": "s376",
+      "sector": "survival",
+      "icon": "🪟",
+      "en": "Latch won’t catch.",
+      "tr": "Mandallama tutmuyor.",
+      "memo": "Kapı"
+    },
+    {
+      "id": "s377",
+      "sector": "survival",
+      "icon": "🧯",
+      "en": "Smoke alarm’s beeping.",
+      "tr": "Duman alarmı ötüyor.",
+      "memo": "Güvenlik"
+    },
+    {
+      "id": "s378",
+      "sector": "survival",
+      "icon": "🌡️",
+      "en": "Bleed the radiator.",
+      "tr": "Peteğin havasını al.",
+      "memo": "Isınma"
+    },
+    {
+      "id": "s379",
+      "sector": "survival",
+      "icon": "💧",
+      "en": "Ceiling stain’s growing.",
+      "tr": "Tavandaki leke büyüyor.",
+      "memo": "Su kaçağı"
+    },
+    {
+      "id": "s380",
+      "sector": "survival",
+      "icon": "🪜",
+      "en": "Need a stepladder.",
+      "tr": "Küçük merdiven lazım.",
+      "memo": "Ev"
+    },
+    {
+      "id": "s381",
+      "sector": "survival",
+      "icon": "🧹",
+      "en": "Vacuum’s lost suction.",
+      "tr": "Süpürge çekmiyor.",
+      "memo": "Ev"
+    },
+    {
+      "id": "s382",
+      "sector": "survival",
+      "icon": "🧺",
+      "en": "Washing machine’s leaking.",
+      "tr": "Çamaşır makinesi su kaçırıyor.",
+      "memo": "Beyaz eşya"
+    },
+    {
+      "id": "s383",
+      "sector": "survival",
+      "icon": "❄️",
+      "en": "Fridge isn’t cooling.",
+      "tr": "Buzdolabı soğutmuyor.",
+      "memo": "Mutfak"
+    },
+    {
+      "id": "s384",
+      "sector": "survival",
+      "icon": "🔒",
+      "en": "Window lock’s stiff.",
+      "tr": "Pencere kilidi sert.",
+      "memo": "Güvenlik"
+    },
+    {
+      "id": "s385",
+      "sector": "survival",
+      "icon": "💡",
+      "en": "Flickering light in the hall.",
+      "tr": "Koridorda ışık titriyor.",
+      "memo": "Elektrik"
+    },
+    {
+      "id": "s386",
+      "sector": "survival",
+      "icon": "📦",
+      "en": "Take photos for the landlord.",
+      "tr": "Ev sahibi için foto çek.",
+      "memo": "Kira"
+    },
+    {
+      "id": "s387",
+      "sector": "survival",
+      "icon": "🧾",
+      "en": "Call-out charge?",
+      "tr": "Servis ücreti var mı?",
+      "memo": "Tamir"
+    },
+    {
+      "id": "s388",
+      "sector": "survival",
+      "icon": "🕒",
+      "en": "Plumber’s due at noon.",
+      "tr": "Tesisatçı öğlen gelecek.",
+      "memo": "Randevu"
+    },
+    {
+      "id": "s389",
+      "sector": "survival",
+      "icon": "🛡️",
+      "en": "Carbon monoxide detector.",
+      "tr": "Karbonmonoksit dedektörü.",
+      "memo": "Güvenlik"
+    },
+    {
+      "id": "s390",
+      "sector": "survival",
+      "icon": "🚪",
+      "en": "Draft coming under the door.",
+      "tr": "Kapı altından soğuk geliyor.",
+      "memo": "Ev"
+    },
+    {
+      "id": "s391",
+      "sector": "survival",
+      "icon": "🧽",
+      "en": "Wipe down the tiles.",
+      "tr": "Fayansları sil.",
+      "memo": "Temizlik"
+    },
+    {
+      "id": "s392",
+      "sector": "survival",
+      "icon": "🗑️",
+      "en": "Bin lid won’t shut.",
+      "tr": "Çöp kapağı kapanmıyor.",
+      "memo": "Ev"
+    },
+    {
+      "id": "s393",
+      "sector": "survival",
+      "icon": "📞",
+      "en": "Out-of-hours emergency line.",
+      "tr": "Mesai dışı acil hat.",
+      "memo": "Ev/kira"
+    },
+    {
+      "id": "s394",
+      "sector": "survival",
+      "icon": "🔑",
+      "en": "Leave the key in the lockbox.",
+      "tr": "Anahtarı kasaya bırak.",
+      "memo": "Teslim"
+    },
+    {
+      "id": "s395",
+      "sector": "survival",
+      "icon": "👍",
+      "en": "Sorted the leak.",
+      "tr": "Kaçağı hallettik.",
+      "memo": "Kapanış"
+    }
   ]
 }
