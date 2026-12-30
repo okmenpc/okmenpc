@@ -1,81 +1,218 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101826">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Okmen English">
-<title>Okmen Pc | İngilizce öğren</title>
-<style>
-:root{color-scheme:dark;--bg:#101826;--side:#131e2e;--panel:#1a283a;--panel2:#202f43;--border:#32435a;--text:#f5f7fb;--muted:#a3b1c4;--accent:#f8ca77;--accentText:#282010;--teal:#75d9b7;--danger:#ffaaa9;--goodbg:#154536;--badbg:#512d39;--shadow:0 18px 48px #09111c55;--radius:20px}
-body.light{color-scheme:light;--bg:#f5f7fa;--side:#fff;--panel:#fff;--panel2:#f0f4f8;--border:#dce4ec;--text:#182c40;--muted:#52667b;--accent:#edb95e;--accentText:#32240e;--teal:#167a5c;--danger:#aa283e;--goodbg:#dff7e9;--badbg:#ffe5e7;--shadow:0 15px 40px #52667b13}
-*,*:before,*:after{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}button,select,input{min-height:46px;border:1px solid var(--border);border-radius:12px;padding:10px 14px;background:var(--panel2)}button{font-weight:650;transition:background .15s,transform .15s,border .15s}button:not(:disabled):active{transform:scale(.98)}button:hover:not(:disabled){border-color:var(--accent)}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button:disabled{opacity:.55;cursor:default}.primary{background:var(--accent);border-color:var(--accent);color:var(--accentText)}.quiet{background:transparent}.small{font-size:.88rem;min-height:44px;padding:9px 12px}.icon-btn{min-width:46px;padding:8px 10px}.hidden,[hidden]{display:none!important}.muted{color:var(--muted)}.subtle{font-size:.86rem;color:var(--muted)}.eyebrow{color:var(--accent);font-size:.75rem;letter-spacing:.1em;font-weight:800;text-transform:uppercase}.light .eyebrow{color:#9a600b}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.7rem,4vw,2.25rem);letter-spacing:-.035em;line-height:1.15}h2{font-size:1.18rem;letter-spacing:-.025em}h3{font-size:1rem}.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.fill{flex:1;min-width:0}.space{height:12px}.shell{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100dvh}.side{position:sticky;top:0;height:100dvh;background:var(--side);border-right:1px solid var(--border);padding:27px 17px;display:flex;flex-direction:column;gap:30px}.brand{display:flex;align-items:center;gap:12px}.brandmark{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:15px;background:var(--accent);color:var(--accentText);font-size:25px;font-weight:900;font-family:Georgia,serif}.brand b{font-size:1.08rem;display:block;line-height:1.1}.brand small{font-size:.77rem;color:var(--muted)}.nav{display:grid;gap:7px}.nav button{display:flex;align-items:center;gap:13px;text-align:left;background:transparent;border-color:transparent;padding:13px}.nav button[aria-current="page"]{background:var(--panel2);border-color:var(--border);color:var(--accent)}.light .nav button[aria-current="page"]{color:#8f5704}.nav .navicon{font-size:1.2rem;width:26px;text-align:center}.side-note{margin-top:auto;border-top:1px solid var(--border);padding:16px 5px 0}.main{min-width:0;padding:30px clamp(20px,3.2vw,48px) 45px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:24px}.mobile-brand{display:none}.hud{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}.hud span{font-size:.86rem;font-weight:700;background:var(--panel);border:1px solid var(--border);border-radius:99px;padding:8px 12px;white-space:nowrap}.hud b{color:var(--accent)}.light .hud b{color:#8f5704}.page{animation:appear .2s ease}@keyframes appear{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}.learning-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(255px,305px);gap:20px;align-items:start}.stack{display:grid;gap:18px;min-width:0}.panel{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:20px;min-width:0;box-shadow:var(--shadow)}.start-panel{padding:18px}.selector-row{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin-bottom:16px}.selector-row select{flex:1;min-width:170px}.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.mode{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 6px;font-size:.85rem;min-height:52px;white-space:normal}.mode span{font-size:1.15rem}.mode.active{background:var(--accent);color:var(--accentText);border-color:var(--accent)}.progress-track{height:9px;background:var(--bg);border-radius:20px;overflow:hidden;flex:1;border:1px solid var(--border)}.progress-fill{height:100%;width:0;background:var(--teal);border-radius:20px;transition:width .25s}.quiz{padding:24px}.quizhead{display:flex;align-items:center;gap:10px;font-size:.8rem;color:var(--muted);margin-bottom:14px}.quizhead span{white-space:nowrap}.tag{color:var(--teal);font-weight:700;font-size:.77rem;background:var(--panel2);padding:5px 9px;border-radius:8px;white-space:normal}.prompt{position:relative;padding:20px 8px 15px;text-align:center;display:grid;justify-items:center;gap:12px}.visual{width:90px;height:90px;display:grid;place-items:center;font-size:45px;background:var(--panel2);border:1px solid var(--border);border-radius:26px;overflow:hidden}.visual img{width:100%;height:100%;object-fit:cover}.question{font-size:clamp(1.45rem,3.6vw,2.1rem);font-weight:800;line-height:1.2;letter-spacing:-.03em;overflow-wrap:anywhere}.audio{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.hint{font-size:.9rem;color:var(--teal);text-align:center;min-height:1.2rem}.options{display:grid;gap:9px;margin-top:15px}.option{display:flex;gap:12px;align-items:center;text-align:left;line-height:1.35;min-height:54px;padding:12px 14px}.option .num{flex:none;width:27px;height:27px;border:1px solid var(--border);border-radius:8px;display:grid;place-items:center;font-size:.76rem;color:var(--muted)}.option.ok{background:var(--goodbg);border-color:var(--teal)}.option.bad{background:var(--badbg);border-color:var(--danger)}.option:disabled{opacity:1;cursor:default}.feedback{margin:13px 0 0;border-radius:12px;padding:12px;font-size:.94rem;font-weight:650;white-space:pre-line}.feedback:empty{display:none}.feedback.good{background:var(--goodbg);color:var(--teal)}.feedback.bad{background:var(--badbg);color:var(--danger)}.feedback.info{background:var(--panel2);color:var(--text)}.action-row{display:flex;gap:9px;margin-top:13px;flex-wrap:wrap}.action-row button.primary{flex:1}.inputrow{display:flex;gap:9px;align-items:stretch;margin-top:15px}.inputrow input{flex:1;min-width:0;width:100%;font-size:1rem}.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;margin-top:12px;border:1px dashed var(--border);border-radius:13px;padding:10px}.tiles button{min-height:42px;padding:8px 12px}.pool{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pool button{min-height:42px;padding:8px 12px}.daily{background:linear-gradient(145deg,var(--panel),var(--panel2));display:grid;gap:13px}.daily-goal{display:flex;align-items:center;gap:12px}.ring{width:70px;height:70px;display:grid;place-items:center;background:conic-gradient(var(--teal) var(--pct,0%),var(--border) 0);border-radius:50%;flex:none}.ring>span{background:var(--panel);width:57px;height:57px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.9rem}.daily p{font-size:.91rem}.phrase p{font-size:1.18rem;font-weight:750;margin:10px 0 5px}.phrase .flex{margin-top:12px}.quicklist{display:grid;gap:7px;margin-top:12px}.quicklist button{display:flex;align-items:center;text-align:left;gap:9px;background:transparent;border-color:transparent;padding:8px 7px;font-weight:600}.quicklist button:hover{border-color:var(--border);background:var(--panel2)}.quicklist button span:last-child{margin-left:auto;color:var(--muted);font-size:.8rem}.searchbar{width:100%;margin-top:12px}.filterrow{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.filterrow button.active{background:var(--accent);color:var(--accentText);border-color:var(--accent)}.result-list{display:grid;gap:9px}.result{display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--border);border-radius:14px;padding:12px;min-width:0}.result .wordinfo{flex:1;min-width:0;overflow-wrap:anywhere}.result .wordinfo b{display:block}.result .resultbuttons{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.resultbuttons button{padding:7px;min-width:40px;min-height:42px;line-height:1;background:var(--panel)}.starred{color:var(--accent)!important}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.metric{padding:15px;border-radius:14px;background:var(--panel2);border:1px solid var(--border);min-width:0}.metric strong{display:block;font-size:1.6rem;line-height:1.2;margin:6px 0}.chart{height:175px;display:grid;grid-template-columns:repeat(7,1fr);gap:12px;align-items:end;margin:15px 0 0}.chartbar{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;color:var(--muted);font-size:.76rem}.chartbar .bar{width:70%;max-width:38px;min-height:3px;height:var(--h);border-radius:9px 9px 3px 3px;background:var(--teal)}.chartbar span:first-child{color:var(--text);font-weight:700}.settings-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:15px 0;border-bottom:1px solid var(--border);flex-wrap:wrap}.settings-row:last-child{border-bottom:0}.story-box{background:var(--panel2);border:1px solid var(--border);border-radius:15px;padding:18px;margin:15px 0;min-height:150px}.story-box strong{display:block;font-size:1.3rem;line-height:1.4;margin:8px 0}.story-box select{max-width:100%}.npc{border-left:4px solid var(--teal)}.summary{text-align:center;display:grid;gap:16px;padding:24px 0}.summary .big{font-size:2.8rem}.bottom-nav{display:none}.empty{padding:24px 4px;text-align:center;color:var(--muted)}.toast{position:fixed;right:22px;bottom:24px;max-width:calc(100% - 44px);z-index:20;background:var(--text);color:var(--bg);border-radius:12px;padding:12px 18px;box-shadow:var(--shadow);font-weight:650}.status{font-size:.8rem;color:var(--muted);line-height:1.4}
-@media(max-width:1150px){.shell{grid-template-columns:195px minmax(0,1fr)}.side{padding-inline:13px}.learning-layout{grid-template-columns:minmax(0,1fr) 245px;gap:14px}.main{padding:24px 20px}.panel{padding:17px}.modes{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:920px){.learning-layout{grid-template-columns:1fr}.right-rail{grid-template-columns:repeat(2,minmax(0,1fr))}.right-rail .panel:last-child{grid-column:1/-1}.quicklist{grid-template-columns:repeat(2,minmax(0,1fr))}.modes{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:680px){.shell{display:block}.side{display:none}.main{padding:14px 13px calc(95px + env(safe-area-inset-bottom));margin:0}.top{gap:9px;margin-bottom:19px;flex-wrap:wrap}.mobile-brand{display:flex}.mobile-brand .brandmark{width:36px;height:36px;font-size:21px;border-radius:11px}.mobile-brand .brand b{font-size:.95rem}.desktop-title{width:100%;order:3;margin-top:8px}.desktop-title .eyebrow{display:none}.hud{gap:5px;margin-left:auto}.hud span{font-size:.73rem;padding:6px 9px}.hud #level{display:none}.hud .icon-btn{min-width:38px;min-height:38px;padding:5px 9px}.learning-layout,.stack{gap:12px}.panel{padding:14px;border-radius:17px}.selector-row{gap:7px;margin-bottom:12px}.selector-row select{min-width:0;flex-basis:60%;font-size:.9rem}.selector-row button{font-size:.8rem;padding:9px;flex:1}.modes{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.mode{flex-direction:column;gap:2px;padding:7px 2px;font-size:.7rem;min-height:61px;line-height:1.15}.mode span{font-size:1.2rem}.quiz{padding:16px}.quizhead{gap:7px}.prompt{padding:10px 2px;gap:10px}.visual{width:72px;height:72px;font-size:36px;border-radius:20px}.options{margin-top:10px;gap:8px}.option{min-height:54px;padding:10px;gap:9px;font-size:.96rem}.right-rail{grid-template-columns:1fr}.right-rail .panel:last-child{grid-column:auto}.quicklist{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom-nav{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--side);border-top:1px solid var(--border);padding:7px 8px calc(7px + env(safe-area-inset-bottom));z-index:15;box-shadow:0 -8px 35px #0002}.bottom-nav button{background:transparent;border-color:transparent;font-size:.73rem;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;border-radius:12px;min-height:51px}.bottom-nav button span{font-size:1.19rem;line-height:1.2}.bottom-nav button[aria-current="page"]{background:var(--panel2);color:var(--accent)}.light .bottom-nav button[aria-current="page"]{color:#8f5704}.inputrow{flex-wrap:wrap}.inputrow input{flex-basis:100%;min-height:52px}.inputrow button{flex:1}.metrics{gap:6px}.metric{padding:10px}.metric strong{font-size:1.3rem}.metric .subtle{font-size:.7rem}.chart{gap:5px}.result{align-items:flex-start;padding:10px;gap:8px}.result .resultbuttons{max-width:100px}.toast{bottom:calc(82px + env(safe-area-inset-bottom));right:12px}.story-box{padding:13px}.audio button{padding:8px 10px;font-size:.86rem}.settings-row{gap:8px}}
-@media(max-width:350px){.hud span{font-size:.65rem;padding:5px 7px}.main{padding-inline:9px}.brand small{display:none}.modes{grid-template-columns:repeat(4,minmax(0,1fr))}.mode{font-size:.65rem}.panel{padding:12px}.quizhead{font-size:.72rem}.tag{font-size:.7rem}.metric{padding:8px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <title>Okmen Pc — Görselli Kart, Rol-Play &amp; Sokak Kalıpları</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #0f172a; color: #f8fafc; padding: 14px; }
+    .app { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .topbar, .card, .panel { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 14px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .progress-wrap { background: #0f172a; border: 1px solid #334155; border-radius: 999px; height: 10px; overflow: hidden; }
+    .progress-bar { height: 100%; width: 0%; background: #facc15; transition: width .25s ease; }
+    .controls, .row, .grid-2 { display: flex; gap: 8px; flex-wrap: wrap; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    select, button, input { border-radius: 10px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; padding: 9px 11px; font-weight: 600; cursor: pointer; }
+    input { flex: 1; min-width: 180px; cursor: text; }
+    button.active { background: #facc15; color: #0f172a; border-color: #facc15; }
+    .opt { display: block; width: 100%; text-align: left; margin: 6px 0; }
+    .opt.ok { background: #14532d; border-color: #22c55e; }
+    .opt.bad { background: #7f1d1d; border-color: #ef4444; }
+    .hidden { display: none; }
+    .visual-card { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 10px 0; }
+    .visual-icon { width: 56px; height: 56px; border-radius: 14px; background: #0f172a; border: 1px solid #475569; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+    .visual-img { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; border: 1px solid #475569; }
+    .word { font-size: 26px; font-weight: 800; text-align: center; }
+    .feedback { min-height: 22px; text-align: center; font-weight: 700; margin-top: 8px; }
+    .muted { color: #94a3b8; font-size: 13px; }
+    .pill { background: #0f172a; border: 1px solid #334155; border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 700; }
+    .list-item { padding: 8px 10px; border-radius: 10px; background: #0f172a; border: 1px solid #334155; margin-top: 6px; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+    .bubble { padding: 10px 12px; border-radius: 12px; background: #0f172a; border: 1px solid #334155; margin-bottom: 8px; }
+    .bubble.npc { border-left: 4px solid #38bdf8; }
+    .bubble.user { border-left: 4px solid #facc15; }
+    .story-card { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 12px; }
+    .story-line-en { font-size: 19px; font-weight: 700; line-height: 1.45; margin-top: 6px; }
+    .story-line-tr { color: #cbd5e1; margin-top: 6px; }
+    .story-note { color: #facc15; font-size: 13px; margin-top: 8px; }
+    body.light-mode { background: #eef4f8; color: #0f172a; }
+    body.light-mode .topbar, body.light-mode .card, body.light-mode .panel { background: #fff; border-color: #cbd5e1; }
+    body.light-mode .pill, body.light-mode .list-item, body.light-mode .progress-wrap, body.light-mode .visual-icon, body.light-mode .bubble, body.light-mode .story-card { background: #f1f5f9; border-color: #cbd5e1; }
+    body.light-mode select, body.light-mode button, body.light-mode input { background: #f8fafc; color: #0f172a; border-color: #cbd5e1; }
+  </style>
 </head>
 <body>
-<div class="shell">
-<aside class="side">
- <div class="brand"><div class="brandmark">Ö</div><div><b>Okmen Pc</b><small>English learning</small></div></div>
- <nav class="nav" aria-label="Ana menü">
- <button data-page="learn" aria-current="page"><span class="navicon">▣</span> Öğren</button>
- <button data-page="dictionary"><span class="navicon">⌕</span> Sözlük</button>
- <button data-page="progress"><span class="navicon">▥</span> İlerleme</button>
- <button data-page="settings"><span class="navicon">⚙</span> Ayarlar</button>
- </nav>
- <div class="side-note"><div class="flex"><span>🇬🇧</span><strong>British English</strong></div><p class="subtle">Günlük hayat için İngilizce</p></div>
-</aside>
-<main class="main">
- <header class="top">
-  <div class="mobile-brand"><div class="brand"><div class="brandmark">Ö</div><div><b>Okmen Pc</b><small>English learning</small></div></div></div>
-  <div class="desktop-title"><div class="eyebrow">🇬🇧 British English</div><h1 id="page-title">İngilizce çalış</h1></div>
-  <div class="hud"><span id="streak">🔥 <b>0</b> gün</span><span id="xp">⚡ <b>0</b> XP</span><span id="level">Seviye 1</span><button class="icon-btn quiet" id="theme" aria-label="Temayı değiştir">☀</button></div>
- </header>
- <section class="page" id="page-learn">
- <div class="learning-layout">
-  <div class="stack">
-   <section class="panel start-panel" aria-label="Çalışma ayarları">
-    <div class="selector-row"><select id="deck" aria-label="Kelime kategorisi"></select><button id="direction" class="small">EN → TR</button><button id="retry" class="small">↻ Telafi (0)</button></div>
-    <div class="modes" id="modes" aria-label="Çalışma modu"></div>
-    <p class="status" id="data-status" style="margin-top:12px" role="status">Kelime havuzu hazırlanıyor…</p>
-   </section>
-   <section class="panel quiz" id="exercise" aria-label="Alıştırma"></section>
+  <div class="app">
+    <div class="topbar">
+      <strong>Okmen Pc</strong>
+      <div class="row">
+        <span class="pill" id="streak-pill">🔥 0 gün</span>
+        <span class="pill" id="xp-pill">⚡ 0 XP</span>
+        <span class="pill" id="level-pill">Seviye 1</span>
+        <button type="button" id="theme-btn" onclick="toggleTheme()">☀️ Tema</button>
+      </div>
+    </div>
+    <div class="progress-wrap" aria-label="Oturum ilerlemesi">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <section id="calisma" aria-label="Çalışma alanı">
+      <div class="panel" style="margin-bottom:10px;">
+        <div class="controls" id="deck-controls">
+          <select id="deck-select" onchange="changeDeck()">
+            <option value="all">Tümü</option>
+            <option value="survival">🆘 Sokak / Hayatta Kalma</option>
+            <option value="a1">A1 Temel</option>
+            <option value="a2">A2 Günlük</option>
+            <option value="phrases">Kalıplar</option>
+            <option value="words1000">1000 Kelime</option>
+            <option value="words3000">3000 Kelime</option>
+            <option value="traffic">Trafik</option>
+            <option value="housing">Konut</option>
+            <option value="health">Sağlık</option>
+            <option value="finance">Banka</option>
+            <option value="weak">Zorlandıklarım</option>
+          </select>
+          <button type="button" class="active" id="dir-btn" onclick="toggleDir()">EN → TR</button>
+          <button type="button" id="retry-btn" onclick="startRetrySession()">Telafi (0)</button>
+          <button type="button" onclick="startDailyChallenge()">🎯 Günlük Görev</button>
+          <button type="button" onclick="startSurvivalMode()">🆘 Sokak Modu</button>
+        </div>
+        <div class="controls" style="margin-top:8px;">
+          <button type="button" class="active" id="mode-mcq" onclick="setMode('mcq')">1. Seç</button>
+          <button type="button" id="mode-type" onclick="setMode('type')">2. Yaz</button>
+          <button type="button" id="mode-speak" onclick="setMode('speak')">3. Söyle</button>
+          <button type="button" id="mode-dict" onclick="setMode('dict')">4. Dinle-Yaz</button>
+          <button type="button" id="mode-build" onclick="setMode('build')">5. Birleştir</button>
+          <button type="button" id="mode-story" onclick="setMode('story')">6. Hikaye</button>
+          <button type="button" id="mode-roleplay" onclick="setMode('roleplay')">7. Rol-Play</button>
+        </div>
+        <div class="muted" id="data-status" style="margin-top:8px;">Görselli kart ve sokak kalıpları havuzu hazır.</div>
+      </div>
+      <div class="card">
+        <div id="quiz-chrome">
+          <div class="row" style="justify-content:space-between;font-size:12px;">
+            <span id="q-counter">Oturum 1 / 10</span>
+            <span id="sector-badge">SURVIVAL</span>
+          </div>
+          <div class="visual-card">
+            <div class="visual-icon" id="card-icon">⏱️</div>
+            <img id="card-img" class="visual-img hidden" alt="Kart görseli">
+            <div class="word" id="prompt-word"></div>
+          </div>
+          <div id="hint-sub" class="muted" style="text-align:center;"></div>
+          <div class="row" style="margin:10px 0;">
+            <button type="button" onclick="speakPrompt(1)">🔊 Dinle</button>
+            <button type="button" onclick="speakPrompt(0.7)">🐢 Yavaş</button>
+            <button type="button" onclick="toggleMemo()">💡 İpucu</button>
+          </div>
+          <div id="memo-box" style="font-size:13px;color:#facc15;margin-bottom:8px;"></div>
+        </div>
+        <div id="view-mcq"><div id="mcq-options"></div></div>
+        <div id="view-type" class="hidden">
+          <div class="row">
+            <input id="type-input" type="text" placeholder="Karşılığını yaz..." onkeydown="if(event.key==='Enter') checkTyped()">
+            <button type="button" onclick="checkTyped()">Kontrol Et</button>
+          </div>
+        </div>
+        <div id="view-speak" class="hidden row">
+          <button type="button" onclick="startMic()">🎤 Mikrofon</button>
+          <button type="button" onclick="gradeManual(true)">Doğru</button>
+          <button type="button" onclick="gradeManual(false)">Tekrar</button>
+        </div>
+        <div id="view-dict" class="hidden">
+          <div class="row">
+            <input id="dict-input" type="text" placeholder="Duyduğun İngilizceyi yaz..." onkeydown="if(event.key==='Enter') checkDictation()">
+            <button type="button" onclick="checkDictation()">Kontrol Et</button>
+          </div>
+        </div>
+        <div id="view-build" class="hidden">
+          <div id="build-slot" class="row" style="min-height:44px;border:1px dashed #475569;padding:8px;border-radius:10px;"></div>
+          <div id="build-pool" class="row" style="margin-top:8px;"></div>
+          <div class="row" style="margin-top:8px;">
+            <button type="button" onclick="checkBuild()">Kontrol Et</button>
+            <button type="button" onclick="clearBuiltTiles()">Temizle</button>
+            <button type="button" id="build-continue-btn" onclick="continueBuild()">Devam Et ➡️</button>
+          </div>
+        </div>
+        <div id="view-story" class="hidden">
+          <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <select id="story-select" onchange="changeStory(this.value)"></select>
+            <span class="pill" id="story-timer">⏱️ ~18 dk seans · 00:00</span>
+          </div>
+          <div id="story-line-box"></div>
+          <div class="row" style="margin-top:10px;">
+            <button type="button" onclick="speakPrompt(0.95)">🔊 Satırı Oku</button>
+            <button type="button" id="story-auto-btn" onclick="toggleStoryAuto()">▶️ Akıcı Dinle (Tekrarlı)</button>
+            <button type="button" onclick="stepStory(-1)">⏮️ Önceki</button>
+            <button type="button" onclick="stepStory(1)">⏭️ Sonraki</button>
+          </div>
+        </div>
+        <div id="view-roleplay" class="hidden">
+          <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong id="rp-title">Eczane / Reçete</strong>
+            <div class="row">
+              <button type="button" onclick="speakRoleplayNpc()">🔊 Karşı Tarafı Dinle</button>
+              <button type="button" onclick="stepRoleplay(-1)">⏮️</button>
+              <button type="button" onclick="stepRoleplay(1)">⏭️</button>
+            </div>
+          </div>
+          <div class="bubble npc" id="rp-npc-line"></div>
+          <div class="bubble user hidden" id="rp-user-line"></div>
+          <div id="rp-options"></div>
+          <div class="row" style="margin-top:8px;">
+            <button type="button" onclick="startRoleplayMic()">🎤 Sesli Cevapla</button>
+            <button type="button" onclick="toggleRoleplayTip()">💬 Doğal Alternatif</button>
+          </div>
+          <div id="rp-tip" class="muted hidden" style="margin-top:6px;"></div>
+        </div>
+        <div class="feedback" id="feedback"></div>
+        <div class="row" style="margin-top:10px;">
+          <button type="button" class="hidden" id="next-btn" onclick="nextQuestion()">Sonraki Kart ➡️</button>
+          <button type="button" class="hidden" id="repeat-deck-btn" onclick="resetCurrentDeckSeen()">Desteyi Sıfırla ↩️</button>
+        </div>
+      </div>
+    </section>
+    <div class="grid-2">
+      <section class="panel" id="daily-box">
+        <strong>📌 Günün İfadesi</strong>
+        <div id="daily-en" style="font-size:18px;font-weight:700;margin-top:6px;"></div>
+        <div id="daily-tr" class="muted hidden" style="margin-top:4px;"></div>
+        <div class="row" style="margin-top:8px;">
+          <button type="button" onclick="showDailyAnswer()">Çeviriyi Göster</button>
+          <button type="button" onclick="quickSpeak(document.getElementById('daily-en').textContent)">🔊 Oku</button>
+          <button type="button" onclick="startDailyPractice()">Kartta Çalış</button>
+        </div>
+      </section>
+      <section class="panel" id="search-box">
+        <strong>🔎 Kelime &amp; Kalıp Arama</strong>
+        <div class="row" style="margin-top:8px;">
+          <input id="search-input" type="search" placeholder="İngilizce veya Türkçe ara..." oninput="renderSearch()">
+          <button type="button" onclick="clearSearch()">Temizle</button>
+        </div>
+        <div id="search-results"></div>
+      </section>
+    </div>
+    <section class="panel">
+      <strong>⚡ Hızlı Desteler</strong>
+      <div class="row" style="margin-top:8px;">
+        <button type="button" class="active" onclick="quickDeck('survival')">🆘 Sokak</button>
+        <button type="button" onclick="quickDeck('a1')">A1 Temel</button>
+        <button type="button" onclick="quickDeck('phrases')">Kalıplar</button>
+        <button type="button" onclick="quickDeck('traffic')">Trafik</button>
+        <button type="button" onclick="quickDeck('housing')">Konut</button>
+        <button type="button" onclick="quickDeck('health')">Sağlık</button>
+        <button type="button" onclick="quickDeck('finance')">Banka</button>
+      </div>
+    </section>
+    <div class="panel row">
+      <button type="button" onclick="exportLearningData()">⬇️ Yedekle (JSON)</button>
+      <button type="button" onclick="document.getElementById('import-file').click()">⬆️ Geri Yükle</button>
+      <input type="file" id="import-file" accept=".json" class="hidden" onchange="importProgress(event)">
+    </div>
   </div>
-  <aside class="stack right-rail">
-   <section class="panel daily"><h2>Günlük hedef</h2><div class="daily-goal"><div class="ring" id="goal-ring"><span id="goal-count">0/15</span></div><div><strong id="goal-title">Her gün biraz!</strong><p class="muted" id="goal-msg">Bugün 15 kart çalış.</p></div></div><button class="primary" id="daily-challenge">🎯 Günlük görev</button></section>
-   <section class="panel phrase"><div class="eyebrow">Günün ifadesi</div><p id="daily-en"></p><div id="daily-tr" class="muted" hidden></div><div class="flex"><button class="small" id="daily-reveal">Çevirisi</button><button class="small" id="daily-audio">🔊 Dinle</button><button class="small quiet" id="daily-practice">Çalış →</button></div></section>
-   <section class="panel"><h2>Hızlı kategoriler</h2><div class="quicklist" id="quicklist"></div></section>
-  </aside>
- </div>
- </section>
- <section class="page" id="page-dictionary" hidden>
-  <div class="panel"><h2>Kelime ve ifade sözlüğü</h2><input class="searchbar" id="search" type="search" placeholder="İngilizce veya Türkçe ara…" aria-label="Sözlükte ara"><div class="filterrow" id="filters"></div><p id="search-count" class="subtle" style="margin:8px 0 12px"></p><div id="results" class="result-list"></div><button id="more" class="quiet" style="margin-top:12px;width:100%" hidden>Daha fazla göster</button></div>
- </section>
- <section class="page" id="page-progress" hidden>
-  <div class="stack"><div class="panel"><h2>Öğrenme istatistikleri</h2><div class="metrics" id="metrics"></div><h3>Son 7 gün · Çalışılan kartlar</h3><div class="chart" id="chart"></div></div><div class="panel"><div class="flex between"><h2>Zorlandığın kartlar</h2><button class="small primary" id="progress-retry">Tekrar çalış</button></div><div id="weak-list" class="result-list" style="margin-top:12px"></div></div></div>
- </section>
- <section class="page" id="page-settings" hidden>
-  <div class="panel"><h2>Çalışma ayarları</h2>
-   <div class="settings-row"><div><strong>Günlük hedef</strong><p class="subtle">Her gün çalışmak istediğin kart sayısı.</p></div><select id="goal-setting" aria-label="Günlük hedef"><option value="5">5 kart</option><option value="10">10 kart</option><option value="15">15 kart</option><option value="20">20 kart</option><option value="30">30 kart</option><option value="50">50 kart</option></select></div>
-   <div class="settings-row"><div><strong>Oturum boyutu</strong><p class="subtle">Bir alıştırmada kaç kart olsun?</p></div><select id="size-setting" aria-label="Oturum boyutu"><option value="5">5 kart</option><option value="10">10 kart</option><option value="15">15 kart</option><option value="20">20 kart</option><option value="30">30 kart</option></select></div>
-   <div class="settings-row"><div><strong>Telaffuz</strong><p class="subtle">Tarayıcındaki İngilizce sesler.</p></div><select id="voice-setting" aria-label="İngilizce ses"><option value="">British English (otomatik)</option></select><button class="small" id="voice-test">🔊 Dene</button></div>
-   <div class="settings-row"><div><strong>Otomatik ses</strong><p class="subtle">Kart açıldığında İngilizceyi dinle.</p></div><button id="auto-setting" role="switch" aria-checked="false">Kapalı</button></div>
-   <div class="settings-row"><div><strong>Görünüm</strong><p class="subtle">Açık veya koyu tema.</p></div><button id="theme-setting">Temayı değiştir</button></div>
-   <div class="settings-row"><div><strong>İlerlemeni yedekle</strong><p class="subtle">Telefon ve bilgisayar arasında JSON dosyasıyla aktar. Otomatik senkronizasyon yok.</p></div><div class="flex"><button class="small" id="export">⬇ Yedekle</button><button class="small" id="import">⬆ Geri yükle</button><input id="import-file" type="file" accept=".json,application/json" hidden></div></div>
-   <div class="settings-row"><div><strong>Telefonda ana ekrana ekle</strong><p class="subtle">HTTPS üzerinden aç: Safari'de Paylaş → Ana Ekrana Ekle; Chrome'da menü → Ana ekrana ekle (varsa).</p></div></div>
-   <div class="settings-row"><div><strong>Veri kaynağı</strong><p class="subtle" id="settings-data"></p><p class="subtle">Ek 1.000 ve 3.000 kelime listeleri varsa, ilgili JSON dosyalarını aynı klasörde tut.</p></div><button class="small" id="reload-data">Verileri yenile</button></div>
-  </div>
- </section>
-</main>
-</div>
-<nav class="bottom-nav" aria-label="Mobil menü"><button data-page="learn" aria-current="page"><span>▣</span>Öğren</button><button data-page="dictionary"><span>⌕</span>Sözlük</button><button data-page="progress"><span>▥</span>İlerleme</button><button data-page="settings"><span>⚙</span>Ayarlar</button></nav>
-<div id="toast" class="toast" role="status" hidden></div>
-<script>
+  <script>
     const KEY = "okmen_pc_v11";
     const SURVIVAL_ITEMS = [
       { id: "s1", sector: "survival", icon: "⏱️", en: "Give me a sec.", tr: "Bir saniye.", memo: "Süre kazanma" },
@@ -151,117 +288,449 @@ body.light{color-scheme:light;--bg:#f5f7fa;--side:#fff;--panel:#fff;--panel2:#f0
         { text: "Sorted, ta.", ok: false, reply: "You: Halledildi, sağ ol." }
       ], tip: "UK'de 'ta' kısa bir 'thanks' demektir." }
     ];
-// Local UK-focused additions. Original IDs and JSON file names remain compatible.
-const EXTRA = {
-survival:[
-["Sorry, I didn't catch that.","Üzgünüm, anlayamadım.","👂"],["Could you speak a bit more slowly?","Biraz daha yavaş konuşabilir misiniz?","🐢"],["I'm still learning English.","Hâlâ İngilizce öğreniyorum.","📘"],["Could you write it down for me?","Benim için yazabilir misiniz?","✍️"],["Is there a cash machine nearby?","Yakınlarda ATM var mı?","🏧"],["How much is it altogether?","Hepsi toplam ne kadar?","🛒"],["Can I have a receipt, please?","Fiş alabilir miyim lütfen?","🧾"],["I'll be there in a minute.","Bir dakika içinde orada olurum.","⏳"],["I'm just looking, thanks.","Sadece bakıyorum, teşekkürler.","👀"],["Cheers, mate.","Sağ ol dostum.","🤝"],["That's brilliant.","Bu harika.","✨"],["I'm running a bit late.","Biraz gecikiyorum.","⌚"],["Never mind.","Boş ver.","🙂"],["Could you give me a hand?","Bana yardımcı olabilir misin?","🤝"],["Where's the nearest toilet?","En yakın tuvalet nerede?","🚻"]],
-a1:[["Good morning.","Günaydın.","☀️"],["How are you?","Nasılsınız?","👋"],["Nice to meet you.","Tanıştığımıza memnun oldum.","🤝"],["I live in the UK.","Birleşik Krallık'ta yaşıyorum.","🏠"],["What's your name?","Adınız nedir?","🙋"],["What time is it?","Saat kaç?","⌚"],["I don't understand.","Anlamıyorum.","❔"],["Can you help me?","Bana yardım edebilir misiniz?","🤝"],["I'd like some water, please.","Biraz su isterim, lütfen.","💧"],["See you tomorrow.","Yarın görüşürüz.","📅"]],
-a2:[["What are you up to today?","Bugün ne yapıyorsun?","📅"],["I've just finished work.","İşi daha yeni bitirdim.","💼"],["Shall we meet later?","Daha sonra buluşalım mı?","🤝"],["That sounds like a good idea.","Kulağa iyi bir fikir gibi geliyor.","💡"],["I'll let you know.","Sana haber vereceğim.","📱"],["I'm not really sure.","Pek emin değilim.","🤔"],["Would you mind opening the window?","Pencereyi açmanızın sakıncası var mı?","🪟"],["I've been waiting for ten minutes.","On dakikadır bekliyorum.","⏱️"]],
-phrases:[["Fair enough.","Peki, mantıklı.","👍"],["It depends.","Duruma bağlı.","⚖️"],["No rush.","Acele yok.","⌚"],["I'm on my way.","Yoldayım.","🚶"],["It's up to you.","Sana kalmış.","🤷"],["Let me think about it.","Bir düşüneyim.","🤔"],["I'll get back to you.","Sana geri dönüş yapacağım.","📞"],["Fingers crossed.","Umarım olur.","🤞"],["That makes sense.","Bu mantıklı.","💡"]],
-traffic:[["pavement","kaldırım","🚶"],["pedestrian crossing","yaya geçidi","🚸"],["traffic lights","trafik ışıkları","🚦"],["speed limit","hız sınırı","🚗"],["junction","kavşak","🛣️"],["dual carriageway","bölünmüş yol","🛣️"],["Which lane should I be in?","Hangi şeritte olmalıyım?","🚗"]],
-housing:[["landlord","ev sahibi","🏠"],["tenancy agreement","kira sözleşmesi","📄"],["deposit","depozito","💷"],["boiler","kombi","♨️"],["damp","rutubet","💧"],["Is the rent paid monthly?","Kira aylık mı ödeniyor?","📅"],["Are bills included?","Faturalar dahil mi?","🧾"]],
-health:[["GP","aile hekimi","🩺"],["prescription","reçete","📄"],["sore throat","boğaz ağrısı","🗣️"],["pharmacy","eczane","💊"],["I need to book an appointment.","Randevu almam gerekiyor.","📅"],["Where is the nearest pharmacy?","En yakın eczane nerede?","💊"],["I don't feel very well.","Kendimi pek iyi hissetmiyorum.","🤒"]],
-finance:[["current account","vadesiz hesap","🏦"],["sort code","banka şube kodu","🔢"],["bank statement","hesap özeti","📄"],["proof of address","adres belgesi","📮"],["cash withdrawal","nakit para çekme","🏧"],["Could I open an account?","Hesap açabilir miyim?","🏦"],["I'd like to make a transfer.","Para transferi yapmak istiyorum.","💷"]]
-};
-const EXTRA_ITEMS=Object.entries(EXTRA).flatMap(([sector,rows])=>rows.map(([en,tr,icon],i)=>({id:'v12_'+sector+'_'+i,sector,en,tr,icon,memo:'Günlük İngilizce'})));
-ROLEPLAYS.push(
-{title:"Kahve dükkânında",npc:"Barista: Hi! What can I get you?",npcTr:"Barista: Merhaba! Ne alırsınız?",options:[{text:"A latte to take away, please.",ok:true,reply:"You: Paket bir latte, lütfen."},{text:"Where is my sort code?",ok:false,reply:"You: Şube kodum nerede?"},{text:"I live upstairs.",ok:false,reply:"You: Üst katta yaşıyorum."}],tip:"To take away = paket olarak. For here = burada içmek için."},
-{title:"Ev kiralama",npc:"Agent: Do you have any questions about the flat?",npcTr:"Emlakçı: Daire hakkında sorunuz var mı?",options:[{text:"Are bills included in the rent?",ok:true,reply:"You: Faturalar kiraya dahil mi?"},{text:"Single to town, please.",ok:false,reply:"You: Merkeze tek yön."},{text:"Keep the change.",ok:false,reply:"You: Üstü kalsın."}],tip:"You can also ask: How much is the deposit?"},
-{title:"Markette",npc:"Cashier: Would you like a bag?",npcTr:"Kasiyer: Poşet ister misiniz?",options:[{text:"Yes, please. Can I pay by card?",ok:true,reply:"You: Evet, lütfen. Kartla ödeyebilir miyim?"},{text:"I've got a sore throat.",ok:false,reply:"You: Boğazım ağrıyor."},{text:"Which lane should I be in?",ok:false,reply:"You: Hangi şeritte olmalıyım?"}],tip:"No, thanks. I've got my own bag. = Hayır, teşekkürler. Kendi çantam var."},
-{title:"Bankada",npc:"Bank clerk: How can I help you today?",npcTr:"Banka görevlisi: Bugün size nasıl yardımcı olabilirim?",options:[{text:"I'd like to open a current account.",ok:true,reply:"You: Vadesiz hesap açmak istiyorum."},{text:"A coffee, please.",ok:false,reply:"You: Bir kahve, lütfen."},{text:"Is this the right bus?",ok:false,reply:"You: Bu doğru otobüs mü?"}],tip:"I'd like to ... = ... yapmak istiyorum."});
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const norm=s=>String(s??'').toLocaleLowerCase('tr').normalize('NFKD').replace(/\p{M}/gu,'').replace(/ı/g,'i').replace(/[’']/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-const shuffle=arr=>{let a=[...arr];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const dayKey=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
-const dateOffset=n=>{let d=new Date();d.setDate(d.getDate()+n);return dayKey(d)};
-function safeRead(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return {}}}
-const def=()=>({xp:0,streak:0,wrongIds:[],favorites:[],history:{},cardStats:{},correct:0,attempts:0,lastDay:null,settings:{theme:'dark',goal:15,size:10,voice:'',auto:false}});
-const isObj=x=>x&&typeof x==='object'&&!Array.isArray(x);
-const num=x=>Number.isFinite(Number(x))?Math.max(0,Math.floor(Number(x))):0;
-function validState(raw){const d=def(),r=isObj(raw)?raw:{};let settings=isObj(r.settings)?r.settings:{},cleanHistory={},cleanCards={};for(const [k,v] of Object.entries(isObj(r.history)?r.history:{})){if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&isObj(v))cleanHistory[k]={attempts:num(v.attempts),correct:num(v.correct),xp:num(v.xp)}}for(const [k,v] of Object.entries(isObj(r.cardStats)?r.cardStats:{})){if(!['__proto__','constructor','prototype'].includes(k)&&isObj(v))cleanCards[k]={attempts:num(v.attempts),correct:num(v.correct),last:String(v.last||'')}}return {...d,xp:num(r.xp),streak:num(r.streak),wrongIds:Array.isArray(r.wrongIds)?[...new Set(r.wrongIds.map(String))]:[],favorites:Array.isArray(r.favorites)?[...new Set(r.favorites.map(String))]:[],history:cleanHistory,cardStats:cleanCards,correct:num(r.correct),attempts:num(r.attempts),lastDay:typeof r.lastDay==='string'?r.lastDay:null,settings:{theme:settings.theme==='light'?'light':'dark',goal:[5,10,15,20,30,50].includes(Number(settings.goal))?Number(settings.goal):15,size:[5,10,15,20,30].includes(Number(settings.size))?Number(settings.size):10,voice:typeof settings.voice==='string'?settings.voice:'',auto:settings.auto===true}}}
-let state=validState(safeRead()),ALL_ITEMS=[...SURVIVAL_ITEMS,...BASE_ITEMS,...EXTRA_ITEMS],STORIES=DEFAULT_STORIES.slice();
-let deck='survival',dir='en-tr',mode='mcq',session=[],index=0,answered=false,sessionCorrect=0,sessionWrong=[],sessionKind='normal',page='learn',sessionVersion=0,choiceList=[],usedTiles=[],storyBook=0,storyLine=0,storyTimer=null,storyRunning=false,rpIndex=0,rpAnswered=false,rpOptions=[],dictFilter='all',showCount=40,listSource='Dahili kartlar',dailyItem=null,toastTimer,recognition=null,autoAudioTimer;
-const categories={all:['▦','Tüm kartlar'],survival:['🆘','Sokak İngilizcesi'],a1:['🌱','A1 · Temel'],a2:['💬','A2 · Günlük'],phrases:['🗣','Kalıplar'],words1000:['📘','1000 Kelime'],words3000:['📚','3000 Kelime'],traffic:['🚗','Trafik'],housing:['🏠','Konut'],health:['🩺','Sağlık'],finance:['🏦','Banka'],weak:['↻','Zorlandıklarım'],favorites:['★','Favorilerim']};
-const modes={mcq:['▤','Seç'],type:['✎','Yaz'],speak:['🎙','Söyle'],dict:['🎧','Dinle–Yaz'],build:['🧩','Birleştir'],story:['📖','Hikâye'],roleplay:['💬','Rol yap']};
-function toast(msg){clearTimeout(toastTimer);$('toast').textContent=msg;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,3500)}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch{toast('İlerleme kaydedilemedi. Ayarlardan yedek al.');}}
-function dedupe(a){let seen=new Set;return a.filter(x=>{let k=x.sector+':'+norm(x.en);if(!x.en||!x.tr||seen.has(k))return false;seen.add(k);return true})}
-function poolFor(k){return k==='all'?ALL_ITEMS:k==='weak'?ALL_ITEMS.filter(x=>state.wrongIds.includes(x.id)):k==='favorites'?ALL_ITEMS.filter(x=>state.favorites.includes(x.id)):ALL_ITEMS.filter(x=>x.sector===k)}
-function countToday(){return state.history[dayKey()]?.attempts||0}
-function currentStreak(){return state.lastDay===dayKey()||state.lastDay===dateOffset(-1)?state.streak:state.lastDay?0:state.streak}
-function updateStats(){const today=countToday(),goal=state.settings.goal;$('streak').innerHTML='🔥 <b>'+currentStreak()+'</b> gün';$('xp').innerHTML='⚡ <b>'+state.xp+'</b> XP';$('level').textContent='Seviye '+(Math.floor(state.xp/100)+1);$('retry').textContent='↻ Telafi ('+poolFor('weak').length+')';$('goal-count').textContent=today+'/'+goal;$('goal-ring').style.setProperty('--pct',Math.min(100,today/goal*100)+'%');$('goal-title').textContent=today>=goal?'Hedef tamamlandı!':'Her gün biraz!';$('goal-msg').textContent=today>=goal?'Bugünkü çalışmanı tamamladın.':(goal-today)+' kart daha çalış.'}
-function markProgress(ok,item=null){const key=dayKey();if(state.lastDay!==key){state.streak=state.lastDay===dateOffset(-1)?state.streak+1:1;state.lastDay=key}const score=ok?15:3;state.xp+=score;state.attempts++;if(ok)state.correct++;let h=state.history[key]||{attempts:0,correct:0,xp:0};h.attempts++;h.correct+=Number(ok);h.xp+=score;state.history[key]=h;if(item){const c=state.cardStats[item.id]||{attempts:0,correct:0,last:''};c.attempts++;c.correct+=Number(ok);c.last=key;state.cardStats[item.id]=c;if(ok)state.wrongIds=state.wrongIds.filter(id=>id!==item.id);else if(!state.wrongIds.includes(item.id))state.wrongIds.push(item.id)}save();updateStats()}
-function toggleFav(id){const i=state.favorites.indexOf(id);if(i<0){state.favorites.push(id);toast('Favorilere eklendi.')}else{state.favorites.splice(i,1);toast('Favorilerden çıkarıldı.')}save();updateDecks();document.querySelectorAll('[data-fav]').forEach(b=>{if(b.dataset.fav===id){b.textContent=state.favorites.includes(id)?'★':'☆';b.classList.toggle('starred',state.favorites.includes(id));b.setAttribute('aria-pressed',String(state.favorites.includes(id)))}});if(page==='dictionary'&&dictFilter==='favorites')renderDictionary()}
-function favBtn(it){return '<button class="icon-btn quiet '+(state.favorites.includes(it.id)?'starred':'')+'" data-fav="'+esc(it.id)+'" aria-label="Favori" aria-pressed="'+state.favorites.includes(it.id)+'">'+(state.favorites.includes(it.id)?'★':'☆')+'</button>'}
-function updateDecks(){const s=$('deck');s.innerHTML=Object.entries(categories).map(([k,[ico,label]])=>'<option value="'+k+'">'+ico+' '+label+' ('+poolFor(k).length+')</option>').join('');s.value=deck;$('quicklist').innerHTML=['survival','a1','a2','phrases','traffic','housing','health','finance'].map(k=>'<button data-quick="'+k+'">'+categories[k][0]+' '+categories[k][1]+' <span>'+poolFor(k).length+'</span></button>').join('')}
-function setTheme(){document.body.classList.toggle('light',state.settings.theme==='light');$('theme').textContent=state.settings.theme==='light'?'☾':'☀';$('theme').setAttribute('aria-label',state.settings.theme==='light'?'Koyu temaya geç':'Açık temaya geç');document.querySelector('meta[name=theme-color]').content=state.settings.theme==='light'?'#f5f7fa':'#101826'}
-function toggleTheme(){state.settings.theme=state.settings.theme==='dark'?'light':'dark';save();setTheme()}
-function speech(text,rate=1,onDone=null){if(!text)return;if(!('speechSynthesis'in window)){toast('Tarayıcı sesli okumayı desteklemiyor.');if(onDone)onDone();return}window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=rate;const vs=speechSynthesis.getVoices(),v=vs.find(v=>v.voiceURI===state.settings.voice)||vs.find(v=>v.lang.toLowerCase()==='en-gb');if(v)u.voice=v;if(onDone){u.onend=onDone;u.onerror=e=>{if(e.error!=='canceled'&&e.error!=='interrupted')onDone()}}speechSynthesis.speak(u)}
-function stopSound(){clearTimeout(autoAudioTimer);if('speechSynthesis'in window)speechSynthesis.cancel();if(recognition){try{recognition.abort()}catch{}recognition=null}}
-function voiceChoices(){if(!('speechSynthesis'in window))return;const sel=$('voice-setting');sel.innerHTML='<option value="">British English (otomatik)</option>'+speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith('en')).map(v=>'<option value="'+esc(v.voiceURI)+'">'+esc(v.name)+' ('+esc(v.lang)+')</option>').join('');sel.value=state.settings.voice;if(!sel.value)sel.value=''}
-function navigate(p,scroll=true){if(!['learn','dictionary','progress','settings'].includes(p))return;if(page==='learn'&&p!=='learn'){stopStory();stopSound()}page=p;for(const name of ['learn','dictionary','progress','settings'])$('page-'+name).hidden=name!==p;document.querySelectorAll('[data-page]').forEach(b=>b.dataset.page===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('page-title').textContent={learn:'İngilizce çalış',dictionary:'Sözlük',progress:'İlerlemen',settings:'Ayarlar'}[p];if(p==='dictionary')renderDictionary();if(p==='progress')renderProgress();if(p==='settings')renderSettings();if(scroll)window.scrollTo({top:0,behavior:'instant'})}
-function setMode(m){if(!modes[m])return;stopStory();stopSound();mode=m;renderModes();if(m==='story'){renderStory()}else if(m==='roleplay'){rpAnswered=false;renderRoleplay()}else{if(answered){advance(false)}renderExercise()}}
-function renderModes(){$('modes').innerHTML=Object.entries(modes).map(([k,[ico,label]])=>'<button class="mode '+(mode===k?'active':'')+'" data-mode="'+k+'" aria-pressed="'+(mode===k)+'"><span>'+ico+'</span>'+label+'</button>').join('')}
-function startSession(k=deck,custom=null,kind='normal'){sessionVersion++;stopStory();stopSound();deck=k;sessionKind=kind;let pool=custom||poolFor(deck);if(['dict','build','speak'].includes(mode)){}session=custom?[...custom]:shuffle(pool).sort((a,b)=>Number(!!state.wrongIds.includes(b.id))-Number(!!state.wrongIds.includes(a.id))).slice(0,state.settings.size);index=0;answered=false;sessionCorrect=0;sessionWrong=[];if(mode==='story'||mode==='roleplay')mode='mcq';updateDecks();renderModes();renderExercise();updateStats()}
-function startQuick(k){navigate('learn');startSession(k)}
-function startDaily(){navigate('learn');let pool=shuffle(poolFor('survival').concat(poolFor('a1'),poolFor('a2'),poolFor('phrases')));mode='mcq';startSession('all',pool.slice(0,Math.min(10,state.settings.goal)), 'daily')}
-function getItem(){return session[index]}
-function progressHead(label,total,current){return '<div class="quizhead"><span>'+esc(label)+'</span><div class="progress-track" role="progressbar" aria-label="Oturum ilerlemesi" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+Math.min(current,total)+'"><div class="progress-fill" style="width:'+(total?Math.min(100,current/total*100):0)+'%"></div></div><span>'+Math.min(current,total)+' / '+total+'</span></div>'}
-function renderExercise(){stopSound();answered=false;const el=$('exercise'),it=getItem();if(!it){if(session.length&&index>=session.length){renderSummary();return}el.innerHTML='<div class="empty"><div style="font-size:36px">📚</div><h2>Bu kategori henüz boş.</h2><p style="margin:8px 0 15px">'+(deck==='weak'?'Tekrar edilmesi gereken kartlar burada görünecek.':deck==='favorites'?'Beğendiğin kartları yıldızla kaydet.':'Ek kelime listesini aynı klasöre yerleştir veya başka kategori seç.')+'</p><button class="primary" data-quick="all">Tüm kartlara dön</button></div>';return}
-const listening=mode==='dict'||mode==='build';const prompt=mode==='speak'?it.en:listening?(mode==='dict'?'Duyduğunu yaz':'Duyduğunu sırala'):(dir==='en-tr'?it.en:it.tr);let img=it.img&&/^(https?:\/\/|\.\.?\/|[\w.-]+\/|[\w.-]+\.(png|jpe?g|webp|gif)$)/i.test(it.img)?'<img id="quiz-image" src="'+esc(it.img)+'" alt="Kart görseli">':esc(it.icon||'📘');
-if(listening)img='🎧';
-el.innerHTML=progressHead(sessionKind==='daily'?'Günlük görev':'Oturum',session.length,index)+'<div class="flex between"><span class="tag">'+esc(categories[it.sector]?.[1]||it.sector)+'</span>'+favBtn(it)+'</div><div class="prompt"><div class="visual">'+img+'</div><div class="question" '+(mode==='speak'||(!listening&&dir==='en-tr')?'lang="en-GB"':'')+'>'+esc(prompt)+'</div>'+(mode==='speak'?'<p class="muted">'+esc(it.tr)+'</p>':listening?'<p class="muted">Önce sesi dinle, sonra cevap ver.</p>':'')+'<div class="audio"><button class="small" data-audio="1">🔊 Dinle</button><button class="small" data-audio=".72">🐢 Yavaş</button>'+(!listening?'<button class="small quiet" id="hint-btn">💡 İpucu</button>':'')+'</div><div id="hint" class="hint" hidden>'+esc(it.memo||'İngilizce karşılığını düşün.')+'</div></div><div id="answer-area"></div><div class="feedback" id="feedback" role="status" aria-live="polite"></div><div id="actions" class="action-row"><button class="quiet" id="skip">Atla</button><button class="primary" id="next" hidden>'+((index+1===session.length)?'Sonucu gör':'Sonraki kart →')+'</button></div>';
-const visualImg=$('quiz-image');if(visualImg)visualImg.addEventListener('error',()=>visualImg.replaceWith(document.createTextNode(it.icon||'📘')));
-const area=$('answer-area');
-if(mode==='mcq'){const label=o=>dir==='en-tr'?o.tr:o.en,seen=new Set([norm(label(it))]);let others=shuffle(ALL_ITEMS.filter(o=>o.id!==it.id&&norm(o.en)!==norm(it.en))).filter(o=>{let nk=norm(label(o));if(seen.has(nk))return false;seen.add(nk);return true}).slice(0,3);choiceList=shuffle([it,...others]);area.innerHTML='<div class="options">'+choiceList.map((o,i)=>'<button class="option" data-choice="'+i+'"><span class="num">'+(i+1)+'</span><span>'+esc(label(o))+'</span></button>').join('')+'</div>'}
-else if(mode==='type'||mode==='dict'){area.innerHTML='<form class="inputrow" id="answer-form"><input id="typed" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="'+(mode==='dict'?'Duyduğun İngilizce cümleyi yaz…':'Karşılığını yaz…')+'" aria-label="Cevabın"><button class="primary" type="submit">Kontrol et</button></form>'; $('answer-form').addEventListener('submit',e=>{e.preventDefault();const v=$('typed').value;if(!v.trim()){toast('Önce cevabını yaz.');return}grade(norm(v)===norm(mode==='dict'?it.en:dir==='en-tr'?it.tr:it.en))})}
-else if(mode==='speak'){area.innerHTML='<div class="options"><button class="primary" id="mic">🎙 Mikrofonu aç</button><p class="subtle" style="text-align:center">Mikrofon izni gerekir. Tarayıcı tanımı tam telaffuz analizi değildir.</p><div class="flex" style="justify-content:center"><button class="small" data-manual="true">✓ Kendim doğru söyledim</button><button class="small" data-manual="false">Tekrar çalış</button></div></div>'}
-else if(mode==='build'){usedTiles=[];let words=it.en.replace(/[.?!,;:]/g,'').split(/\s+/).filter(Boolean);let shuffled=shuffle(words.map((w,i)=>({w,i})));area.innerHTML='<div class="tiles" id="tile-slot" aria-label="Cümle alanı"><span class="subtle" id="tile-placeholder">Kelimeleri sırayla seç</span></div><div class="pool" id="tile-pool">'+shuffled.map(({w,i})=>'<button data-tile="'+i+'" data-word="'+esc(w)+'">'+esc(w)+'</button>').join('')+'</div><div class="flex" style="margin-top:12px"><button class="primary fill" id="check-build">Kontrol et</button><button id="clear-build">Temizle</button></div>'}
-if(listening||state.settings.auto){const ver=sessionVersion;autoAudioTimer=setTimeout(()=>{if(ver===sessionVersion&&page==='learn'&&getItem()===it&&!answered)speech(it.en,.92)},180)}
-}
-function grade(ok,selected=null,extra=''){if(answered||!getItem())return;answered=true;stopSound();const it=getItem();markProgress(ok,it);if(ok)sessionCorrect++;else sessionWrong.push(it);const f=$('feedback');f.className='feedback '+(ok?'good':'bad');f.textContent=(extra?extra+'\n':'')+(ok?'✓ Harika! +15 XP':'Doğru cevap: '+it.en+' — '+it.tr+'\n+3 XP · Tekrar listesine eklendi.');document.querySelectorAll('#answer-area button,#answer-area input').forEach(b=>b.disabled=true);document.querySelectorAll('[data-choice]').forEach(b=>{let o=choiceList[Number(b.dataset.choice)];if(o?.id===it.id)b.classList.add('ok');else if(selected===Number(b.dataset.choice))b.classList.add('bad')});$('skip').hidden=true;$('next').hidden=false;const bar=$('exercise').querySelector('.progress-fill');if(bar){bar.style.width=((index+1)/session.length*100)+'%';bar.parentElement.setAttribute('aria-valuenow',index+1)}}
-function advance(render=true){if(!answered&&getItem())sessionWrong.push(getItem());index++;answered=false;if(render)renderExercise()}
-function renderSummary(){const wrong=Array.from(new Map(sessionWrong.map(i=>[i.id,i])).values());$('exercise').innerHTML='<div class="summary"><div class="big">🎉</div><h2>Oturum tamamlandı!</h2><p class="muted">'+sessionCorrect+' doğru / '+session.length+' kart</p><div class="metrics"><div class="metric"><span class="subtle">Doğru</span><strong>'+sessionCorrect+'</strong></div><div class="metric"><span class="subtle">Tekrar / atlanan</span><strong>'+wrong.length+'</strong></div><div class="metric"><span class="subtle">Başarı</span><strong>'+Math.round(sessionCorrect/session.length*100)+'%</strong></div></div><button class="primary" id="restart">Yeni oturum</button>'+(wrong.length?'<button id="repeat-wrong">Zorlandığım kartları tekrar et</button>':'')+'</div>'}
-function renderTiles(){const slot=$('tile-slot');slot.innerHTML=usedTiles.length?usedTiles.map(t=>'<button data-remove-tile="'+t.i+'">'+esc(t.w)+'</button>').join(''):'<span class="subtle">Kelimeleri sırayla seç</span>';document.querySelectorAll('[data-tile]').forEach(b=>b.disabled=usedTiles.some(t=>t.i===b.dataset.tile))}
-function recordSkip(){if(!getItem()||answered)return;advance()}
-function startMic(role=false){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Bu tarayıcı ses tanımayı desteklemiyor. Chrome veya Edge deneyebilirsin.');return}stopSound();let r;try{r=new SR();r.lang='en-GB';r.interimResults=false;r.maxAlternatives=3;recognition=r;if($('feedback')){$('feedback').className='feedback info';$('feedback').textContent='🎙 Dinliyorum…'}r.onresult=e=>{if(recognition!==r)return;recognition=null;const transcripts=Array.from(e.results[0]).map(x=>x.transcript);let msg='Duyulan: '+transcripts[0];if(role){const correct=rpOptions.find(o=>o.ok);const ok=transcripts.some(t=>norm(t)===norm(correct.text));gradeRole(ok,msg)}else grade(transcripts.some(t=>norm(t)===norm(getItem()?.en)),null,msg)};r.onerror=e=>{if(recognition!==r)return;recognition=null;if($('feedback'))$('feedback').textContent=e.error==='not-allowed'?'Mikrofon izni verilmedi.':'Ses algılanamadı. Tekrar dene veya kendin değerlendir.'};r.onend=()=>{if(recognition===r){recognition=null;if($('feedback'))$('feedback').textContent='Ses algılanamadı. Tekrar dene.'}};r.start()}catch{toast('Mikrofon başlatılamadı. HTTPS ve tarayıcı iznini kontrol et.')}}
-function stopStory(){storyRunning=false;clearTimeout(storyTimer);storyTimer=null}
-function renderStory(){const st=STORIES[storyBook]||STORIES[0];if(!st){$('exercise').innerHTML='<p class="empty">Hikâye bulunamadı.</p>';return}storyLine=Math.max(0,Math.min(st.lines.length-1,storyLine));const line=st.lines[storyLine];$('exercise').innerHTML=progressHead('Hikâye',st.lines.length,storyLine+1)+'<select id="story-select" style="width:100%" aria-label="Hikâye seç">'+STORIES.map((s,i)=>'<option value="'+i+'" '+(i===storyBook?'selected':'')+'>'+esc(s.title)+'</option>').join('')+'</select><div class="story-box"><div class="eyebrow">'+esc(line.speaker||'Anlatıcı')+'</div><strong lang="en-GB">'+esc(line.en)+'</strong><p class="muted">'+esc(line.tr)+'</p>'+(line.note?'<p class="hint" style="text-align:left;margin-top:10px">💡 '+esc(line.note)+'</p>':'')+'</div><div class="flex"><button class="small" id="story-listen">🔊 Satırı dinle</button><button class="small" id="story-slow">🐢 Yavaş</button><button class="small primary" id="story-auto">'+(storyRunning?'⏸ Durdur':'▶ Akıcı dinle')+'</button></div><div class="action-row"><button id="story-prev" '+(storyLine===0?'disabled':'')+'>← Önceki</button><button class="primary" id="story-next">'+(storyLine===st.lines.length-1?'Başa dön ↻':'Sonraki satır →')+'</button></div>'}
-function toggleStory(){if(storyRunning){stopStory();stopSound();renderStory();return}if(!('speechSynthesis'in window)){toast('Tarayıcı sesli okumayı desteklemiyor.');return}storyRunning=true;renderStory();let pass=0;function play(){if(!storyRunning||mode!=='story'||page!=='learn')return;const st=STORIES[storyBook],line=st.lines[storyLine];speech(line.en,pass===0?.85:1.0,()=>{if(!storyRunning)return;if(pass===0){pass=1;storyTimer=setTimeout(play,650)}else{pass=0;if(storyLine>=st.lines.length-1){stopStory();renderStory();toast('Hikâye tamamlandı.');return}storyLine++;renderStory();storyTimer=setTimeout(play,700)}})}play()}
-function renderRoleplay(){const rp=ROLEPLAYS[rpIndex];rpOptions=shuffle(rp.options);rpAnswered=false;$('exercise').innerHTML=progressHead('Rol yap',ROLEPLAYS.length,rpIndex+1)+'<div class="flex between"><span class="tag">Gerçek hayat durumu</span><select id="rp-select" style="max-width:100%" aria-label="Senaryo seç">'+ROLEPLAYS.map((r,i)=>'<option value="'+i+'" '+(i===rpIndex?'selected':'')+'>'+esc(r.title)+'</option>').join('')+'</select></div><div class="story-box npc"><div class="eyebrow">Karşı taraf</div><strong lang="en-GB">'+esc(rp.npc)+'</strong><p class="muted">'+esc(rp.npcTr)+'</p></div><div class="audio"><button class="small" id="rp-listen">🔊 Dinle</button><button class="small" id="rp-mic">🎙 Sesli cevapla</button><button class="small quiet" id="rp-tip">💡 Alternatif</button></div><p class="hint" id="role-tip" hidden>'+esc(rp.tip)+'</p><div class="options">'+rpOptions.map((o,i)=>'<button class="option" data-rp="'+i+'"><span class="num">'+(i+1)+'</span><span>'+esc(o.text)+'</span></button>').join('')+'</div><div class="feedback" id="feedback" role="status"></div><div class="action-row"><button id="rp-prev">← Önceki</button><button class="primary" id="rp-next">Sonraki durum →</button></div>'}
-function gradeRole(ok,extra=''){if(rpAnswered)return;rpAnswered=true;stopSound();markProgress(ok);let answer=rpOptions.find(o=>o.ok);const f=$('feedback');f.className='feedback '+(ok?'good':'bad');f.textContent=(extra?extra+'\n':'')+(ok?'✓ Doğal cevap! +15 XP':'Uygun cevap: '+answer.text+'\n'+answer.reply);document.querySelectorAll('[data-rp]').forEach(b=>{b.disabled=true;if(rpOptions[Number(b.dataset.rp)].ok)b.classList.add('ok')});$('rp-mic').disabled=true}
-function dailyRender(){const pool=poolFor('survival');dailyItem=pool[Math.floor(Date.now()/86400000)%pool.length]||ALL_ITEMS[0];$('daily-en').textContent=dailyItem.en;$('daily-tr').textContent=dailyItem.tr;$('daily-tr').hidden=true}
-function resultRow(it,full=true){return '<div class="result"><div style="font-size:1.3rem">'+esc(it.icon||'📘')+'</div><div class="wordinfo"><b lang="en-GB">'+esc(it.en)+'</b><span class="muted">'+esc(it.tr)+'</span>'+(full?'<div class="subtle">'+esc(categories[it.sector]?.[1]||it.sector)+'</div>':'')+'</div><div class="resultbuttons"><button data-say="'+esc(it.id)+'" aria-label="Dinle">🔊</button>'+favBtn(it)+'<button data-practice="'+esc(it.id)+'" aria-label="Bu kartı çalış">→</button></div></div>'}
-function renderDictionary(){const q=norm($('search').value);const pool=poolFor(dictFilter);let hits=pool.filter(it=>!q||norm(it.en).includes(q)||norm(it.tr).includes(q));$('filters').innerHTML=[['all','Tümü'],['favorites','★ Favoriler'],['weak','↻ Zorlandıklarım']].map(([k,label])=>'<button class="small '+(dictFilter===k?'active':'')+'" data-filter="'+k+'">'+label+'</button>').join('');$('search-count').textContent=hits.length+' sonuç';$('results').innerHTML=hits.length?hits.slice(0,showCount).map(it=>resultRow(it)).join(''):'<div class="empty">Eşleşen kart bulunamadı.</div>';$('more').hidden=hits.length<=showCount}
-function renderProgress(){const known=Object.keys(state.cardStats).length,acc=state.attempts?Math.round(state.correct/state.attempts*100):0;$('metrics').innerHTML=[['Çalışılan farklı kart',known],['Doğru cevap oranı',acc+'%'],['Toplam XP',state.xp]].map(([label,value])=>'<div class="metric"><span class="subtle">'+label+'</span><strong>'+value+'</strong></div>').join('');const week=Array.from({length:7},(_,i)=>{let d=new Date();d.setDate(d.getDate()+i-6);return {d,n:state.history[dayKey(d)]?.attempts||0}});const max=Math.max(1,...week.map(x=>x.n));$('chart').innerHTML=week.map(({d,n})=>'<div class="chartbar"><span>'+n+'</span><div class="bar" style="--h:'+Math.round(n/max*75)+'%"></div><span>'+d.toLocaleDateString('tr-TR',{weekday:'short'})+'</span></div>').join('');let weak=poolFor('weak');$('progress-retry').disabled=!weak.length;$('weak-list').innerHTML=weak.length?weak.slice(0,30).map(it=>resultRow(it,false)).join(''):'<p class="empty">Henüz zorlandığın kart yok.</p>'}
-function renderSettings(){$('goal-setting').value=state.settings.goal;$('size-setting').value=state.settings.size;$('auto-setting').textContent=state.settings.auto?'Açık':'Kapalı';$('auto-setting').setAttribute('aria-checked',state.settings.auto);$('settings-data').textContent=listSource;voiceChoices()}
-function exportData(){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.href=url;a.download='okmen-pc-yedek-'+dayKey()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Yedek oluşturuldu.')}
-async function importData(){let file=$('import-file').files[0];if(!file)return;try{if(file.size>10*1024*1024)throw Error('large');let raw=JSON.parse(await file.text());if(!isObj(raw)||(!('xp'in raw)&&!('wrongIds'in raw)&&!('history'in raw)))throw Error('bad');if(!confirm('Mevcut ilerlemen bu yedekle değiştirilecek. Devam edilsin mi?'))return;state=validState(raw);save();setTheme();updateStats();updateDecks();renderSettings();startSession(deck);toast('Yedek geri yüklendi.')}catch{toast('Geçerli bir Okmen Pc JSON yedek dosyası seç.')}finally{$('import-file').value=''}}
-function getArray(raw){return Array.isArray(raw)?raw:Array.isArray(raw?.items)?raw.items:Array.isArray(raw?.words)?raw.words:[]}
-function normalizeRows(raw,sector,prefix){return getArray(raw).map((row,i)=>({id:String((prefix==='w1k'||prefix==='w3k')?(prefix+'_'+i):(row?.id??(prefix+'_'+i))),sector:categories[row?.sector]&&!['all','weak','favorites'].includes(row.sector)?row.sector:sector,icon:String(row?.icon||'📘'),img:String(row?.img||''),en:String(row?.en||row?.word||row?.term||''),tr:String(row?.tr||row?.meaning||row?.translation||''),memo:String(row?.memo||'')})).filter(x=>x.en&&x.tr)}
-async function fetchJSON(url){try{let r=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout?AbortSignal.timeout(5000):undefined});return r.ok?await r.json():null}catch{return null}}
-let loadCounter=0;
-async function loadExternal(){const id=++loadCounter,ver=sessionVersion;const names=['survival.json','words-1000.json','words-3000.json','stories.json','everyday-en-tr-300.json'];const [s,w1,w3,st,e]=await Promise.all(names.map(fetchJSON));if(id!==loadCounter)return;const lists=[...normalizeRows(s,'survival','s_ext'),...SURVIVAL_ITEMS,...BASE_ITEMS,...normalizeRows(e,'a1','e300'),...normalizeRows(w1,'words1000','w1k'),...normalizeRows(w3,'words3000','w3k'),...EXTRA_ITEMS];ALL_ITEMS=dedupe(lists); // Keep distinct IDs if an external file reuses one.
-let ids=new Set;ALL_ITEMS=ALL_ITEMS.map((it,i)=>{if(ids.has(it.id))it={...it,id:it.sector+'_'+it.id+'_'+i};ids.add(it.id);return it});
-const ext=Array.isArray(st)?st:Array.isArray(st?.stories)?st.stories:[];const valid=ext.map((v,i)=>({title:String(v?.title||'Hikâye '+(i+1)),lines:(Array.isArray(v?.lines)?v.lines:[]).filter(l=>l?.en&&l?.tr).map(l=>({speaker:String(l.speaker||''),en:String(l.en),tr:String(l.tr),note:String(l.note||'')}))})).filter(v=>v.lines.length);if(valid.length){STORIES=valid;storyBook=0;storyLine=0}else STORIES=DEFAULT_STORIES.slice();const found=[s,w1,w3,st,e].filter(x=>x!==null).length;listSource=ALL_ITEMS.length+' kart · '+found+'/5 ek JSON dosyası yüklendi'+(found===0?' · Dahili içerik aktif':'');$('data-status').textContent=listSource;$('settings-data').textContent=listSource;updateDecks();dailyRender();updateStats();if(ver===1&&sessionVersion===ver&&!answered&&index===0&&page==='learn'&&mode!=='story'&&mode!=='roleplay')startSession(deck);if(page==='dictionary')renderDictionary();if(page==='progress')renderProgress();if(page==='settings')renderSettings()}
-function startSingle(it){if(!it)return;navigate('learn');mode='mcq';startSession(it.sector,[it],'single')}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;let d=b.dataset,id=b.id;if(d.page){navigate(d.page);return}if(d.mode){setMode(d.mode);return}if(d.quick){startQuick(d.quick);return}if(d.fav){toggleFav(d.fav);return}if(d.say){speech(ALL_ITEMS.find(i=>i.id===d.say)?.en);return}if(d.practice){startSingle(ALL_ITEMS.find(i=>i.id===d.practice));return}if(d.filter){dictFilter=d.filter;showCount=40;renderDictionary();return}if(d.audio){speech(getItem()?.en,Number(d.audio));return}if(d.choice!==undefined){let item=choiceList[Number(d.choice)];grade(item?.id===getItem()?.id,Number(d.choice));return}if(d.manual!==undefined){grade(d.manual==='true');return}if(d.tile!==undefined){if(!answered){usedTiles.push({i:d.tile,w:d.word});renderTiles()}return}if(d.removeTile!==undefined){if(!answered){usedTiles=usedTiles.filter(t=>t.i!==d.removeTile);renderTiles()}return}if(d.rp!==undefined){let opt=rpOptions[Number(d.rp)];if(!opt.ok)b.classList.add('bad');gradeRole(opt.ok);return}
-switch(id){
-case 'theme':case 'theme-setting':toggleTheme();break;
-case 'direction':dir=dir==='en-tr'?'tr-en':'en-tr';$('direction').textContent=dir==='en-tr'?'EN → TR':'TR → EN';if(mode==='mcq'||mode==='type'){if(answered)advance();else renderExercise()}else toast('Bu mod İngilizce ses veya konuşma odaklıdır.');break;
-case 'retry':case 'progress-retry':startQuick('weak');break;case 'daily-challenge':startDaily();break;case 'daily-reveal':$('daily-tr').hidden=!$('daily-tr').hidden;break;case 'daily-audio':speech(dailyItem?.en);break;case 'daily-practice':startSingle(dailyItem);break;
-case 'hint-btn':$('hint').hidden=!$('hint').hidden;break;case 'next':advance();break;case 'skip':recordSkip();break;case 'restart':startSession(deck);break;case 'repeat-wrong':startSession(deck,Array.from(new Map(sessionWrong.map(i=>[i.id,i])).values()),'retry');break;
-case 'mic':startMic();break;case 'check-build':if(!usedTiles.length){toast('Önce kelimeleri seç.');break}grade(norm(usedTiles.map(x=>x.w).join(' '))===norm(getItem()?.en));break;case 'clear-build':usedTiles=[];renderTiles();break;
-case 'story-listen':stopStory();renderStory();speech(STORIES[storyBook].lines[storyLine].en);break;case 'story-slow':stopStory();renderStory();speech(STORIES[storyBook].lines[storyLine].en,.72);break;case 'story-auto':toggleStory();break;case 'story-prev':case 'story-next':stopStory();stopSound();storyLine=(storyLine+(id==='story-next'?1:-1)+STORIES[storyBook].lines.length)%STORIES[storyBook].lines.length;renderStory();break;
-case 'rp-listen':speech(ROLEPLAYS[rpIndex].npc.replace(/^[^:]+:\s*/,''));break;case 'rp-tip':$('role-tip').hidden=!$('role-tip').hidden;break;case 'rp-mic':startMic(true);break;case 'rp-prev':case 'rp-next':stopSound();rpIndex=(rpIndex+(id==='rp-next'?1:-1)+ROLEPLAYS.length)%ROLEPLAYS.length;renderRoleplay();break;
-case 'more':showCount+=40;renderDictionary();break;case 'voice-test':speech('Hello! Let’s practise British English together.');break;case 'auto-setting':state.settings.auto=!state.settings.auto;save();renderSettings();break;case 'export':exportData();break;case 'import':$('import-file').click();break;case 'reload-data':loadExternal().then(()=>toast('Veri kontrolü tamamlandı.'));break;
-}});
-document.addEventListener('change',e=>{let id=e.target.id,v=e.target.value;switch(id){case 'deck':startSession(v);break;case 'story-select':stopStory();stopSound();storyBook=Number(v);storyLine=0;renderStory();break;case 'rp-select':stopSound();rpIndex=Number(v);renderRoleplay();break;case 'goal-setting':state.settings.goal=Number(v);save();updateStats();break;case 'size-setting':state.settings.size=Number(v);save();toast('Yeni oturumlarda uygulanacak.');break;case 'voice-setting':state.settings.voice=v;save();break;case 'import-file':importData();break}});
-$('search').addEventListener('input',()=>{showCount=40;renderDictionary()});
-document.addEventListener('keydown',e=>{if(page!=='learn'||['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName))return;if(mode==='mcq'&&!answered&&/^[1-4]$/.test(e.key))document.querySelector('[data-choice="'+(Number(e.key)-1)+'"]')?.click();if(e.key==='Enter'&&answered)$('next')?.click()});
-if('speechSynthesis'in window){voiceChoices();speechSynthesis.addEventListener('voiceschanged',voiceChoices)}
-setTheme();updateDecks();renderModes();dailyRender();startSession();loadExternal();window.addEventListener('pageshow',updateStats);document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateStats();else if(storyRunning){stopStory();stopSound();if(mode==='story')renderStory()}});
-</script>
+    let ALL_ITEMS = [...SURVIVAL_ITEMS, ...BASE_ITEMS];
+    let STORIES = DEFAULT_STORIES.slice();
+    let state = Object.assign({ xp: 0, streak: 1, wrongIds: [] }, JSON.parse(localStorage.getItem(KEY) || "null") || {});
+    let deck = "survival", dir = "en-tr", mode = "mcq", session = [], qIndex = 0, storyBookIndex = 0, storyIndex = 0, rpIndex = 0;
+    let answered = false, showMemo = true, builtTiles = [], storyAutoTimer = null, storyElapsedSec = 0;
+    const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+    const norm = s => String(s || "").toLowerCase().replace(/[^a-z0-9\s]/g, "").trim();
+    function normSpeech(s) {
+      return norm(s)
+        .replace(/\bcards\b/g, "card is")
+        .replace(/\bwhats\b/g, "what is")
+        .replace(/\bdont\b/g, "do not")
+        .replace(/\bcant\b/g, "can not")
+        .replace(/\bim\b/g, "i am")
+        .replace(/\bits\b/g, "it is");
+    }
+    function shuffleArray(list) {
+      const arr = list.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+    function dedupeList(list, bySector = false) {
+      const seen = new Set();
+      return list.filter(item => {
+        const key = bySector ? `${item.sector || "all"}:${norm(item.en)}` : norm(item.en);
+        if (!item?.en || seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+    }
+    function spreadConsecutiveSectors(list) {
+      const items = list.slice();
+      const result = [];
+      while (items.length) {
+        const prev = result[result.length - 1];
+        const idx = prev ? items.findIndex(x => x.sector !== prev.sector && norm(x.en) !== norm(prev.en)) : 0;
+        const pickIdx = idx >= 0 ? idx : 0;
+        const candidate = items.splice(pickIdx, 1)[0];
+        if (!prev || norm(candidate.en) !== norm(prev.en)) result.push(candidate);
+      }
+      return result;
+    }
+    function quickSpeak(text, rate = 1) {
+      if (!("speechSynthesis" in window) || !text) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-GB";
+      u.rate = rate;
+      speechSynthesis.speak(u);
+    }
+    function toggleTheme() {
+      document.body.classList.toggle("light-mode");
+      const light = document.body.classList.contains("light-mode");
+      document.getElementById("theme-btn").textContent = light ? "🌙 Tema" : "☀️ Tema";
+    }
+    function toggleDir() {
+      dir = dir === "en-tr" ? "tr-en" : "en-tr";
+      document.getElementById("dir-btn").textContent = dir === "en-tr" ? "EN → TR" : "TR → EN";
+      renderQuestion();
+    }
+    function changeDeck() { deck = document.getElementById("deck-select").value; buildSession(); }
+    function quickDeck(d) {
+      deck = d;
+      const sel = document.getElementById("deck-select");
+      if (Array.from(sel.options).some(o => o.value === d)) sel.value = d;
+      buildSession();
+      document.getElementById("calisma").scrollIntoView({ behavior: "smooth" });
+    }
+    function startSurvivalMode() { dir = "en-tr"; document.getElementById("dir-btn").textContent = "EN → TR"; quickDeck("survival"); setMode("mcq"); speakPrompt(0.95); }
+    function startRetrySession() {
+      const pool = state.wrongIds.length ? ALL_ITEMS.filter(x => state.wrongIds.includes(x.id)) : ALL_ITEMS;
+      session = dedupeList(pool);
+      qIndex = 0;
+      setMode("mcq");
+    }
+    function startDailyChallenge() {
+      const surv = ALL_ITEMS.filter(x => x.sector === "survival");
+      const pool = shuffleArray(dedupeList(surv.length ? surv : ALL_ITEMS));
+      session = pool;
+      qIndex = 0;
+      setMode("mcq");
+    }
+    function stopStoryAuto() {
+      if (storyAutoTimer) { clearInterval(storyAutoTimer); storyAutoTimer = null; }
+      const btn = document.getElementById("story-auto-btn");
+      if (btn) btn.textContent = "▶️ Akıcı Dinle (Tekrarlı)";
+    }
+    function setMode(m) {
+      stopStoryAuto();
+      mode = m;
+      ["mcq","type","speak","dict","build","story","roleplay"].forEach(k => {
+        document.getElementById("mode-" + k).classList.toggle("active", k === m);
+        document.getElementById("view-" + k).classList.toggle("hidden", k !== m);
+      });
+      const hideChrome = m === "story" || m === "roleplay";
+      document.getElementById("quiz-chrome").classList.toggle("hidden", hideChrome);
+      document.getElementById("feedback").textContent = "";
+      if (m === "story") renderStory(); else if (m === "roleplay") renderRoleplay(); else renderQuestion();
+    }
+    function toggleMemo() { showMemo = !showMemo; document.getElementById("memo-box").classList.toggle("hidden", !showMemo); }
+    function buildSession() {
+      const rawPool = deck === "all" ? ALL_ITEMS : deck === "weak" ? ALL_ITEMS.filter(x => state.wrongIds.includes(x.id)) : ALL_ITEMS.filter(x => x.sector === deck);
+      const uniquePool = dedupeList(rawPool.length ? rawPool : ALL_ITEMS);
+      const ordered = deck === "all" ? spreadConsecutiveSectors(uniquePool) : uniquePool;
+      session = ordered;
+      qIndex = 0;
+      if (mode === "story") renderStory(); else if (mode === "roleplay") renderRoleplay(); else renderQuestion();
+    }
+    function currentItem() { return session[qIndex] || ALL_ITEMS[0]; }
+    function updateHud() {
+      document.getElementById("streak-pill").textContent = `🔥 ${state.streak} gün`;
+      document.getElementById("xp-pill").textContent = `⚡ ${state.xp} XP`;
+      document.getElementById("level-pill").textContent = `Seviye ${Math.floor(state.xp / 100) + 1}`;
+      document.getElementById("retry-btn").textContent = `Telafi (${state.wrongIds.length})`;
+      const pct = session.length ? Math.round(((qIndex + (answered ? 1 : 0)) / session.length) * 100) : 0;
+      document.getElementById("progress-bar").style.width = `${pct}%`;
+    }
+    function renderVisual(item) {
+      const iconEl = document.getElementById("card-icon");
+      const imgEl = document.getElementById("card-img");
+      iconEl.textContent = item.icon || "📘";
+      if (item.img) {
+        imgEl.src = item.img;
+        imgEl.classList.remove("hidden");
+        imgEl.onerror = () => imgEl.classList.add("hidden");
+      } else {
+        imgEl.classList.add("hidden");
+      }
+    }
+    function renderQuestion() {
+      answered = false;
+      const item = currentItem();
+      updateHud();
+      renderVisual(item);
+      document.getElementById("q-counter").textContent = `Oturum ${qIndex + 1} / ${session.length}`;
+      document.getElementById("sector-badge").textContent = item.sector.toUpperCase();
+      const isBuildVoice = mode === "build";
+      document.getElementById("prompt-word").textContent = isBuildVoice ? "🔊 ..." : (dir === "en-tr" ? item.en : item.tr);
+      document.getElementById("hint-sub").textContent = mode === "speak" ? (dir === "en-tr" ? item.tr : item.en) : "";
+      document.getElementById("memo-box").textContent = isBuildVoice ? "" : ("💡 " + (item.memo || ""));
+      document.getElementById("feedback").textContent = "";
+      document.getElementById("next-btn").classList.add("hidden");
+      document.getElementById("repeat-deck-btn").classList.add("hidden");
+      const sourcePool = dedupeList(session.length >= 4 ? session : ALL_ITEMS);
+      const distractors = shuffleArray(sourcePool.filter(x => x.id !== item.id && norm(x.en) !== norm(item.en))).slice(0, 3);
+      const choices = shuffleArray([item, ...distractors]);
+      const box = document.getElementById("mcq-options");
+      box.innerHTML = "";
+      choices.forEach(o => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt";
+        b.dataset.id = o.id;
+        b.textContent = dir === "en-tr" ? o.tr : o.en;
+        b.onclick = () => { if (!answered) finish(o.id === item.id, item, b); };
+        box.appendChild(b);
+      });
+      renderBuild(item);
+      if (isBuildVoice) {
+        setTimeout(() => quickSpeak(item.en, 0.92), 180);
+      }
+    }
+    function renderBuild(item) {
+      builtTiles = [];
+      const words = item.en.replace(/[.?!,]/g, "").split(/\s+/).filter(Boolean);
+      const slot = document.getElementById("build-slot");
+      slot.innerHTML = "";
+      const pool = document.getElementById("build-pool");
+      pool.innerHTML = "";
+      shuffleArray(words).forEach(w => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = w;
+        btn.onclick = () => {
+          if (answered || btn.disabled) return;
+          btn.disabled = true;
+          builtTiles.push({ w, btn });
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.textContent = w;
+          slot.appendChild(chip);
+        };
+        pool.appendChild(btn);
+      });
+      const cBtn = document.getElementById("build-continue-btn");
+      cBtn.textContent = qIndex + 1 < session.length ? "Devam Et ➡️" : "Karıştır & Devam Et 🔁";
+    }
+    function clearBuiltTiles() { renderBuild(currentItem()); }
+    function checkBuild() {
+      const it = currentItem();
+      const guess = builtTiles.map(x => x.w).join(" ");
+      const ok = norm(guess) === norm(it.en) || normSpeech(guess) === normSpeech(it.en);
+      finish(ok, it);
+      document.getElementById("next-btn").classList.remove("hidden");
+    }
+    function continueBuild() {
+      if (qIndex + 1 < session.length) {
+        qIndex++;
+      } else {
+        session = shuffleArray(session);
+        qIndex = 0;
+      }
+      answered = false;
+      renderQuestion();
+    }
+    function checkTyped() {
+      const it = currentItem();
+      finish(norm(document.getElementById("type-input").value) === norm(dir === "en-tr" ? it.tr : it.en), it);
+    }
+    function checkDictation() {
+      const it = currentItem();
+      finish(norm(document.getElementById("dict-input").value) === norm(it.en), it);
+    }
+    function speakPrompt(rate = 1) {
+      const st = STORIES[storyBookIndex % STORIES.length];
+      const text = mode === "story" && st ? (st.lines[storyIndex]?.en || currentItem().en) : currentItem().en;
+      quickSpeak(text, rate);
+    }
+    function startMic() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { document.getElementById("feedback").textContent = "Mikrofon API desteklenmiyor."; return; }
+      const r = new SR();
+      r.lang = "en-GB";
+      r.onresult = e => finish(norm(e.results[0][0].transcript) === norm(currentItem().en), currentItem());
+      r.start();
+    }
+    function gradeManual(ok) { if (!answered) finish(ok, currentItem()); }
+    function finish(ok, item, btn) {
+      answered = true;
+      if (btn) btn.classList.add(ok ? "ok" : "bad");
+      if (!ok) {
+        const correctBtn = document.querySelector(`#mcq-options .opt[data-id="${item.id}"]`);
+        if (correctBtn) correctBtn.classList.add("ok");
+      }
+      if (ok) {
+        state.xp += 15;
+        state.wrongIds = state.wrongIds.filter(id => id !== item.id);
+        document.getElementById("feedback").textContent = "Harika! +15 XP";
+      } else {
+        state.xp += 3;
+        if (!state.wrongIds.includes(item.id)) state.wrongIds.push(item.id);
+        document.getElementById("feedback").textContent = mode === "build"
+          ? `Doğru: ${item.en} (${item.tr})`
+          : `Doğru: ${dir === "en-tr" ? item.tr : item.en}`;
+      }
+      save();
+      updateHud();
+      document.getElementById("next-btn").classList.remove("hidden");
+      if (qIndex + 1 >= session.length) {
+        document.getElementById("repeat-deck-btn").classList.remove("hidden");
+      }
+    }
+    function nextQuestion() {
+      if (qIndex + 1 < session.length) {
+        qIndex++;
+      } else {
+        session = shuffleArray(session);
+        qIndex = 0;
+      }
+      renderQuestion();
+    }
+    function resetCurrentDeckSeen() { state.wrongIds = []; save(); buildSession(); }
+    function syncStorySelect() {
+      const sel = document.getElementById("story-select");
+      if (!sel || !STORIES.length) return;
+      sel.innerHTML = STORIES.map((s, idx) => `<option value="${idx}">${s.title} (~${s.estMinutes || 18} dk)</option>`).join("");
+      sel.value = String(storyBookIndex % STORIES.length);
+    }
+    function changeStory(v) { stopStoryAuto(); storyBookIndex = Number(v) || 0; storyIndex = 0; renderStory(); }
+    function formatSec(s) {
+      const m = String(Math.floor(s / 60)).padStart(2, "0");
+      const r = String(s % 60).padStart(2, "0");
+      return `${m}:${r}`;
+    }
+    function renderStory() {
+      syncStorySelect();
+      const st = STORIES[storyBookIndex % STORIES.length];
+      if (st && Array.isArray(st.lines) && st.lines.length) {
+        storyIndex = Math.max(0, Math.min(st.lines.length - 1, storyIndex));
+        const line = st.lines[storyIndex];
+        document.getElementById("story-timer").textContent = `⏱️ ~${st.estMinutes || 18} dk seans · ${formatSec(storyElapsedSec)}`;
+        document.getElementById("story-line-box").innerHTML = `
+          <div class="story-card">
+            <div class="muted">${st.title} · Satır ${storyIndex + 1}/${st.lines.length}</div>
+            <div class="story-line-en">${line.speaker}: ${line.en}</div>
+            <div class="story-line-tr">${line.tr}</div>
+            ${line.note ? `<div class="story-note">💡 ${line.note}</div>` : ""}
+          </div>`;
+        return;
+      }
+      const it = currentItem();
+      document.getElementById("story-line-box").innerHTML = `<strong>${it.en}</strong><div class="muted">${it.tr}</div>`;
+    }
+    function stepStory(d) {
+      const st = STORIES[storyBookIndex % STORIES.length];
+      if (st && st.lines?.length) storyIndex = (storyIndex + d + st.lines.length) % st.lines.length;
+      else qIndex = Math.max(0, Math.min(session.length - 1, qIndex + d));
+      renderStory();
+    }
+    function toggleStoryAuto() {
+      if (storyAutoTimer) { stopStoryAuto(); return; }
+      const btn = document.getElementById("story-auto-btn");
+      btn.textContent = "⏸️ Durdur";
+      let pass = 0;
+      const playCurrent = () => {
+        const st = STORIES[storyBookIndex % STORIES.length];
+        const line = st?.lines?.[storyIndex];
+        if (!line) return;
+        storyElapsedSec += 6;
+        renderStory();
+        quickSpeak(line.en, pass % 2 === 0 ? 0.85 : 1.05);
+        pass++;
+        if (pass % 2 === 0) stepStory(1);
+      };
+      playCurrent();
+      storyAutoTimer = setInterval(playCurrent, 6500);
+    }
+    function renderRoleplay() {
+      const rp = ROLEPLAYS[rpIndex % ROLEPLAYS.length];
+      document.getElementById("rp-title").textContent = rp.title;
+      document.getElementById("rp-npc-line").innerHTML = `<strong>${rp.npc}</strong><div class="muted">${rp.npcTr}</div>`;
+      document.getElementById("rp-user-line").classList.add("hidden");
+      document.getElementById("rp-tip").textContent = rp.tip;
+      document.getElementById("rp-tip").classList.add("hidden");
+      const box = document.getElementById("rp-options");
+      box.innerHTML = "";
+      rp.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt";
+        btn.textContent = opt.text;
+        btn.onclick = () => {
+          const userEl = document.getElementById("rp-user-line");
+          userEl.textContent = opt.reply;
+          userEl.classList.remove("hidden");
+          btn.classList.add(opt.ok ? "ok" : "bad");
+          state.xp += opt.ok ? 15 : 3;
+          save();
+          updateHud();
+          document.getElementById("feedback").textContent = opt.ok ? "Doğal cevap! +15 XP" : "Başka bir cevap dene.";
+        };
+        box.appendChild(btn);
+      });
+    }
+    function speakRoleplayNpc() { quickSpeak(ROLEPLAYS[rpIndex % ROLEPLAYS.length].npc.replace(/^[^:]+:\s*/, "")); }
+    function stepRoleplay(d) { rpIndex = (rpIndex + d + ROLEPLAYS.length) % ROLEPLAYS.length; document.getElementById("feedback").textContent = ""; renderRoleplay(); }
+    function toggleRoleplayTip() { document.getElementById("rp-tip").classList.toggle("hidden"); }
+    function startRoleplayMic() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { document.getElementById("feedback").textContent = "Mikrofon API desteklenmiyor."; return; }
+      const r = new SR();
+      r.lang = "en-GB";
+      r.onresult = e => {
+        const userEl = document.getElementById("rp-user-line");
+        userEl.textContent = `You: "${e.results[0][0].transcript}"`;
+        userEl.classList.remove("hidden");
+        state.xp += 10;
+        save();
+        updateHud();
+      };
+      r.start();
+    }
+    function renderDaily() {
+      const pool = dedupeList(ALL_ITEMS.filter(x => x.sector === "survival"));
+      const list = pool.length ? pool : dedupeList(ALL_ITEMS);
+      const d = list[new Date().getDate() % list.length] || BASE_ITEMS[0];
+      document.getElementById("daily-en").textContent = d.en;
+      document.getElementById("daily-tr").textContent = d.tr;
+      document.getElementById("daily-tr").classList.add("hidden");
+    }
+    function showDailyAnswer() { document.getElementById("daily-tr").classList.remove("hidden"); }
+    function startDailyPractice() {
+      const raw = document.getElementById("daily-en").textContent.trim();
+      const found = ALL_ITEMS.find(x => x.en === raw) || ALL_ITEMS[0];
+      session = dedupeList([found, ...ALL_ITEMS.filter(x => x.id !== found.id)]);
+      qIndex = 0;
+      setMode("mcq");
+      document.getElementById("calisma").scrollIntoView({ behavior: "smooth" });
+    }
+    function renderSearch() {
+      const q = norm(document.getElementById("search-input").value);
+      const box = document.getElementById("search-results");
+      if (!q) { box.innerHTML = ""; return; }
+      const hits = dedupeList(ALL_ITEMS.filter(x => norm(x.en).includes(q) || norm(x.tr).includes(q))).slice(0, 25);
+      box.innerHTML = hits.length
+        ? hits.map(h => `<div class="list-item"><span><strong>${h.en}</strong> — ${h.tr}</span><button type="button" onclick="quickSpeak('${h.en.replace(/'/g, "\\'")}')">🔊</button></div>`).join("")
+        : `<div class="muted" style="margin-top:6px;">Sonuç bulunamadı.</div>`;
+    }
+    function clearSearch() { document.getElementById("search-input").value = ""; renderSearch(); }
+    function exportProgress() {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
+      a.download = "okmen-pc-yedek.json";
+      a.click();
+    }
+    const exportLearningData = exportProgress;
+    function importProgress(e) {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { try { state = Object.assign(state, JSON.parse(r.result)); save(); buildSession(); } catch {} };
+      r.readAsText(f);
+    }
+    async function fetchJsonSafe(url) {
+      try { const res = await fetch(url, { cache: "no-store" }); return res.ok ? await res.json() : null; } catch { return null; }
+    }
+    async function loadExternalData() {
+      const [survivalRaw, w1000, w3000, stories, everyday300Raw] = await Promise.all([
+        fetchJsonSafe("survival.json"),
+        fetchJsonSafe("words-1000.json"),
+        fetchJsonSafe("words-3000.json"),
+        fetchJsonSafe("stories.json"),
+        fetchJsonSafe("everyday-en-tr-300.json")
+      ]);
+      const externalSurvival = Array.isArray(survivalRaw) ? survivalRaw : (survivalRaw?.items || []);
+      const everyday300Items = Array.isArray(everyday300Raw) ? everyday300Raw : (everyday300Raw?.items || []);
+      const extra = [];
+      [{ raw: w1000, sector: "words1000", prefix: "w1k" }, { raw: w3000, sector: "words3000", prefix: "w3k" }].forEach(({ raw, sector, prefix }) => {
+        const arr = Array.isArray(raw) ? raw : (raw?.items || raw?.words || []);
+        arr.forEach((row, i) => {
+          const en = row?.en || row?.word || row?.term || "";
+          const tr = row?.tr || row?.meaning || row?.translation || "";
+          if (en && tr) extra.push({ id: `${prefix}_${i}`, sector, icon: row?.icon || "📘", img: row?.img || "", en, tr, memo: sector });
+        });
+      });
+      const normalized300 = everyday300Items
+        .filter(row => row?.en && row?.tr)
+        .map((row, i) => ({ id: row.id || `e300_${i}`, sector: row.sector || "a1", icon: row.icon || "📘", img: row.img || "", en: row.en, tr: row.tr, memo: row.memo || "everyday-300" }));
+      const dedupedSurvival = dedupeList([...externalSurvival, ...SURVIVAL_ITEMS, ...normalized300.filter(x => x.sector === "survival")], true);
+      ALL_ITEMS = dedupeList([...dedupedSurvival, ...BASE_ITEMS, ...normalized300, ...extra], true);
+      const stList = Array.isArray(stories) ? stories : (stories?.stories || []);
+      const validExternalStories = stList.filter(s => Array.isArray(s.lines) && s.lines.length);
+      STORIES = validExternalStories.length ? validExternalStories : DEFAULT_STORIES.slice();
+      document.getElementById("data-status").textContent = `Aktif havuz: ${dedupedSurvival.length} sokak kalıbı, ${ALL_ITEMS.length} toplam kart`;
+      renderDaily();
+      buildSession();
+    }
+    renderDaily();
+    buildSession();
+    loadExternalData();
+  </script>
 </body>
 </html>
