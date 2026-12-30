@@ -212,7 +212,6 @@
       <input type="file" id="import-file" accept=".json" class="hidden" onchange="importProgress(event)">
     </div>
   </div>
-
   <script>
     const KEY = "okmen_pc_v11";
     const SURVIVAL_ITEMS = [
@@ -240,67 +239,70 @@
       { id: "10", sector: "words1000", icon: "🗓️", en: "appointment", tr: "randevu", memo: "1000 kelime" }
     ];
     const DEFAULT_STORIES = [
-      {
-        title: "Bölüm 1 · Sabah Kahvesi & Otobüs Sırası (UK Sokak Akışı)",
-        estMinutes: 18,
-        lines: [
-          { speaker: "Barista", en: "Morning mate, what can I get you?", tr: "Günaydın dostum, ne alırsın?", note: "UK'de 'mate' samimi günlük hitap." },
-          { speaker: "You", en: "Just a flat white to take away, cheers.", tr: "Sadece paket bir flat white, sağ ol.", note: "Kartla/temassız ödemede 'cheers' doğal." },
-          { speaker: "Barista", en: "Card's fine, tap whenever you're ready.", tr: "Kart olur, hazır olunca okutabilirsin.", note: "Tap = temassız." },
-          { speaker: "You", en: "Do I need a receipt? No worries if not.", tr: "Fişe gerek var mı? Yoksa sorun değil.", note: "Kısa ve esnek." },
-          { speaker: "Commuter", en: "Are you in the queue for the number 14?", tr: "14 numara için sırada mısınız?", note: "Sıra = queue." },
-          { speaker: "You", en: "Yeah, just waiting. Does this stop near the station?", tr: "Evet, bekliyorum. İstasyon yakınında duruyor mu?", note: "Otobüste en kritik soru." },
-          { speaker: "Commuter", en: "Spot on, right outside the main entrance.", tr: "Tam üstü, ana girişin hemen önünde.", note: "Spot on = tam isabet." },
-          { speaker: "You", en: "Bit chilly today, isn't it? Glad I brought a jacket.", tr: "Bugün biraz serin, değil mi? Ceket aldığıma sevindim.", note: "Hava muhabbeti buz kırar." },
-          { speaker: "Driver", en: "Single or return? Mind the step going up.", tr: "Tek yön mü gidiş-dönüş mü? Çıkarken basamağa dikkat.", note: "İngiliz şoförlerin klasik uyarısı." },
-          { speaker: "You", en: "Single, please. Can you give me a heads-up before my stop?", tr: "Tek yön lütfen. Durağımdan önce haber verebilir misin?", note: "Heads-up = önceden haber." }
-        ]
-      },
-      {
-        title: "Bölüm 2 · Ev Bakma, Kira & Faturalar",
-        estMinutes: 18,
-        lines: [
-          { speaker: "Agent", en: "So this is a one-bed flat, fairly quiet street.", tr: "Burası tek yatak odalı daire, oldukça sakin sokak.", note: "Flat = daire." },
-          { speaker: "You", en: "How's the damp around the windows in winter?", tr: "Kışın pencerelerin etrafında rutubet nasıl?", note: "UK evlerinde mutlaka sorulur." },
-          { speaker: "Agent", en: "Double glazing helps a lot, and the boiler's new.", tr: "Çift cam çok işe yarıyor, kombi de yeni.", note: "Boiler = kombi." },
-          { speaker: "You", en: "Does the rent include council tax or bills?", tr: "Kiraya belediye vergisi veya faturalar dahil mi?", note: "Council tax ayrı kalemdir." },
-          { speaker: "Agent", en: "Bills are separate, usually direct debit.", tr: "Faturalar ayrı, genelde otomatik ödeme.", note: "Direct debit = otomatik talimat." },
-          { speaker: "You", en: "What about the deposit? Is it protected?", tr: "Depozito ne durumda? Koruma altında mı?", note: "Kira güvencesi." },
-          { speaker: "Agent", en: "Yeah, government scheme, and we do an inventory first.", tr: "Evet, resmi sistemde; önce demirbaş listesi yapıyoruz.", note: "Inventory = giriş tutanağı." },
-          { speaker: "You", en: "When's bin collection? Recycling every other week?", tr: "Çöp toplama ne zaman? Geri dönüşüm iki haftada bir mi?", note: "Belediye takvimi." },
-          { speaker: "Agent", en: "Tuesday mornings, leave them by the gate.", tr: "Salı sabahları, kapının yanına bırakın.", note: "Kısa ve net." },
-          { speaker: "You", en: "Fair enough, I'll sleep on it and get back to you.", tr: "Mantıklı, bir düşüneyim ve sana geri döneyim.", note: "Get back to you = dönüş yaparım." }
-        ]
-      },
-      {
-        title: "Bölüm 3 · Eczane, GP Randevusu & Banka İşleri",
-        estMinutes: 17,
-        lines: [
-          { speaker: "Chemist", en: "Hi there, looking for anything in particular?", tr: "Merhaba, özellikle aradığınız bir şey var mı?", note: "Chemist = eczane." },
-          { speaker: "You", en: "I've had a sore throat for two days. Anything over the counter?", tr: "İki gündür boğazım ağrıyor. Reçetesiz bir şey var mı?", note: "Over the counter = reçetesiz." },
-          { speaker: "Chemist", en: "Try these lozenges, and keep your fluids up.", tr: "Şu pastilleri dene, bol sıvı al.", note: "Günlük tavsiye." },
-          { speaker: "You", en: "Should I book a GP appointment if it doesn't clear?", tr: "Geçmezse aile hekiminden randevu almalı mıyım?", note: "GP = aile hekimi." },
-          { speaker: "Chemist", en: "Yeah, ring the surgery in the morning for a slot.", tr: "Evet, sabah klinikte yer açılınca ara.", note: "Slot = randevu aralığı." },
-          { speaker: "Bank Clerk", en: "Do you need proof of address for the current account?", tr: "Vadesiz hesap için adres kanıtı lazım mı diye mi soruyorsun?", note: "Current account = vadesiz hesap." },
-          { speaker: "You", en: "Exactly. Can I use a bank statement or council tax letter?", tr: "Aynen. Hesap özeti veya belediye yazısı olur mu?", note: "Adres belgesi." },
-          { speaker: "Bank Clerk", en: "Either works, as long as it's under three months old.", tr: "İkisi de olur, üç aydan eski olmasın yeter.", note: "Süre şartı." },
-          { speaker: "You", en: "Got it. Where do I find my sort code?", tr: "Anladım. Şube kodumu nerede bulurum?", note: "Sort code = 6 haneli UK kodu." },
-          { speaker: "Bank Clerk", en: "Top right of the app, right next to the account number.", tr: "Uygulamanın sağ üstünde, hesap numarasının yanında.", note: "Transfer için gerekli." }
-        ]
-      }
+      { title: "Bölüm 1 · Sabah Kahvesi & Otobüs Sırası (UK Sokak Akışı)", estMinutes: 18, lines: [
+        { speaker: "Barista", en: "Morning mate, what can I get you?", tr: "Günaydın dostum, ne alırsın?", note: "UK'de 'mate' samimi günlük hitap." },
+        { speaker: "You", en: "Just a flat white to take away, cheers.", tr: "Sadece paket bir flat white, sağ ol.", note: "Kartla/temassız ödemede 'cheers' doğal." },
+        { speaker: "Barista", en: "Card's fine, tap whenever you're ready.", tr: "Kart olur, hazır olunca okutabilirsin.", note: "Tap = temassız." },
+        { speaker: "You", en: "Do I need a receipt? No worries if not.", tr: "Fişe gerek var mı? Yoksa sorun değil.", note: "Kısa ve esnek." },
+        { speaker: "Commuter", en: "Are you in the queue for the number 14?", tr: "14 numara için sırada mısınız?", note: "Sıra = queue." },
+        { speaker: "You", en: "Yeah, just waiting. Does this stop near the station?", tr: "Evet, bekliyorum. İstasyon yakınında duruyor mu?", note: "Otobüste en kritik soru." },
+        { speaker: "Commuter", en: "Spot on, right outside the main entrance.", tr: "Tam üstü, ana girişin hemen önünde.", note: "Spot on = tam isabet." },
+        { speaker: "You", en: "Bit chilly today, isn't it? Glad I brought a jacket.", tr: "Bugün biraz serin, değil mi? Ceket aldığıma sevindim.", note: "Hava muhabbeti buz kırar." },
+        { speaker: "Driver", en: "Single or return? Mind the step going up.", tr: "Tek yön mü gidiş-dönüş mü? Çıkarken basamağa dikkat.", note: "İngiliz şoförlerin klasik uyarısı." },
+        { speaker: "You", en: "Single, please. Can you give me a heads-up before my stop?", tr: "Tek yön lütfen. Durağımdan önce haber verebilir misin?", note: "Heads-up = önceden haber." }
+      ] },
+      { title: "Bölüm 2 · Ev Bakma, Kira & Faturalar", estMinutes: 18, lines: [
+        { speaker: "Agent", en: "So this is a one-bed flat, fairly quiet street.", tr: "Burası tek yatak odalı daire, oldukça sakin sokak.", note: "Flat = daire." },
+        { speaker: "You", en: "How's the damp around the windows in winter?", tr: "Kışın pencerelerin etrafında rutubet nasıl?", note: "UK evlerinde mutlaka sorulur." },
+        { speaker: "Agent", en: "Double glazing helps a lot, and the boiler's new.", tr: "Çift cam çok işe yarıyor, kombi de yeni.", note: "Boiler = kombi." },
+        { speaker: "You", en: "Does the rent include council tax or bills?", tr: "Kiraya belediye vergisi veya faturalar dahil mi?", note: "Council tax ayrı kalemdir." },
+        { speaker: "Agent", en: "Bills are separate, usually direct debit.", tr: "Faturalar ayrı, genelde otomatik ödeme.", note: "Direct debit = otomatik talimat." },
+        { speaker: "You", en: "What about the deposit? Is it protected?", tr: "Depozito ne durumda? Koruma altında mı?", note: "Kira güvencesi." },
+        { speaker: "Agent", en: "Yeah, government scheme, and we do an inventory first.", tr: "Evet, resmi sistemde; önce demirbaş listesi yapıyoruz.", note: "Inventory = giriş tutanağı." },
+        { speaker: "You", en: "When's bin collection? Recycling every other week?", tr: "Çöp toplama ne zaman? Geri dönüşüm iki haftada bir mi?", note: "Belediye takvimi." },
+        { speaker: "Agent", en: "Tuesday mornings, leave them by the gate.", tr: "Salı sabahları, kapının yanına bırakın.", note: "Kısa ve net." },
+        { speaker: "You", en: "Fair enough, I'll sleep on it and get back to you.", tr: "Mantıklı, bir düşüneyim ve sana geri döneyim.", note: "Get back to you = dönüş yaparım." }
+      ] },
+      { title: "Bölüm 3 · Eczane, GP Randevusu & Banka İşleri", estMinutes: 17, lines: [
+        { speaker: "Chemist", en: "Hi there, looking for anything in particular?", tr: "Merhaba, özellikle aradığınız bir şey var mı?", note: "Chemist = eczane." },
+        { speaker: "You", en: "I've had a sore throat for two days. Anything over the counter?", tr: "İki gündür boğazım ağrıyor. Reçetesiz bir şey var mı?", note: "Over the counter = reçetesiz." },
+        { speaker: "Chemist", en: "Try these lozenges, and keep your fluids up.", tr: "Şu pastilleri dene, bol sıvı al.", note: "Günlük tavsiye." },
+        { speaker: "You", en: "Should I book a GP appointment if it doesn't clear?", tr: "Geçmezse aile hekiminden randevu almalı mıyım?", note: "GP = aile hekimi." },
+        { speaker: "Chemist", en: "Yeah, ring the surgery in the morning for a slot.", tr: "Evet, sabah klinikte yer açılınca ara.", note: "Slot = randevu aralığı." },
+        { speaker: "Bank Clerk", en: "Do you need proof of address for the current account?", tr: "Vadesiz hesap için adres kanıtı lazım mı diye mi soruyorsun?", note: "Current account = vadesiz hesap." },
+        { speaker: "You", en: "Exactly. Can I use a bank statement or council tax letter?", tr: "Aynen. Hesap özeti veya belediye yazısı olur mu?", note: "Adres belgesi." },
+        { speaker: "Bank Clerk", en: "Either works, as long as it's under three months old.", tr: "İkisi de olur, üç aydan eski olmasın yeter.", note: "Süre şartı." },
+        { speaker: "You", en: "Got it. Where do I find my sort code?", tr: "Anladım. Şube kodumu nerede bulurum?", note: "Sort code = 6 haneli UK kodu." },
+        { speaker: "Bank Clerk", en: "Top right of the app, right next to the account number.", tr: "Uygulamanın sağ üstünde, hesap numarasının yanında.", note: "Transfer için gerekli." }
+      ] }
     ];
     const ROLEPLAYS = [
-      { title: "Eczane / Reçete", npc: "Pharmacist: Good morning. How can I help you today?", npcTr: "Eczacı: Günaydın. Bugün size nasıl yardımcı olabilirim?", options: [{ text: "Anything over the counter for a headache?", ok: true, reply: "You: Baş ağrısı için reçetesiz bir şey var mı?" }, { text: "Where is the roundabout?", ok: false, reply: "You: Döner kavşak nerede?" }, { text: "Keep the change.", ok: false, reply: "You: Üstü kalsın." }], tip: "Halk arası kısa alternatif: 'Bit of a headache, anything for it?'" },
-      { title: "Otobüs & Yön", npc: "Driver: Are you going into the city centre?", npcTr: "Şoför: Şehir merkezine mi gidiyorsunuz?", options: [{ text: "Single to town, please. Does this stop here?", ok: true, reply: "You: Merkeze tek yön lütfen. Burada duruyor mu?" }, { text: "I need a chemist.", ok: false, reply: "You: Bana eczane lazım." }, { text: "Sorted, ta.", ok: false, reply: "You: Halledildi, sağ ol." }], tip: "UK'de 'ta' kısa bir 'thanks' demektir." }
+      { title: "Eczane / Reçete", npc: "Pharmacist: Good morning. How can I help you today?", npcTr: "Eczacı: Günaydın. Bugün size nasıl yardımcı olabilirim?", options: [
+        { text: "Anything over the counter for a headache?", ok: true, reply: "You: Baş ağrısı için reçetesiz bir şey var mı?" },
+        { text: "Where is the roundabout?", ok: false, reply: "You: Döner kavşak nerede?" },
+        { text: "Keep the change.", ok: false, reply: "You: Üstü kalsın." }
+      ], tip: "Halk arası kısa alternatif: 'Bit of a headache, anything for it?'" },
+      { title: "Otobüs & Yön", npc: "Driver: Are you going into the city centre?", npcTr: "Şoför: Şehir merkezine mi gidiyorsunuz?", options: [
+        { text: "Single to town, please. Does this stop here?", ok: true, reply: "You: Merkeze tek yön lütfen. Burada duruyor mu?" },
+        { text: "I need a chemist.", ok: false, reply: "You: Bana eczane lazım." },
+        { text: "Sorted, ta.", ok: false, reply: "You: Halledildi, sağ ol." }
+      ], tip: "UK'de 'ta' kısa bir 'thanks' demektir." }
     ];
     let ALL_ITEMS = [...SURVIVAL_ITEMS, ...BASE_ITEMS];
     let STORIES = DEFAULT_STORIES.slice();
     let state = Object.assign({ xp: 0, streak: 1, wrongIds: [] }, JSON.parse(localStorage.getItem(KEY) || "null") || {});
     let deck = "survival", dir = "en-tr", mode = "mcq", session = [], qIndex = 0, storyBookIndex = 0, storyIndex = 0, rpIndex = 0;
     let answered = false, showMemo = true, builtTiles = [], storyAutoTimer = null, storyElapsedSec = 0;
-
     const save = () => localStorage.setItem(KEY, JSON.stringify(state));
     const norm = s => String(s || "").toLowerCase().replace(/[^a-z0-9\s]/g, "").trim();
+    function shuffleArray(list) {
+      const arr = list.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
     function dedupeList(list, bySector = false) {
       const seen = new Set();
       return list.filter(item => {
@@ -351,14 +353,14 @@
     function startSurvivalMode() { dir = "en-tr"; document.getElementById("dir-btn").textContent = "EN → TR"; quickDeck("survival"); setMode("mcq"); speakPrompt(0.95); }
     function startRetrySession() {
       const pool = state.wrongIds.length ? ALL_ITEMS.filter(x => state.wrongIds.includes(x.id)) : ALL_ITEMS;
-      session = dedupeList(pool).slice(0, 10);
+      session = dedupeList(pool);
       qIndex = 0;
       setMode("mcq");
     }
     function startDailyChallenge() {
       const surv = ALL_ITEMS.filter(x => x.sector === "survival");
-      const pool = dedupeList(surv.length ? surv : ALL_ITEMS).sort(() => Math.random() - 0.5);
-      session = pool.slice(0, 5);
+      const pool = shuffleArray(dedupeList(surv.length ? surv : ALL_ITEMS));
+      session = pool;
       qIndex = 0;
       setMode("mcq");
     }
@@ -377,20 +379,16 @@
       const hideChrome = m === "story" || m === "roleplay";
       document.getElementById("quiz-chrome").classList.toggle("hidden", hideChrome);
       document.getElementById("feedback").textContent = "";
-      if (m === "story") renderStory();
-      else if (m === "roleplay") renderRoleplay();
-      else renderQuestion();
+      if (m === "story") renderStory(); else if (m === "roleplay") renderRoleplay(); else renderQuestion();
     }
     function toggleMemo() { showMemo = !showMemo; document.getElementById("memo-box").classList.toggle("hidden", !showMemo); }
     function buildSession() {
       const rawPool = deck === "all" ? ALL_ITEMS : deck === "weak" ? ALL_ITEMS.filter(x => state.wrongIds.includes(x.id)) : ALL_ITEMS.filter(x => x.sector === deck);
       const uniquePool = dedupeList(rawPool.length ? rawPool : ALL_ITEMS);
       const ordered = deck === "all" ? spreadConsecutiveSectors(uniquePool) : uniquePool;
-      session = ordered.slice(0, 20);
+      session = ordered;
       qIndex = 0;
-      if (mode === "story") renderStory();
-      else if (mode === "roleplay") renderRoleplay();
-      else renderQuestion();
+      if (mode === "story") renderStory(); else if (mode === "roleplay") renderRoleplay(); else renderQuestion();
     }
     function currentItem() { return session[qIndex] || ALL_ITEMS[0]; }
     function updateHud() {
@@ -427,8 +425,8 @@
       document.getElementById("next-btn").classList.add("hidden");
       document.getElementById("repeat-deck-btn").classList.add("hidden");
       const sourcePool = dedupeList(session.length >= 4 ? session : ALL_ITEMS);
-      const distractors = sourcePool.filter(x => x.id !== item.id && norm(x.en) !== norm(item.en)).sort(() => Math.random() - 0.5).slice(0, 3);
-      const choices = [item, ...distractors].sort(() => Math.random() - 0.5);
+      const distractors = shuffleArray(sourcePool.filter(x => x.id !== item.id && norm(x.en) !== norm(item.en))).slice(0, 3);
+      const choices = shuffleArray([item, ...distractors]);
       const box = document.getElementById("mcq-options");
       box.innerHTML = "";
       choices.forEach(o => {
@@ -445,9 +443,11 @@
     function renderBuild(item) {
       builtTiles = [];
       const words = item.en.replace(/[.?!,]/g, "").split(/\s+/).filter(Boolean);
-      const slot = document.getElementById("build-slot"); slot.innerHTML = "";
-      const pool = document.getElementById("build-pool"); pool.innerHTML = "";
-      words.slice().sort(() => Math.random() - 0.5).forEach(w => {
+      const slot = document.getElementById("build-slot");
+      slot.innerHTML = "";
+      const pool = document.getElementById("build-pool");
+      pool.innerHTML = "";
+      shuffleArray(words).forEach(w => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.textContent = w;
@@ -463,7 +463,7 @@
         pool.appendChild(btn);
       });
       const cBtn = document.getElementById("build-continue-btn");
-      cBtn.textContent = qIndex + 1 < session.length ? "Devam Et ➡️" : "Desteyi Başa Sar ↩️";
+      cBtn.textContent = qIndex + 1 < session.length ? "Devam Et ➡️" : "Karıştır & Devam Et 🔁";
     }
     function clearBuiltTiles() { renderBuild(currentItem()); }
     function checkBuild() {
@@ -475,15 +475,21 @@
     function continueBuild() {
       if (qIndex + 1 < session.length) {
         qIndex++;
-        renderQuestion();
       } else {
+        session = shuffleArray(session);
         qIndex = 0;
-        answered = false;
-        renderQuestion();
       }
+      answered = false;
+      renderQuestion();
     }
-    function checkTyped() { const it = currentItem(); finish(norm(document.getElementById("type-input").value) === norm(dir === "en-tr" ? it.tr : it.en), it); }
-    function checkDictation() { const it = currentItem(); finish(norm(document.getElementById("dict-input").value) === norm(it.en), it); }
+    function checkTyped() {
+      const it = currentItem();
+      finish(norm(document.getElementById("type-input").value) === norm(dir === "en-tr" ? it.tr : it.en), it);
+    }
+    function checkDictation() {
+      const it = currentItem();
+      finish(norm(document.getElementById("dict-input").value) === norm(it.en), it);
+    }
     function speakPrompt(rate = 1) {
       const st = STORIES[storyBookIndex % STORIES.length];
       const text = mode === "story" && st ? (st.lines[storyIndex]?.en || currentItem().en) : currentItem().en;
@@ -516,10 +522,20 @@
       }
       save();
       updateHud();
-      if (qIndex + 1 < session.length) document.getElementById("next-btn").classList.remove("hidden");
-      else document.getElementById("repeat-deck-btn").classList.remove("hidden");
+      document.getElementById("next-btn").classList.remove("hidden");
+      if (qIndex + 1 >= session.length) {
+        document.getElementById("repeat-deck-btn").classList.remove("hidden");
+      }
     }
-    function nextQuestion() { if (qIndex + 1 < session.length) { qIndex++; renderQuestion(); } }
+    function nextQuestion() {
+      if (qIndex + 1 < session.length) {
+        qIndex++;
+      } else {
+        session = shuffleArray(session);
+        qIndex = 0;
+      }
+      renderQuestion();
+    }
     function resetCurrentDeckSeen() { state.wrongIds = []; save(); buildSession(); }
     function syncStorySelect() {
       const sel = document.getElementById("story-select");
@@ -527,12 +543,7 @@
       sel.innerHTML = STORIES.map((s, idx) => `<option value="${idx}">${s.title} (~${s.estMinutes || 18} dk)</option>`).join("");
       sel.value = String(storyBookIndex % STORIES.length);
     }
-    function changeStory(v) {
-      stopStoryAuto();
-      storyBookIndex = Number(v) || 0;
-      storyIndex = 0;
-      renderStory();
-    }
+    function changeStory(v) { stopStoryAuto(); storyBookIndex = Number(v) || 0; storyIndex = 0; renderStory(); }
     function formatSec(s) {
       const m = String(Math.floor(s / 60)).padStart(2, "0");
       const r = String(s % 60).padStart(2, "0");
@@ -588,7 +599,8 @@
       document.getElementById("rp-user-line").classList.add("hidden");
       document.getElementById("rp-tip").textContent = rp.tip;
       document.getElementById("rp-tip").classList.add("hidden");
-      const box = document.getElementById("rp-options"); box.innerHTML = "";
+      const box = document.getElementById("rp-options");
+      box.innerHTML = "";
       rp.options.forEach(opt => {
         const btn = document.createElement("button");
         btn.type = "button";
@@ -637,7 +649,7 @@
     function startDailyPractice() {
       const raw = document.getElementById("daily-en").textContent.trim();
       const found = ALL_ITEMS.find(x => x.en === raw) || ALL_ITEMS[0];
-      session = dedupeList([found, ...ALL_ITEMS.filter(x => x.id !== found.id)]).slice(0, 10);
+      session = dedupeList([found, ...ALL_ITEMS.filter(x => x.id !== found.id)]);
       qIndex = 0;
       setMode("mcq");
       document.getElementById("calisma").scrollIntoView({ behavior: "smooth" });
@@ -667,12 +679,7 @@
       r.readAsText(f);
     }
     async function fetchJsonSafe(url) {
-      try {
-        const res = await fetch(url, { cache: "no-store" });
-        return res.ok ? await res.json() : null;
-      } catch {
-        return null;
-      }
+      try { const res = await fetch(url, { cache: "no-store" }); return res.ok ? await res.json() : null; } catch { return null; }
     }
     async function loadExternalData() {
       const [survivalRaw, w1000, w3000, stories, everyday300Raw] = await Promise.all([
@@ -685,10 +692,7 @@
       const externalSurvival = Array.isArray(survivalRaw) ? survivalRaw : (survivalRaw?.items || []);
       const everyday300Items = Array.isArray(everyday300Raw) ? everyday300Raw : (everyday300Raw?.items || []);
       const extra = [];
-      [
-        { raw: w1000, sector: "words1000", prefix: "w1k" },
-        { raw: w3000, sector: "words3000", prefix: "w3k" }
-      ].forEach(({ raw, sector, prefix }) => {
+      [{ raw: w1000, sector: "words1000", prefix: "w1k" }, { raw: w3000, sector: "words3000", prefix: "w3k" }].forEach(({ raw, sector, prefix }) => {
         const arr = Array.isArray(raw) ? raw : (raw?.items || raw?.words || []);
         arr.forEach((row, i) => {
           const en = row?.en || row?.word || row?.term || "";
@@ -698,15 +702,7 @@
       });
       const normalized300 = everyday300Items
         .filter(row => row?.en && row?.tr)
-        .map((row, i) => ({
-          id: row.id || `e300_${i}`,
-          sector: row.sector || "a1",
-          icon: row.icon || "📘",
-          img: row.img || "",
-          en: row.en,
-          tr: row.tr,
-          memo: row.memo || "everyday-300"
-        }));
+        .map((row, i) => ({ id: row.id || `e300_${i}`, sector: row.sector || "a1", icon: row.icon || "📘", img: row.img || "", en: row.en, tr: row.tr, memo: row.memo || "everyday-300" }));
       const dedupedSurvival = dedupeList([...externalSurvival, ...SURVIVAL_ITEMS, ...normalized300.filter(x => x.sector === "survival")], true);
       ALL_ITEMS = dedupeList([...dedupedSurvival, ...BASE_ITEMS, ...normalized300, ...extra], true);
       const stList = Array.isArray(stories) ? stories : (stories?.stories || []);
