@@ -128,6 +128,13 @@
           </div>
         </div>
         <div id="view-build" class="hidden">
+          <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span class="muted" id="build-voice-hint">🎧 Sesli soruluyor — duyduğun cümleyi kelimelerden birleştir (yazılı ipucu kapalı).</span>
+            <div class="row">
+              <button type="button" onclick="speakPrompt(0.95)">🔊 Tekrar Dinle</button>
+              <button type="button" onclick="speakPrompt(0.72)">🐢 Yavaş Dinle</button>
+            </div>
+          </div>
           <div id="build-slot" class="row" style="min-height:44px;border:1px dashed #475569;padding:8px;border-radius:10px;"></div>
           <div id="build-pool" class="row" style="margin-top:8px;"></div>
           <div class="row" style="margin-top:8px;">
@@ -418,9 +425,10 @@
       renderVisual(item);
       document.getElementById("q-counter").textContent = `Oturum ${qIndex + 1} / ${session.length}`;
       document.getElementById("sector-badge").textContent = item.sector.toUpperCase();
-      document.getElementById("prompt-word").textContent = dir === "en-tr" ? item.en : item.tr;
-      document.getElementById("hint-sub").textContent = mode === "speak" ? (dir === "en-tr" ? item.tr : item.en) : "";
-      document.getElementById("memo-box").textContent = "💡 " + (item.memo || "");
+      const isBuildVoiceOnly = mode === "build";
+      document.getElementById("prompt-word").textContent = isBuildVoiceOnly ? "🎧 Sesli soru (yazılı gösterilmiyor)" : (dir === "en-tr" ? item.en : item.tr);
+      document.getElementById("hint-sub").textContent = mode === "speak" ? (dir === "en-tr" ? item.tr : item.en) : (isBuildVoiceOnly ? "Dinle ve kelimeleri sıraya diz" : "");
+      document.getElementById("memo-box").textContent = isBuildVoiceOnly ? "💡 Yazılı ipucu kapalı — sadece sese odaklan." : ("💡 " + (item.memo || ""));
       document.getElementById("feedback").textContent = "";
       document.getElementById("next-btn").classList.add("hidden");
       document.getElementById("repeat-deck-btn").classList.add("hidden");
@@ -439,6 +447,9 @@
         box.appendChild(b);
       });
       renderBuild(item);
+      if (isBuildVoiceOnly) {
+        setTimeout(() => quickSpeak(item.en, 0.92), 180);
+      }
     }
     function renderBuild(item) {
       builtTiles = [];
@@ -518,7 +529,7 @@
       } else {
         state.xp += 3;
         if (!state.wrongIds.includes(item.id)) state.wrongIds.push(item.id);
-        document.getElementById("feedback").textContent = `Doğru: ${dir === "en-tr" ? item.tr : item.en}`;
+        document.getElementById("feedback").textContent = `Doğru: ${item.en} (${item.tr})`;
       }
       save();
       updateHud();
