@@ -33,9 +33,13 @@
     .bubble { padding: 10px 12px; border-radius: 12px; background: #0f172a; border: 1px solid #334155; margin-bottom: 8px; }
     .bubble.npc { border-left: 4px solid #38bdf8; }
     .bubble.user { border-left: 4px solid #facc15; }
+    .story-card { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 12px; }
+    .story-line-en { font-size: 19px; font-weight: 700; line-height: 1.45; margin-top: 6px; }
+    .story-line-tr { color: #cbd5e1; margin-top: 6px; }
+    .story-note { color: #facc15; font-size: 13px; margin-top: 8px; }
     body.light-mode { background: #eef4f8; color: #0f172a; }
     body.light-mode .topbar, body.light-mode .card, body.light-mode .panel { background: #fff; border-color: #cbd5e1; }
-    body.light-mode .pill, body.light-mode .list-item, body.light-mode .progress-wrap, body.light-mode .visual-icon, body.light-mode .bubble { background: #f1f5f9; border-color: #cbd5e1; }
+    body.light-mode .pill, body.light-mode .list-item, body.light-mode .progress-wrap, body.light-mode .visual-icon, body.light-mode .bubble, body.light-mode .story-card { background: #f1f5f9; border-color: #cbd5e1; }
     body.light-mode select, body.light-mode button, body.light-mode input { background: #f8fafc; color: #0f172a; border-color: #cbd5e1; }
   </style>
 </head>
@@ -129,12 +133,18 @@
           <div class="row" style="margin-top:8px;">
             <button type="button" onclick="checkBuild()">Kontrol Et</button>
             <button type="button" onclick="clearBuiltTiles()">Temizle</button>
+            <button type="button" id="build-continue-btn" onclick="continueBuild()">Devam Et ➡️</button>
           </div>
         </div>
         <div id="view-story" class="hidden">
+          <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <select id="story-select" onchange="changeStory(this.value)"></select>
+            <span class="pill" id="story-timer">⏱️ ~18 dk seans · 00:00</span>
+          </div>
           <div id="story-line-box"></div>
-          <div class="row" style="margin-top:8px;">
-            <button type="button" onclick="speakPrompt(1)">🔊 Satırı Oku</button>
+          <div class="row" style="margin-top:10px;">
+            <button type="button" onclick="speakPrompt(0.95)">🔊 Satırı Oku</button>
+            <button type="button" id="story-auto-btn" onclick="toggleStoryAuto()">▶️ Akıcı Dinle (Tekrarlı)</button>
             <button type="button" onclick="stepStory(-1)">⏮️ Önceki</button>
             <button type="button" onclick="stepStory(1)">⏭️ Sonraki</button>
           </div>
@@ -229,15 +239,65 @@
       { id: "9", sector: "finance", icon: "🏦", en: "direct debit", tr: "otomatik ödeme", memo: "Fatura talimatı" },
       { id: "10", sector: "words1000", icon: "🗓️", en: "appointment", tr: "randevu", memo: "1000 kelime" }
     ];
+    const DEFAULT_STORIES = [
+      {
+        title: "Bölüm 1 · Sabah Kahvesi & Otobüs Sırası (UK Sokak Akışı)",
+        estMinutes: 18,
+        lines: [
+          { speaker: "Barista", en: "Morning mate, what can I get you?", tr: "Günaydın dostum, ne alırsın?", note: "UK'de 'mate' samimi günlük hitap." },
+          { speaker: "You", en: "Just a flat white to take away, cheers.", tr: "Sadece paket bir flat white, sağ ol.", note: "Kartla/temassız ödemede 'cheers' doğal." },
+          { speaker: "Barista", en: "Card's fine, tap whenever you're ready.", tr: "Kart olur, hazır olunca okutabilirsin.", note: "Tap = temassız." },
+          { speaker: "You", en: "Do I need a receipt? No worries if not.", tr: "Fişe gerek var mı? Yoksa sorun değil.", note: "Kısa ve esnek." },
+          { speaker: "Commuter", en: "Are you in the queue for the number 14?", tr: "14 numara için sırada mısınız?", note: "Sıra = queue." },
+          { speaker: "You", en: "Yeah, just waiting. Does this stop near the station?", tr: "Evet, bekliyorum. İstasyon yakınında duruyor mu?", note: "Otobüste en kritik soru." },
+          { speaker: "Commuter", en: "Spot on, right outside the main entrance.", tr: "Tam üstü, ana girişin hemen önünde.", note: "Spot on = tam isabet." },
+          { speaker: "You", en: "Bit chilly today, isn't it? Glad I brought a jacket.", tr: "Bugün biraz serin, değil mi? Ceket aldığıma sevindim.", note: "Hava muhabbeti buz kırar." },
+          { speaker: "Driver", en: "Single or return? Mind the step going up.", tr: "Tek yön mü gidiş-dönüş mü? Çıkarken basamağa dikkat.", note: "İngiliz şoförlerin klasik uyarısı." },
+          { speaker: "You", en: "Single, please. Can you give me a heads-up before my stop?", tr: "Tek yön lütfen. Durağımdan önce haber verebilir misin?", note: "Heads-up = önceden haber." }
+        ]
+      },
+      {
+        title: "Bölüm 2 · Ev Bakma, Kira & Faturalar",
+        estMinutes: 18,
+        lines: [
+          { speaker: "Agent", en: "So this is a one-bed flat, fairly quiet street.", tr: "Burası tek yatak odalı daire, oldukça sakin sokak.", note: "Flat = daire." },
+          { speaker: "You", en: "How's the damp around the windows in winter?", tr: "Kışın pencerelerin etrafında rutubet nasıl?", note: "UK evlerinde mutlaka sorulur." },
+          { speaker: "Agent", en: "Double glazing helps a lot, and the boiler's new.", tr: "Çift cam çok işe yarıyor, kombi de yeni.", note: "Boiler = kombi." },
+          { speaker: "You", en: "Does the rent include council tax or bills?", tr: "Kiraya belediye vergisi veya faturalar dahil mi?", note: "Council tax ayrı kalemdir." },
+          { speaker: "Agent", en: "Bills are separate, usually direct debit.", tr: "Faturalar ayrı, genelde otomatik ödeme.", note: "Direct debit = otomatik talimat." },
+          { speaker: "You", en: "What about the deposit? Is it protected?", tr: "Depozito ne durumda? Koruma altında mı?", note: "Kira güvencesi." },
+          { speaker: "Agent", en: "Yeah, government scheme, and we do an inventory first.", tr: "Evet, resmi sistemde; önce demirbaş listesi yapıyoruz.", note: "Inventory = giriş tutanağı." },
+          { speaker: "You", en: "When's bin collection? Recycling every other week?", tr: "Çöp toplama ne zaman? Geri dönüşüm iki haftada bir mi?", note: "Belediye takvimi." },
+          { speaker: "Agent", en: "Tuesday mornings, leave them by the gate.", tr: "Salı sabahları, kapının yanına bırakın.", note: "Kısa ve net." },
+          { speaker: "You", en: "Fair enough, I'll sleep on it and get back to you.", tr: "Mantıklı, bir düşüneyim ve sana geri döneyim.", note: "Get back to you = dönüş yaparım." }
+        ]
+      },
+      {
+        title: "Bölüm 3 · Eczane, GP Randevusu & Banka İşleri",
+        estMinutes: 17,
+        lines: [
+          { speaker: "Chemist", en: "Hi there, looking for anything in particular?", tr: "Merhaba, özellikle aradığınız bir şey var mı?", note: "Chemist = eczane." },
+          { speaker: "You", en: "I've had a sore throat for two days. Anything over the counter?", tr: "İki gündür boğazım ağrıyor. Reçetesiz bir şey var mı?", note: "Over the counter = reçetesiz." },
+          { speaker: "Chemist", en: "Try these lozenges, and keep your fluids up.", tr: "Şu pastilleri dene, bol sıvı al.", note: "Günlük tavsiye." },
+          { speaker: "You", en: "Should I book a GP appointment if it doesn't clear?", tr: "Geçmezse aile hekiminden randevu almalı mıyım?", note: "GP = aile hekimi." },
+          { speaker: "Chemist", en: "Yeah, ring the surgery in the morning for a slot.", tr: "Evet, sabah klinikte yer açılınca ara.", note: "Slot = randevu aralığı." },
+          { speaker: "Bank Clerk", en: "Do you need proof of address for the current account?", tr: "Vadesiz hesap için adres kanıtı lazım mı diye mi soruyorsun?", note: "Current account = vadesiz hesap." },
+          { speaker: "You", en: "Exactly. Can I use a bank statement or council tax letter?", tr: "Aynen. Hesap özeti veya belediye yazısı olur mu?", note: "Adres belgesi." },
+          { speaker: "Bank Clerk", en: "Either works, as long as it's under three months old.", tr: "İkisi de olur, üç aydan eski olmasın yeter.", note: "Süre şartı." },
+          { speaker: "You", en: "Got it. Where do I find my sort code?", tr: "Anladım. Şube kodumu nerede bulurum?", note: "Sort code = 6 haneli UK kodu." },
+          { speaker: "Bank Clerk", en: "Top right of the app, right next to the account number.", tr: "Uygulamanın sağ üstünde, hesap numarasının yanında.", note: "Transfer için gerekli." }
+        ]
+      }
+    ];
     const ROLEPLAYS = [
       { title: "Eczane / Reçete", npc: "Pharmacist: Good morning. How can I help you today?", npcTr: "Eczacı: Günaydın. Bugün size nasıl yardımcı olabilirim?", options: [{ text: "Anything over the counter for a headache?", ok: true, reply: "You: Baş ağrısı için reçetesiz bir şey var mı?" }, { text: "Where is the roundabout?", ok: false, reply: "You: Döner kavşak nerede?" }, { text: "Keep the change.", ok: false, reply: "You: Üstü kalsın." }], tip: "Halk arası kısa alternatif: 'Bit of a headache, anything for it?'" },
       { title: "Otobüs & Yön", npc: "Driver: Are you going into the city centre?", npcTr: "Şoför: Şehir merkezine mi gidiyorsunuz?", options: [{ text: "Single to town, please. Does this stop here?", ok: true, reply: "You: Merkeze tek yön lütfen. Burada duruyor mu?" }, { text: "I need a chemist.", ok: false, reply: "You: Bana eczane lazım." }, { text: "Sorted, ta.", ok: false, reply: "You: Halledildi, sağ ol." }], tip: "UK'de 'ta' kısa bir 'thanks' demektir." }
     ];
     let ALL_ITEMS = [...SURVIVAL_ITEMS, ...BASE_ITEMS];
-    let STORIES = [];
+    let STORIES = DEFAULT_STORIES.slice();
     let state = Object.assign({ xp: 0, streak: 1, wrongIds: [] }, JSON.parse(localStorage.getItem(KEY) || "null") || {});
-    let deck = "survival", dir = "en-tr", mode = "mcq", session = [], qIndex = 0, storyIndex = 0, rpIndex = 0;
-    let answered = false, showMemo = true, builtTiles = [];
+    let deck = "survival", dir = "en-tr", mode = "mcq", session = [], qIndex = 0, storyBookIndex = 0, storyIndex = 0, rpIndex = 0;
+    let answered = false, showMemo = true, builtTiles = [], storyAutoTimer = null, storyElapsedSec = 0;
 
     const save = () => localStorage.setItem(KEY, JSON.stringify(state));
     const norm = s => String(s || "").toLowerCase().replace(/[^a-z0-9\s]/g, "").trim();
@@ -302,7 +362,13 @@
       qIndex = 0;
       setMode("mcq");
     }
+    function stopStoryAuto() {
+      if (storyAutoTimer) { clearInterval(storyAutoTimer); storyAutoTimer = null; }
+      const btn = document.getElementById("story-auto-btn");
+      if (btn) btn.textContent = "▶️ Akıcı Dinle (Tekrarlı)";
+    }
     function setMode(m) {
+      stopStoryAuto();
       mode = m;
       ["mcq","type","speak","dict","build","story","roleplay"].forEach(k => {
         document.getElementById("mode-" + k).classList.toggle("active", k === m);
@@ -396,13 +462,31 @@
         };
         pool.appendChild(btn);
       });
+      const cBtn = document.getElementById("build-continue-btn");
+      cBtn.textContent = qIndex + 1 < session.length ? "Devam Et ➡️" : "Desteyi Başa Sar ↩️";
     }
     function clearBuiltTiles() { renderBuild(currentItem()); }
-    function checkBuild() { const it = currentItem(); finish(norm(builtTiles.map(x => x.w).join(" ")) === norm(it.en), it); }
+    function checkBuild() {
+      const it = currentItem();
+      const ok = norm(builtTiles.map(x => x.w).join(" ")) === norm(it.en);
+      finish(ok, it);
+      document.getElementById("next-btn").classList.remove("hidden");
+    }
+    function continueBuild() {
+      if (qIndex + 1 < session.length) {
+        qIndex++;
+        renderQuestion();
+      } else {
+        qIndex = 0;
+        answered = false;
+        renderQuestion();
+      }
+    }
     function checkTyped() { const it = currentItem(); finish(norm(document.getElementById("type-input").value) === norm(dir === "en-tr" ? it.tr : it.en), it); }
     function checkDictation() { const it = currentItem(); finish(norm(document.getElementById("dict-input").value) === norm(it.en), it); }
     function speakPrompt(rate = 1) {
-      const text = mode === "story" && STORIES.length ? (STORIES[0].lines[storyIndex]?.en || currentItem().en) : currentItem().en;
+      const st = STORIES[storyBookIndex % STORIES.length];
+      const text = mode === "story" && st ? (st.lines[storyIndex]?.en || currentItem().en) : currentItem().en;
       quickSpeak(text, rate);
     }
     function startMic() {
@@ -437,21 +521,65 @@
     }
     function nextQuestion() { if (qIndex + 1 < session.length) { qIndex++; renderQuestion(); } }
     function resetCurrentDeckSeen() { state.wrongIds = []; save(); buildSession(); }
+    function syncStorySelect() {
+      const sel = document.getElementById("story-select");
+      if (!sel || !STORIES.length) return;
+      sel.innerHTML = STORIES.map((s, idx) => `<option value="${idx}">${s.title} (~${s.estMinutes || 18} dk)</option>`).join("");
+      sel.value = String(storyBookIndex % STORIES.length);
+    }
+    function changeStory(v) {
+      stopStoryAuto();
+      storyBookIndex = Number(v) || 0;
+      storyIndex = 0;
+      renderStory();
+    }
+    function formatSec(s) {
+      const m = String(Math.floor(s / 60)).padStart(2, "0");
+      const r = String(s % 60).padStart(2, "0");
+      return `${m}:${r}`;
+    }
     function renderStory() {
-      if (STORIES.length) {
-        const st = STORIES[0];
+      syncStorySelect();
+      const st = STORIES[storyBookIndex % STORIES.length];
+      if (st && Array.isArray(st.lines) && st.lines.length) {
         storyIndex = Math.max(0, Math.min(st.lines.length - 1, storyIndex));
         const line = st.lines[storyIndex];
-        document.getElementById("story-line-box").innerHTML = `<div class="muted">${st.title} (${storyIndex + 1}/${st.lines.length})</div><strong>${line.speaker}: ${line.en}</strong><div class="muted">${line.tr}</div>`;
+        document.getElementById("story-timer").textContent = `⏱️ ~${st.estMinutes || 18} dk seans · ${formatSec(storyElapsedSec)}`;
+        document.getElementById("story-line-box").innerHTML = `
+          <div class="story-card">
+            <div class="muted">${st.title} · Satır ${storyIndex + 1}/${st.lines.length}</div>
+            <div class="story-line-en">${line.speaker}: ${line.en}</div>
+            <div class="story-line-tr">${line.tr}</div>
+            ${line.note ? `<div class="story-note">💡 ${line.note}</div>` : ""}
+          </div>`;
         return;
       }
       const it = currentItem();
       document.getElementById("story-line-box").innerHTML = `<strong>${it.en}</strong><div class="muted">${it.tr}</div>`;
     }
     function stepStory(d) {
-      if (STORIES.length) storyIndex = Math.max(0, Math.min(STORIES[0].lines.length - 1, storyIndex + d));
+      const st = STORIES[storyBookIndex % STORIES.length];
+      if (st && st.lines?.length) storyIndex = (storyIndex + d + st.lines.length) % st.lines.length;
       else qIndex = Math.max(0, Math.min(session.length - 1, qIndex + d));
       renderStory();
+    }
+    function toggleStoryAuto() {
+      if (storyAutoTimer) { stopStoryAuto(); return; }
+      const btn = document.getElementById("story-auto-btn");
+      btn.textContent = "⏸️ Durdur";
+      let pass = 0;
+      const playCurrent = () => {
+        const st = STORIES[storyBookIndex % STORIES.length];
+        const line = st?.lines?.[storyIndex];
+        if (!line) return;
+        storyElapsedSec += 6;
+        renderStory();
+        quickSpeak(line.en, pass % 2 === 0 ? 0.85 : 1.05);
+        pass++;
+        if (pass % 2 === 0) stepStory(1);
+      };
+      playCurrent();
+      storyAutoTimer = setInterval(playCurrent, 6500);
     }
     function renderRoleplay() {
       const rp = ROLEPLAYS[rpIndex % ROLEPLAYS.length];
@@ -582,7 +710,8 @@
       const dedupedSurvival = dedupeList([...externalSurvival, ...SURVIVAL_ITEMS, ...normalized300.filter(x => x.sector === "survival")], true);
       ALL_ITEMS = dedupeList([...dedupedSurvival, ...BASE_ITEMS, ...normalized300, ...extra], true);
       const stList = Array.isArray(stories) ? stories : (stories?.stories || []);
-      STORIES = stList.filter(s => Array.isArray(s.lines) && s.lines.length);
+      const validExternalStories = stList.filter(s => Array.isArray(s.lines) && s.lines.length);
+      STORIES = validExternalStories.length ? validExternalStories : DEFAULT_STORIES.slice();
       document.getElementById("data-status").textContent = `Aktif havuz: ${dedupedSurvival.length} sokak kalıbı, ${ALL_ITEMS.length} toplam kart`;
       renderDaily();
       buildSession();
