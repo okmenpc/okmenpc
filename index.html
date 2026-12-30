@@ -95,6 +95,24 @@ body.light{color-scheme:light;--bg:#f5f7fa;--side:#fff;--panel:#fff;--panel2:#f0
 <nav class="bottom-nav" aria-label="Mobil menü"><button data-page="learn" aria-current="page"><span>▣</span>Öğren</button><button data-page="dictionary"><span>⌕</span>Sözlük</button><button data-page="progress"><span>▥</span>İlerleme</button><button data-page="settings"><span>⚙</span>Ayarlar</button></nav>
 <div id="toast" class="toast" role="status" hidden></div>
 <script>
+    window.addEventListener('error', function (event) {
+      try {
+        const toastEl = document.getElementById('toast');
+        if (toastEl) {
+          toastEl.textContent = 'Beklenmeyen bir hata oluştu. Sayfayı yenileyebilirsin; ilerleme kaydı korunmaya çalışılır.';
+          toastEl.hidden = false;
+        }
+      } catch (_) {}
+    });
+    window.addEventListener('unhandledrejection', function () {
+      try {
+        const toastEl = document.getElementById('toast');
+        if (toastEl) {
+          toastEl.textContent = 'Bir işlem tamamlanamadı. Lütfen tekrar dene.';
+          toastEl.hidden = false;
+        }
+      } catch (_) {}
+    });
     const KEY = "okmen_pc_v11";
     const SURVIVAL_ITEMS = [
       { id: "s1", sector: "survival", icon: "⏱️", en: "Give me a sec.", tr: "Bir saniye.", memo: "Süre kazanma" },
@@ -243,9 +261,9 @@ function favBtn(it){return '<button class="icon-btn quiet '+(state.favorites.inc
 function updateDecks(){const s=$('deck');s.innerHTML=Object.entries(categories).map(([k,[ico,label]])=>'<option value="'+k+'">'+ico+' '+label+' ('+eligiblePool(k).length+')</option>').join('');s.value=deck;$('quicklist').innerHTML=[...LEVELS,'survival','phrases','traffic','housing','health','finance'].map(k=>'<button data-quick="'+k+'">'+categories[k][0]+' '+categories[k][1]+' <span>'+eligiblePool(k).length+'</span></button>').join('');refreshContentUI()}
 function setTheme(){document.body.classList.toggle('light',state.settings.theme==='light');$('theme').textContent=state.settings.theme==='light'?'☾':'☀';$('theme').setAttribute('aria-label',state.settings.theme==='light'?'Koyu temaya geç':'Açık temaya geç');document.querySelector('meta[name=theme-color]').content=state.settings.theme==='light'?'#f5f7fa':'#101826'}
 function toggleTheme(){state.settings.theme=state.settings.theme==='dark'?'light':'dark';save();setTheme()}
-function speech(text,rate=1,onDone=null){if(!text)return;if(!('speechSynthesis'in window)){toast('Tarayıcı sesli okumayı desteklemiyor.');if(onDone)onDone();return}window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=rate;const vs=speechSynthesis.getVoices(),v=vs.find(v=>v.voiceURI===state.settings.voice)||vs.find(v=>v.lang.toLowerCase()==='en-gb');if(v)u.voice=v;if(onDone){u.onend=onDone;u.onerror=e=>{if(e.error!=='canceled'&&e.error!=='interrupted')onDone()}}speechSynthesis.speak(u)}
+function speech(text,rate=1,onDone=null){if(!text)return;if(!('speechSynthesis'in window)){toast('Tarayıcı sesli okumayı desteklemiyor.');if(onDone)onDone();return}window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=rate;const vs=speechSynthesis.getVoices(),v=vs.find(v=>v&&v.voiceURI===state.settings.voice)||vs.find(v=>typeof v?.lang==='string'&&v.lang.toLowerCase()==='en-gb');if(v)u.voice=v;if(onDone){u.onend=onDone;u.onerror=e=>{if(e.error!=='canceled'&&e.error!=='interrupted')onDone()}}speechSynthesis.speak(u)}
 function stopSound(){clearTimeout(autoAudioTimer);if('speechSynthesis'in window)speechSynthesis.cancel();if(recognition){try{recognition.abort()}catch{}recognition=null}}
-function voiceChoices(){if(!('speechSynthesis'in window))return;const sel=$('voice-setting');sel.innerHTML='<option value="">British English (otomatik)</option>'+speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith('en')).map(v=>'<option value="'+esc(v.voiceURI)+'">'+esc(v.name)+' ('+esc(v.lang)+')</option>').join('');sel.value=state.settings.voice;if(!sel.value)sel.value=''}
+function voiceChoices(){if(!('speechSynthesis'in window))return;const sel=$('voice-setting');sel.innerHTML='<option value="">British English (otomatik)</option>'+speechSynthesis.getVoices().filter(v=>typeof v?.lang==='string'&&v.lang.toLowerCase().startsWith('en')).map(v=>'<option value="'+esc(v.voiceURI)+'">'+esc(v.name)+' ('+esc(v.lang)+')</option>').join('');sel.value=state.settings.voice;if(!sel.value)sel.value=''}
 function navigate(p,scroll=true){if(!['learn','dictionary','progress','settings'].includes(p))return;if(page==='learn'&&p!=='learn'){stopStory();stopSound()}page=p;for(const name of ['learn','dictionary','progress','settings'])$('page-'+name).hidden=name!==p;document.querySelectorAll('[data-page]').forEach(b=>b.dataset.page===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('page-title').textContent={learn:'İngilizce çalış',dictionary:'Sözlük',progress:'İlerlemen',settings:'Ayarlar'}[p];if(p==='dictionary')renderDictionary();if(p==='progress')renderProgress();if(p==='settings')renderSettings();if(scroll)window.scrollTo({top:0,behavior:'instant'})}
 function setMode(m){if(!modes[m]||m===mode)return;stopStory();stopSound();const previous=mode;mode=m;renderModes();updateDecks();if(m==='story'){renderStory()}else if(m==='roleplay'){rpAnswered=false;renderRoleplay()}else if(m==='build'||previous==='build'||previous==='story'||previous==='roleplay'){startSession(deck)}else{if(answered){advance(false)}renderExercise()}}
 function renderModes(){$('modes').innerHTML=Object.entries(modes).map(([k,[ico,label]])=>'<button class="mode '+(mode===k?'active':'')+'" data-mode="'+k+'" aria-pressed="'+(mode===k)+'"><span>'+ico+'</span>'+label+'</button>').join('')}
