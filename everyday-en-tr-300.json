@@ -1,0 +1,2423 @@
+{
+  "meta": {
+    "name": "Everyday English-Turkish Core Pool (Balanced)",
+    "version": "1.0.0",
+    "total_items": 300,
+    "per_sector": 30,
+    "sectors": [
+      "survival",
+      "a1",
+      "a2",
+      "phrases",
+      "words1000",
+      "words3000",
+      "traffic",
+      "housing",
+      "health",
+      "finance"
+    ],
+    "locale_note": "UK daily life context included"
+  },
+  "items": [
+    {
+      "id": "survival_01",
+      "sector": "survival",
+      "icon": "🆘",
+      "en": "Help!",
+      "tr": "İmdat! / Yardım edin!",
+      "memo": "Acil durum"
+    },
+    {
+      "id": "survival_02",
+      "sector": "survival",
+      "icon": "🚑",
+      "en": "Call an ambulance.",
+      "tr": "Ambulans çağırın.",
+      "memo": "Acil sağlık"
+    },
+    {
+      "id": "survival_03",
+      "sector": "survival",
+      "icon": "🚓",
+      "en": "Call the police.",
+      "tr": "Polisi arayın.",
+      "memo": "Acil güvenlik"
+    },
+    {
+      "id": "survival_04",
+      "sector": "survival",
+      "icon": "🔥",
+      "en": "Fire exit",
+      "tr": "Yangın çıkışı",
+      "memo": "Tahliye"
+    },
+    {
+      "id": "survival_05",
+      "sector": "survival",
+      "icon": "🏥",
+      "en": "Where is the hospital?",
+      "tr": "Hastane nerede?",
+      "memo": "Acil yön"
+    },
+    {
+      "id": "survival_06",
+      "sector": "survival",
+      "icon": "lost",
+      "en": "I am lost.",
+      "tr": "Kayboldum.",
+      "memo": "Yön bulma"
+    },
+    {
+      "id": "survival_07",
+      "sector": "survival",
+      "icon": "phone",
+      "en": "Can I use your phone?",
+      "tr": "Telefonunuzu kullanabilir miyim?",
+      "memo": "İletişim"
+    },
+    {
+      "id": "survival_08",
+      "sector": "survival",
+      "icon": "battery",
+      "en": "My phone battery is dead.",
+      "tr": "Telefonumun şarjı bitti.",
+      "memo": "Acil iletişim"
+    },
+    {
+      "id": "survival_09",
+      "sector": "survival",
+      "icon": "charge",
+      "en": "Where can I charge my phone?",
+      "tr": "Telefonumu nerede şarj edebilirim?",
+      "memo": "Günlük acil"
+    },
+    {
+      "id": "survival_10",
+      "sector": "survival",
+      "icon": "allergies",
+      "en": "I have a severe allergy.",
+      "tr": "Ağır alerjim var.",
+      "memo": "Sağlık uyarısı"
+    },
+    {
+      "id": "survival_11",
+      "sector": "survival",
+      "icon": "english",
+      "en": "Do you speak English?",
+      "tr": "İngilizce konuşuyor musunuz?",
+      "memo": "İletişim"
+    },
+    {
+      "id": "survival_12",
+      "sector": "survival",
+      "icon": "turkish",
+      "en": "I speak Turkish.",
+      "tr": "Türkçe konuşuyorum.",
+      "memo": "Dil"
+    },
+    {
+      "id": "survival_13",
+      "sector": "survival",
+      "icon": "slowly",
+      "en": "Please speak slowly.",
+      "tr": "Lütfen yavaş konuşun.",
+      "memo": "Anlama"
+    },
+    {
+      "id": "survival_14",
+      "sector": "survival",
+      "icon": "translate",
+      "en": "Can you translate this?",
+      "tr": "Bunu çevirebilir misiniz?",
+      "memo": "İletişim"
+    },
+    {
+      "id": "survival_15",
+      "sector": "survival",
+      "icon": "wallet",
+      "en": "I lost my wallet.",
+      "tr": "Cüzdanımı kaybettim.",
+      "memo": "Kayıp eşya"
+    },
+    {
+      "id": "survival_16",
+      "sector": "survival",
+      "icon": "passport",
+      "en": "Where is the embassy?",
+      "tr": "Konsolosluk nerede?",
+      "memo": "Resmi yardım"
+    },
+    {
+      "id": "survival_17",
+      "sector": "survival",
+      "icon": "safe",
+      "en": "Is it safe here?",
+      "tr": "Burası güvenli mi?",
+      "memo": "Güvenlik"
+    },
+    {
+      "id": "survival_18",
+      "sector": "survival",
+      "icon": "danger",
+      "en": "Stay back, it's dangerous.",
+      "tr": "Geri durun, tehlikeli.",
+      "memo": "Uyarı"
+    },
+    {
+      "id": "survival_19",
+      "sector": "survival",
+      "icon": "water",
+      "en": "I need drinking water.",
+      "tr": "İçme suyuna ihtiyacım var.",
+      "memo": "Temel ihtiyaç"
+    },
+    {
+      "id": "survival_20",
+      "sector": "survival",
+      "icon": "shelter",
+      "en": "Where is shelter?",
+      "tr": "Sığınak / kapalı alan nerede?",
+      "memo": "Acil"
+    },
+    {
+      "id": "survival_21",
+      "sector": "survival",
+      "icon": "exit",
+      "en": "Nearest exit",
+      "tr": "En yakın çıkış",
+      "memo": "Tabela"
+    },
+    {
+      "id": "survival_22",
+      "sector": "survival",
+      "icon": "number",
+      "en": "What is the emergency number?",
+      "tr": "Acil numara kaç?",
+      "memo": "UK: 999 / 112"
+    },
+    {
+      "id": "survival_23",
+      "sector": "survival",
+      "icon": "doctor",
+      "en": "I need a doctor now.",
+      "tr": "Hemen bir doktora ihtiyacım var.",
+      "memo": "Sağlık"
+    },
+    {
+      "id": "survival_24",
+      "sector": "survival",
+      "icon": "hurt",
+      "en": "I am hurt.",
+      "tr": "Yaralandım.",
+      "memo": "Acil"
+    },
+    {
+      "id": "survival_25",
+      "sector": "survival",
+      "icon": "stop",
+      "en": "Please stop.",
+      "tr": "Lütfen durun.",
+      "memo": "Sınır koyma"
+    },
+    {
+      "id": "survival_26",
+      "sector": "survival",
+      "icon": "wait",
+      "en": "Wait a second.",
+      "tr": "Bir saniye bekleyin.",
+      "memo": "Zaman"
+    },
+    {
+      "id": "survival_27",
+      "sector": "survival",
+      "icon": "understand",
+      "en": "I don't understand.",
+      "tr": "Anlamıyorum.",
+      "memo": "İletişim"
+    },
+    {
+      "id": "survival_28",
+      "sector": "survival",
+      "icon": "repeat",
+      "en": "Say that again.",
+      "tr": "Bunu tekrar söyleyin.",
+      "memo": "Anlama"
+    },
+    {
+      "id": "survival_29",
+      "sector": "survival",
+      "icon": "address",
+      "en": "I don't know this address.",
+      "tr": "Bu adresi bilmiyorum.",
+      "memo": "Konum"
+    },
+    {
+      "id": "survival_30",
+      "sector": "survival",
+      "icon": "ticket",
+      "en": "I missed my train.",
+      "tr": "Trenimi kaçırdım.",
+      "memo": "Ulaşım"
+    },
+    {
+      "id": "a1_01",
+      "sector": "a1",
+      "icon": "👋",
+      "en": "Hello",
+      "tr": "Merhaba",
+      "memo": "Selamlama"
+    },
+    {
+      "id": "a1_02",
+      "sector": "a1",
+      "icon": "🙏",
+      "en": "Thank you",
+      "tr": "Teşekkürler",
+      "memo": "Nezaket"
+    },
+    {
+      "id": "a1_03",
+      "sector": "a1",
+      "icon": "🙋",
+      "en": "Please",
+      "tr": "Lütfen",
+      "memo": "Rica"
+    },
+    {
+      "id": "a1_04",
+      "sector": "a1",
+      "icon": "💳",
+      "en": "Can I pay by card?",
+      "tr": "Kartla ödeyebilir miyim?",
+      "memo": "Kasa"
+    },
+    {
+      "id": "a1_05",
+      "sector": "a1",
+      "icon": "🧻",
+      "en": "Where is the toilet?",
+      "tr": "Tuvalet nerede?",
+      "memo": "UK: loo/toilet"
+    },
+    {
+      "id": "a1_06",
+      "sector": "a1",
+      "icon": "🛍️",
+      "en": "Do you need a bag?",
+      "tr": "Poşet ister misiniz?",
+      "memo": "Market"
+    },
+    {
+      "id": "a1_07",
+      "sector": "a1",
+      "icon": "🧾",
+      "en": "Can I have the receipt?",
+      "tr": "Fişi alabilir miyim?",
+      "memo": "Alışveriş"
+    },
+    {
+      "id": "a1_08",
+      "sector": "a1",
+      "icon": "☕",
+      "en": "Takeaway coffee",
+      "tr": "Paket kahve",
+      "memo": "Kafe"
+    },
+    {
+      "id": "a1_09",
+      "sector": "a1",
+      "icon": "⏰",
+      "en": "What time is it?",
+      "tr": "Saat kaç?",
+      "memo": "Zaman"
+    },
+    {
+      "id": "a1_10",
+      "sector": "a1",
+      "icon": "📅",
+      "en": "Today",
+      "tr": "Bugün",
+      "memo": "Gün"
+    },
+    {
+      "id": "a1_11",
+      "sector": "a1",
+      "icon": "🌅",
+      "en": "Tomorrow",
+      "tr": "Yarın",
+      "memo": "Gün"
+    },
+    {
+      "id": "a1_12",
+      "sector": "a1",
+      "icon": "🌙",
+      "en": "Tonight",
+      "tr": "Bu akşam",
+      "memo": "Zaman"
+    },
+    {
+      "id": "a1_13",
+      "sector": "a1",
+      "icon": "💧",
+      "en": "Water",
+      "tr": "Su",
+      "memo": "İçecek"
+    },
+    {
+      "id": "a1_14",
+      "sector": "a1",
+      "icon": "🍞",
+      "en": "Bread",
+      "tr": "Ekmek",
+      "memo": "Gıda"
+    },
+    {
+      "id": "a1_15",
+      "sector": "a1",
+      "icon": "🥛",
+      "en": "Milk",
+      "tr": "Süt",
+      "memo": "Gıda"
+    },
+    {
+      "id": "a1_16",
+      "sector": "a1",
+      "icon": "🍎",
+      "en": "Apple",
+      "tr": "Elma",
+      "memo": "Meyve"
+    },
+    {
+      "id": "a1_17",
+      "sector": "a1",
+      "icon": "🏠",
+      "en": "Home",
+      "tr": "Ev",
+      "memo": "Mekan"
+    },
+    {
+      "id": "a1_18",
+      "sector": "a1",
+      "icon": "🚪",
+      "en": "Door",
+      "tr": "Kapı",
+      "memo": "Ev"
+    },
+    {
+      "id": "a1_19",
+      "sector": "a1",
+      "icon": "🔑",
+      "en": "Key",
+      "tr": "Anahtar",
+      "memo": "Eşya"
+    },
+    {
+      "id": "a1_20",
+      "sector": "a1",
+      "icon": "📱",
+      "en": "Phone",
+      "tr": "Telefon",
+      "memo": "Cihaz"
+    },
+    {
+      "id": "a1_21",
+      "sector": "a1",
+      "icon": "💰",
+      "en": "Money",
+      "tr": "Para",
+      "memo": "Finans"
+    },
+    {
+      "id": "a1_22",
+      "sector": "a1",
+      "icon": "🆓",
+      "en": "Free",
+      "tr": "Ücretsiz / boş",
+      "memo": "Durum"
+    },
+    {
+      "id": "a1_23",
+      "sector": "a1",
+      "icon": "🔓",
+      "en": "Open",
+      "tr": "Açık",
+      "memo": "Tabela"
+    },
+    {
+      "id": "a1_24",
+      "sector": "a1",
+      "icon": "🔒",
+      "en": "Closed",
+      "tr": "Kapalı",
+      "memo": "Tabela"
+    },
+    {
+      "id": "a1_25",
+      "sector": "a1",
+      "icon": "👍",
+      "en": "Yes",
+      "tr": "Evet",
+      "memo": "Yanıt"
+    },
+    {
+      "id": "a1_26",
+      "sector": "a1",
+      "icon": "👎",
+      "en": "No",
+      "tr": "Hayır",
+      "memo": "Yanıt"
+    },
+    {
+      "id": "a1_27",
+      "sector": "a1",
+      "icon": "🧑",
+      "en": "Name",
+      "tr": "İsim",
+      "memo": "Kimlik"
+    },
+    {
+      "id": "a1_28",
+      "sector": "a1",
+      "icon": "📍",
+      "en": "Here",
+      "tr": "Burada",
+      "memo": "Konum"
+    },
+    {
+      "id": "a1_29",
+      "sector": "a1",
+      "icon": "👉",
+      "en": "There",
+      "tr": "Orada",
+      "memo": "Konum"
+    },
+    {
+      "id": "a1_30",
+      "sector": "a1",
+      "icon": "🤝",
+      "en": "Nice to meet you",
+      "tr": "Tanıştığımıza memnun oldum",
+      "memo": "Tanışma"
+    },
+    {
+      "id": "a2_01",
+      "sector": "a2",
+      "icon": "🔁",
+      "en": "Could you repeat that?",
+      "tr": "Tekrar edebilir misin?",
+      "memo": "Anlama"
+    },
+    {
+      "id": "a2_02",
+      "sector": "a2",
+      "icon": "🗣️",
+      "en": "Sorry, I didn't catch that.",
+      "tr": "Pardon, tam anlayamadım.",
+      "memo": "Konuşma"
+    },
+    {
+      "id": "a2_03",
+      "sector": "a2",
+      "icon": "📩",
+      "en": "I'll get back to you.",
+      "tr": "Sana geri döneceğim.",
+      "memo": "İletişim"
+    },
+    {
+      "id": "a2_04",
+      "sector": "a2",
+      "icon": "🤷",
+      "en": "It doesn't matter.",
+      "tr": "Fark etmez.",
+      "memo": "Yanıt"
+    },
+    {
+      "id": "a2_05",
+      "sector": "a2",
+      "icon": "⏳",
+      "en": "I'm running late.",
+      "tr": "Gecikiyorum.",
+      "memo": "Zaman"
+    },
+    {
+      "id": "a2_06",
+      "sector": "a2",
+      "icon": "🤔",
+      "en": "Let me think about it.",
+      "tr": "Bir düşüneyim.",
+      "memo": "Karar"
+    },
+    {
+      "id": "a2_07",
+      "sector": "a2",
+      "icon": "👌",
+      "en": "That makes sense.",
+      "tr": "Mantıklı geldi.",
+      "memo": "Onay"
+    },
+    {
+      "id": "a2_08",
+      "sector": "a2",
+      "icon": "🛒",
+      "en": "Where is the milk?",
+      "tr": "Süt nerede?",
+      "memo": "Market"
+    },
+    {
+      "id": "a2_09",
+      "sector": "a2",
+      "icon": "🚌",
+      "en": "Does this go to town?",
+      "tr": "Bu merkeze gider mi?",
+      "memo": "Otobüs"
+    },
+    {
+      "id": "a2_10",
+      "sector": "a2",
+      "icon": "🎟️",
+      "en": "A single ticket, please.",
+      "tr": "Tek yön bilet lütfen.",
+      "memo": "UK tren/otobüs"
+    },
+    {
+      "id": "a2_11",
+      "sector": "a2",
+      "icon": "🔄",
+      "en": "A return ticket, please.",
+      "tr": "Gidiş-dönüş bilet lütfen.",
+      "memo": "UK bilet"
+    },
+    {
+      "id": "a2_12",
+      "sector": "a2",
+      "icon": "🌦️",
+      "en": "It's raining today.",
+      "tr": "Bugün yağmur yağıyor.",
+      "memo": "Hava"
+    },
+    {
+      "id": "a2_13",
+      "sector": "a2",
+      "icon": "🧥",
+      "en": "Take a jacket.",
+      "tr": "Ceket al.",
+      "memo": "Tavsiye"
+    },
+    {
+      "id": "a2_14",
+      "sector": "a2",
+      "icon": "🔋",
+      "en": "It's almost full.",
+      "tr": "Neredeyse dolu.",
+      "memo": "Durum"
+    },
+    {
+      "id": "a2_15",
+      "sector": "a2",
+      "icon": "📉",
+      "en": "It's too expensive.",
+      "tr": "Çok pahalı.",
+      "memo": "Fiyat"
+    },
+    {
+      "id": "a2_16",
+      "sector": "a2",
+      "icon": "📈",
+      "en": "That's a good deal.",
+      "tr": "İyi fiyat / fırsat.",
+      "memo": "Alışveriş"
+    },
+    {
+      "id": "a2_17",
+      "sector": "a2",
+      "icon": "📞",
+      "en": "Can you call me later?",
+      "tr": "Beni sonra arayabilir misin?",
+      "memo": "Telefon"
+    },
+    {
+      "id": "a2_18",
+      "sector": "a2",
+      "icon": "✉️",
+      "en": "I sent you a message.",
+      "tr": "Sana mesaj attım.",
+      "memo": "Mesaj"
+    },
+    {
+      "id": "a2_19",
+      "sector": "a2",
+      "icon": "🗓️",
+      "en": "Are you free on Friday?",
+      "tr": "Cuma müsait misin?",
+      "memo": "Plan"
+    },
+    {
+      "id": "a2_20",
+      "sector": "a2",
+      "icon": "🍽️",
+      "en": "Are you hungry?",
+      "tr": "Aç mısın?",
+      "memo": "Yemek"
+    },
+    {
+      "id": "a2_21",
+      "sector": "a2",
+      "icon": "🥤",
+      "en": "Something to drink",
+      "tr": "İçecek bir şey",
+      "memo": "Kafe"
+    },
+    {
+      "id": "a2_22",
+      "sector": "a2",
+      "icon": "🧳",
+      "en": "Where is my bag?",
+      "tr": "Çantam nerede?",
+      "memo": "Seyahat"
+    },
+    {
+      "id": "a2_23",
+      "sector": "a2",
+      "icon": "🛏️",
+      "en": "I'm tired tonight.",
+      "tr": "Bu akşam yorgunum.",
+      "memo": "Hal"
+    },
+    {
+      "id": "a2_24",
+      "sector": "a2",
+      "icon": "💡",
+      "en": "Good idea!",
+      "tr": "İyi fikir!",
+      "memo": "Onay"
+    },
+    {
+      "id": "a2_25",
+      "sector": "a2",
+      "icon": "🛠️",
+      "en": "It's broken.",
+      "tr": "Bozuk.",
+      "memo": "Durum"
+    },
+    {
+      "id": "a2_26",
+      "sector": "a2",
+      "icon": "🔍",
+      "en": "I'm looking for...",
+      "tr": "...arıyorum.",
+      "memo": "Kalıp"
+    },
+    {
+      "id": "a2_27",
+      "sector": "a2",
+      "icon": "📦",
+      "en": "Did the parcel arrive?",
+      "tr": "Kargo geldi mi?",
+      "memo": "Teslimat"
+    },
+    {
+      "id": "a2_28",
+      "sector": "a2",
+      "icon": "🙋",
+      "en": "Can you help me?",
+      "tr": "Bana yardım edebilir misin?",
+      "memo": "Rica"
+    },
+    {
+      "id": "a2_29",
+      "sector": "a2",
+      "icon": "🙌",
+      "en": "No problem at all.",
+      "tr": "Hiç sorun değil.",
+      "memo": "Yanıt"
+    },
+    {
+      "id": "a2_30",
+      "sector": "a2",
+      "icon": "👋",
+      "en": "See you soon.",
+      "tr": "Yakında görüşürüz.",
+      "memo": "Veda"
+    },
+    {
+      "id": "phrases_01",
+      "sector": "phrases",
+      "icon": "🚉",
+      "en": "Excuse me, where is the station?",
+      "tr": "Affedersiniz, istasyon nerede?",
+      "memo": "Yön"
+    },
+    {
+      "id": "phrases_02",
+      "sector": "phrases",
+      "icon": "👀",
+      "en": "I'm just looking, thanks.",
+      "tr": "Sadece bakıyorum, teşekkürler.",
+      "memo": "Mağaza"
+    },
+    {
+      "id": "phrases_03",
+      "sector": "phrases",
+      "icon": "🔄",
+      "en": "I'd like to return this.",
+      "tr": "Bunu iade etmek istiyorum.",
+      "memo": "İade"
+    },
+    {
+      "id": "phrases_04",
+      "sector": "phrases",
+      "icon": "🧑‍🤝‍🧑",
+      "en": "Are you in the queue?",
+      "tr": "Sırada mısınız?",
+      "memo": "UK: queue"
+    },
+    {
+      "id": "phrases_05",
+      "sector": "phrases",
+      "icon": "🍽️",
+      "en": "Could we get the bill?",
+      "tr": "Hesabı alabilir miyiz?",
+      "memo": "Restoran"
+    },
+    {
+      "id": "phrases_06",
+      "sector": "phrases",
+      "icon": "📱",
+      "en": "Can I pay contactless?",
+      "tr": "Temassız ödeyebilir miyim?",
+      "memo": "Ödeme"
+    },
+    {
+      "id": "phrases_07",
+      "sector": "phrases",
+      "icon": "🪑",
+      "en": "Is this seat free?",
+      "tr": "Bu koltuk boş mu?",
+      "memo": "Toplu taşıma"
+    },
+    {
+      "id": "phrases_08",
+      "sector": "phrases",
+      "icon": "🚪",
+      "en": "Mind the gap.",
+      "tr": "Basamak aralığına dikkat.",
+      "memo": "UK metro/tren"
+    },
+    {
+      "id": "phrases_09",
+      "sector": "phrases",
+      "icon": "☕",
+      "en": "To have here or takeaway?",
+      "tr": "Burada mı, paket mi?",
+      "memo": "Kafe"
+    },
+    {
+      "id": "phrases_10",
+      "sector": "phrases",
+      "icon": "🧾",
+      "en": "Do you do student discount?",
+      "tr": "Öğrenci indirimi var mı?",
+      "memo": "İndirim"
+    },
+    {
+      "id": "phrases_11",
+      "sector": "phrases",
+      "icon": "📶",
+      "en": "What's the Wi-Fi password?",
+      "tr": "Wi-Fi şifresi ne?",
+      "memo": "Kafe/otel"
+    },
+    {
+      "id": "phrases_12",
+      "sector": "phrases",
+      "icon": "🕒",
+      "en": "How long is the wait?",
+      "tr": "Ne kadar bekleriz?",
+      "memo": "Sıra"
+    },
+    {
+      "id": "phrases_13",
+      "sector": "phrases",
+      "icon": "📍",
+      "en": "How do I get to...?",
+      "tr": "...nasıl giderim?",
+      "memo": "Yön"
+    },
+    {
+      "id": "phrases_14",
+      "sector": "phrases",
+      "icon": "🚕",
+      "en": "Can you drop me here?",
+      "tr": "Beni burada bırakır mısınız?",
+      "memo": "Taksi"
+    },
+    {
+      "id": "phrases_15",
+      "sector": "phrases",
+      "icon": "🌧️",
+      "en": "Bit chilly today.",
+      "tr": "Bugün biraz serin.",
+      "memo": "UK sohbet"
+    },
+    {
+      "id": "phrases_16",
+      "sector": "phrases",
+      "icon": "💬",
+      "en": "Long time no see.",
+      "tr": "Görüşmeyeli uzun zaman oldu.",
+      "memo": "Selam"
+    },
+    {
+      "id": "phrases_17",
+      "sector": "phrases",
+      "icon": "👍",
+      "en": "Sounds good to me.",
+      "tr": "Bana uyar.",
+      "memo": "Onay"
+    },
+    {
+      "id": "phrases_18",
+      "sector": "phrases",
+      "icon": "🙅",
+      "en": "I'll pass on that.",
+      "tr": "Bunu pas geçeyim.",
+      "memo": "Red"
+    },
+    {
+      "id": "phrases_19",
+      "sector": "phrases",
+      "icon": "🤝",
+      "en": "Fair enough.",
+      "tr": "Haklısın / mantıklı.",
+      "memo": "UK ifade"
+    },
+    {
+      "id": "phrases_20",
+      "sector": "phrases",
+      "icon": "🎯",
+      "en": "Let's get started.",
+      "tr": "Hadi başlayalım.",
+      "memo": "İş"
+    },
+    {
+      "id": "phrases_21",
+      "sector": "phrases",
+      "icon": "📌",
+      "en": "Keep me posted.",
+      "tr": "Beni haberdar et.",
+      "memo": "Takip"
+    },
+    {
+      "id": "phrases_22",
+      "sector": "phrases",
+      "icon": "🧹",
+      "en": "I'll clean up.",
+      "tr": "Ben toplarım.",
+      "memo": "Ev"
+    },
+    {
+      "id": "phrases_23",
+      "sector": "phrases",
+      "icon": "🔑",
+      "en": "Don't forget your keys.",
+      "tr": "Anahtarlarını unutma.",
+      "memo": "Hatırlatma"
+    },
+    {
+      "id": "phrases_24",
+      "sector": "phrases",
+      "icon": "🛒",
+      "en": "I need to grab groceries.",
+      "tr": "Market alışverişi yapmalıyım.",
+      "memo": "Günlük"
+    },
+    {
+      "id": "phrases_25",
+      "sector": "phrases",
+      "icon": "📲",
+      "en": "Text me when you arrive.",
+      "tr": "Varınca mesaj at.",
+      "memo": "Güvenlik"
+    },
+    {
+      "id": "phrases_26",
+      "sector": "phrases",
+      "icon": "🙏",
+      "en": "Thanks for your help.",
+      "tr": "Yardımın için teşekkürler.",
+      "memo": "Minnet"
+    },
+    {
+      "id": "phrases_27",
+      "sector": "phrases",
+      "icon": "🔄",
+      "en": "Can I swap this?",
+      "tr": "Bunu değiştirebilir miyim?",
+      "memo": "Mağaza"
+    },
+    {
+      "id": "phrases_28",
+      "sector": "phrases",
+      "icon": "🧾",
+      "en": "VAT receipt, please.",
+      "tr": "KDV'li fiş lütfen.",
+      "memo": "Gider"
+    },
+    {
+      "id": "phrases_29",
+      "sector": "phrases",
+      "icon": "🛑",
+      "en": "Sorry to bother you.",
+      "tr": "Rahatsız ettiğim için özür.",
+      "memo": "Nezaket"
+    },
+    {
+      "id": "phrases_30",
+      "sector": "phrases",
+      "icon": "🎉",
+      "en": "Have a good weekend!",
+      "tr": "İyi hafta sonları!",
+      "memo": "Veda"
+    },
+    {
+      "id": "words1000_01",
+      "sector": "words1000",
+      "icon": "🗓️",
+      "en": "appointment",
+      "tr": "randevu",
+      "memo": "1000 kelime"
+    },
+    {
+      "id": "words1000_02",
+      "sector": "words1000",
+      "icon": "✅",
+      "en": "available",
+      "tr": "müsait / mevcut",
+      "memo": "1000 kelime"
+    },
+    {
+      "id": "words1000_03",
+      "sector": "words1000",
+      "icon": "📦",
+      "en": "delivery",
+      "tr": "teslimat / kargo",
+      "memo": "1000 kelime"
+    },
+    {
+      "id": "words1000_04",
+      "sector": "words1000",
+      "icon": "📅",
+      "en": "schedule",
+      "tr": "program / takvim",
+      "memo": "1000 kelime"
+    },
+    {
+      "id": "words1000_05",
+      "sector": "words1000",
+      "icon": "📍",
+      "en": "address",
+      "tr": "adres",
+      "memo": "1000 kelime"
+    },
+    {
+      "id": "words1000_06",
+      "sector": "words1000",
+      "icon": "📞",
+      "en": "contact",
+      "tr": "iletişim",
+      "memo": "1000 kelime"
+    },
+    {
+      "id": "words1000_07",
+      "sector": "words1000",
+      "icon": "❓",
+      "en": "reason",
+      "tr": "sebep / neden",
+      "memo": "1000 kelime"
+    },
+    {
+      "id": "words1000_08",
+      "sector": "words1000",
+      "icon": "⚡",
+      "en": "get",
+      "tr": "almak / olmak / ulaşmak",
+      "memo": "Fiil"
+    },
+    {
+      "id": "words1000_09",
+      "sector": "words1000",
+      "icon": "🚶",
+      "en": "go",
+      "tr": "gitmek",
+      "memo": "Fiil"
+    },
+    {
+      "id": "words1000_10",
+      "sector": "words1000",
+      "icon": "🛠️",
+      "en": "make",
+      "tr": "yapmak / üretmek",
+      "memo": "Fiil"
+    },
+    {
+      "id": "words1000_11",
+      "sector": "words1000",
+      "icon": "🤲",
+      "en": "take",
+      "tr": "almak / götürmek",
+      "memo": "Fiil"
+    },
+    {
+      "id": "words1000_12",
+      "sector": "words1000",
+      "icon": "🏃",
+      "en": "come",
+      "tr": "gelmek",
+      "memo": "Fiil"
+    },
+    {
+      "id": "words1000_13",
+      "sector": "words1000",
+      "icon": "👀",
+      "en": "see",
+      "tr": "görmek",
+      "memo": "Fiil"
+    },
+    {
+      "id": "words1000_14",
+      "sector": "words1000",
+      "icon": "🧠",
+      "en": "know",
+      "tr": "bilmek / tanımak",
+      "memo": "Fiil"
+    },
+    {
+      "id": "words1000_15",
+      "sector": "words1000",
+      "icon": "💭",
+      "en": "think",
+      "tr": "düşünmek",
+      "memo": "Fiil"
+    },
+    {
+      "id": "words1000_16",
+      "sector": "words1000",
+      "icon": "🎯",
+      "en": "want",
+      "tr": "istemek",
+      "memo": "Fiil"
+    },
+    {
+      "id": "words1000_17",
+      "sector": "words1000",
+      "icon": "📌",
+      "en": "need",
+      "tr": "ihtiyacı olmak",
+      "memo": "Fiil"
+    },
+    {
+      "id": "words1000_18",
+      "sector": "words1000",
+      "icon": "🔎",
+      "en": "find",
+      "tr": "bulmak",
+      "memo": "Fiil"
+    },
+    {
+      "id": "words1000_19",
+      "sector": "words1000",
+      "icon": "🎁",
+      "en": "give",
+      "tr": "vermek",
+      "memo": "Fiil"
+    },
+    {
+      "id": "words1000_20",
+      "sector": "words1000",
+      "icon": "🗣️",
+      "en": "tell",
+      "tr": "söylemek / anlatmak",
+      "memo": "Fiil"
+    },
+    {
+      "id": "words1000_21",
+      "sector": "words1000",
+      "icon": "🙋",
+      "en": "ask",
+      "tr": "sormak / istemek",
+      "memo": "Fiil"
+    },
+    {
+      "id": "words1000_22",
+      "sector": "words1000",
+      "icon": "💼",
+      "en": "work",
+      "tr": "çalışmak / işe yaramak",
+      "memo": "Fiil"
+    },
+    {
+      "id": "words1000_23",
+      "sector": "words1000",
+      "icon": "🧪",
+      "en": "try",
+      "tr": "denemek",
+      "memo": "Fiil"
+    },
+    {
+      "id": "words1000_24",
+      "sector": "words1000",
+      "icon": "🚪",
+      "en": "leave",
+      "tr": "ayrılmak / bırakmak",
+      "memo": "Fiil"
+    },
+    {
+      "id": "words1000_25",
+      "sector": "words1000",
+      "icon": "📲",
+      "en": "call",
+      "tr": "aramak",
+      "memo": "Fiil"
+    },
+    {
+      "id": "words1000_26",
+      "sector": "words1000",
+      "icon": "⏱️",
+      "en": "ready",
+      "tr": "hazır",
+      "memo": "Sıfat"
+    },
+    {
+      "id": "words1000_27",
+      "sector": "words1000",
+      "icon": "🏃",
+      "en": "busy",
+      "tr": "meşgul / yoğun",
+      "memo": "Sıfat"
+    },
+    {
+      "id": "words1000_28",
+      "sector": "words1000",
+      "icon": "🕰️",
+      "en": "late",
+      "tr": "geç",
+      "memo": "Sıfat"
+    },
+    {
+      "id": "words1000_29",
+      "sector": "words1000",
+      "icon": "🌅",
+      "en": "early",
+      "tr": "erken",
+      "memo": "Sıfat"
+    },
+    {
+      "id": "words1000_30",
+      "sector": "words1000",
+      "icon": "💬",
+      "en": "usually",
+      "tr": "genellikle",
+      "memo": "Zarf"
+    },
+    {
+      "id": "words3000_01",
+      "sector": "words3000",
+      "icon": "⚖️",
+      "en": "afford",
+      "tr": "maddi gücü yetmek",
+      "memo": "3000 kelime"
+    },
+    {
+      "id": "words3000_02",
+      "sector": "words3000",
+      "icon": "🤝",
+      "en": "arrange",
+      "tr": "ayarlamak / organize etmek",
+      "memo": "3000 kelime"
+    },
+    {
+      "id": "words3000_03",
+      "sector": "words3000",
+      "icon": "🧭",
+      "en": "avoid",
+      "tr": "kaçınmak",
+      "memo": "3000 kelime"
+    },
+    {
+      "id": "words3000_04",
+      "sector": "words3000",
+      "icon": "🧾",
+      "en": "charge",
+      "tr": "ücretlendirmek / şarj",
+      "memo": "3000 kelime"
+    },
+    {
+      "id": "words3000_05",
+      "sector": "words3000",
+      "icon": "✅",
+      "en": "confirm",
+      "tr": "onaylamak / teyit etmek",
+      "memo": "3000 kelime"
+    },
+    {
+      "id": "words3000_06",
+      "sector": "words3000",
+      "icon": "🧩",
+      "en": "convenient",
+      "tr": "uygun / elverişli",
+      "memo": "3000 kelime"
+    },
+    {
+      "id": "words3000_07",
+      "sector": "words3000",
+      "icon": "⏳",
+      "en": "delay",
+      "tr": "gecikme / ertelemek",
+      "memo": "3000 kelime"
+    },
+    {
+      "id": "words3000_08",
+      "sector": "words3000",
+      "icon": "📌",
+      "en": "eligible",
+      "tr": "hak kazanan / uygun",
+      "memo": "3000 kelime"
+    },
+    {
+      "id": "words3000_09",
+      "sector": "words3000",
+      "icon": "🛡️",
+      "en": "essential",
+      "tr": "gerekli / temel",
+      "memo": "3000 kelime"
+    },
+    {
+      "id": "words3000_10",
+      "sector": "words3000",
+      "icon": "📉",
+      "en": "estimate",
+      "tr": "tahmin / teklif",
+      "memo": "3000 kelime"
+    },
+    {
+      "id": "words3000_11",
+      "sector": "words3000",
+      "icon": "🔄",
+      "en": "exchange",
+      "tr": "değiştirmek / takas",
+      "memo": "3000 kelime"
+    },
+    {
+      "id": "words3000_12",
+      "sector": "words3000",
+      "icon": "🧾",
+      "en": "fine",
+      "tr": "ceza / para cezası",
+      "memo": "3000 kelime"
+    },
+    {
+      "id": "words3000_13",
+      "sector": "words3000",
+      "icon": "📋",
+      "en": "guideline",
+      "tr": "rehber / kural",
+      "memo": "3000 kelime"
+    },
+    {
+      "id": "words3000_14",
+      "sector": "words3000",
+      "icon": "🏠",
+      "en": "household",
+      "tr": "hane / ev halkı",
+      "memo": "3000 kelime"
+    },
+    {
+      "id": "words3000_15",
+      "sector": "words3000",
+      "icon": "🪪",
+      "en": "identification",
+      "tr": "kimlik belgesi",
+      "memo": "3000 kelime"
+    },
+    {
+      "id": "words3000_16",
+      "sector": "words3000",
+      "icon": "📣",
+      "en": "inquiry",
+      "tr": "soruşturma / bilgi talebi",
+      "memo": "3000 kelime"
+    },
+    {
+      "id": "words3000_17",
+      "sector": "words3000",
+      "icon": "🔍",
+      "en": "issue",
+      "tr": "sorun / konu / vermek",
+      "memo": "3000 kelime"
+    },
+    {
+      "id": "words3000_18",
+      "sector": "words3000",
+      "icon": "⚖️",
+      "en": "legal",
+      "tr": "yasal / hukuki",
+      "memo": "3000 kelime"
+    },
+    {
+      "id": "words3000_19",
+      "sector": "words3000",
+      "icon": "🔒",
+      "en": "mandatory",
+      "tr": "zorunlu",
+      "memo": "3000 kelime"
+    },
+    {
+      "id": "words3000_20",
+      "sector": "words3000",
+      "icon": "📝",
+      "en": "notice",
+      "tr": "bildirim / ihbar",
+      "memo": "3000 kelime"
+    },
+    {
+      "id": "words3000_21",
+      "sector": "words3000",
+      "icon": "🤝",
+      "en": "obligation",
+      "tr": "yükümlülük",
+      "memo": "3000 kelime"
+    },
+    {
+      "id": "words3000_22",
+      "sector": "words3000",
+      "icon": "⏳",
+      "en": "overdue",
+      "tr": "vadesi geçmiş / gecikmiş",
+      "memo": "3000 kelime"
+    },
+    {
+      "id": "words3000_23",
+      "sector": "words3000",
+      "icon": "📄",
+      "en": "policy",
+      "tr": "poliçe / kural / politika",
+      "memo": "3000 kelime"
+    },
+    {
+      "id": "words3000_24",
+      "sector": "words3000",
+      "icon": "✔️",
+      "en": "procedure",
+      "tr": "prosedür / usul",
+      "memo": "3000 kelime"
+    },
+    {
+      "id": "words3000_25",
+      "sector": "words3000",
+      "icon": "🧾",
+      "en": "refund",
+      "tr": "para iadesi",
+      "memo": "3000 kelime"
+    },
+    {
+      "id": "words3000_26",
+      "sector": "words3000",
+      "icon": "🔁",
+      "en": "renew",
+      "tr": "yenilemek",
+      "memo": "3000 kelime"
+    },
+    {
+      "id": "words3000_27",
+      "sector": "words3000",
+      "icon": "📌",
+      "en": "requirement",
+      "tr": "şart / gereklilik",
+      "memo": "3000 kelime"
+    },
+    {
+      "id": "words3000_28",
+      "sector": "words3000",
+      "icon": "🗓️",
+      "en": "reschedule",
+      "tr": "yeniden planlamak",
+      "memo": "3000 kelime"
+    },
+    {
+      "id": "words3000_29",
+      "sector": "words3000",
+      "icon": "⚠️",
+      "en": "restriction",
+      "tr": "kısıtlama",
+      "memo": "3000 kelime"
+    },
+    {
+      "id": "words3000_30",
+      "sector": "words3000",
+      "icon": "🧾",
+      "en": "submit",
+      "tr": "sunmak / göndermek",
+      "memo": "3000 kelime"
+    },
+    {
+      "id": "traffic_01",
+      "sector": "traffic",
+      "icon": "🔄",
+      "en": "roundabout",
+      "tr": "döner kavşak",
+      "memo": "UK kavşak"
+    },
+    {
+      "id": "traffic_02",
+      "sector": "traffic",
+      "icon": "⚠️",
+      "en": "give way",
+      "tr": "yol ver",
+      "memo": "Öncelik"
+    },
+    {
+      "id": "traffic_03",
+      "sector": "traffic",
+      "icon": "⛽",
+      "en": "petrol station",
+      "tr": "benzin istasyonu",
+      "memo": "UK terim"
+    },
+    {
+      "id": "traffic_04",
+      "sector": "traffic",
+      "icon": "🛣️",
+      "en": "motorway",
+      "tr": "otoyol",
+      "memo": "UK yol"
+    },
+    {
+      "id": "traffic_05",
+      "sector": "traffic",
+      "icon": "🅿️",
+      "en": "pay and display",
+      "tr": "öde ve fişi cama koy",
+      "memo": "Otopark"
+    },
+    {
+      "id": "traffic_06",
+      "sector": "traffic",
+      "icon": "🚧",
+      "en": "roadworks ahead",
+      "tr": "ileride yol çalışması",
+      "memo": "Tabela"
+    },
+    {
+      "id": "traffic_07",
+      "sector": "traffic",
+      "icon": "🚶",
+      "en": "zebra crossing",
+      "tr": "yaya geçidi",
+      "memo": "Geçiş"
+    },
+    {
+      "id": "traffic_08",
+      "sector": "traffic",
+      "icon": "🚦",
+      "en": "traffic lights",
+      "tr": "trafik ışıkları",
+      "memo": "Kavşak"
+    },
+    {
+      "id": "traffic_09",
+      "sector": "traffic",
+      "icon": "⬅️",
+      "en": "keep left",
+      "tr": "soldan git",
+      "memo": "UK kural"
+    },
+    {
+      "id": "traffic_10",
+      "sector": "traffic",
+      "icon": "🛑",
+      "en": "speed limit",
+      "tr": "hız sınırı",
+      "memo": "Tabela"
+    },
+    {
+      "id": "traffic_11",
+      "sector": "traffic",
+      "icon": "📷",
+      "en": "speed camera",
+      "tr": "radar / hız kamerası",
+      "memo": "Denetim"
+    },
+    {
+      "id": "traffic_12",
+      "sector": "traffic",
+      "icon": "🚌",
+      "en": "bus lane",
+      "tr": "otobüs şeridi",
+      "memo": "Şerit"
+    },
+    {
+      "id": "traffic_13",
+      "sector": "traffic",
+      "icon": "🚗",
+      "en": "hard shoulder",
+      "tr": "emniyet şeridi",
+      "memo": "Otoyol"
+    },
+    {
+      "id": "traffic_14",
+      "sector": "traffic",
+      "icon": "↩️",
+      "en": "U-turn",
+      "tr": "U dönüşü",
+      "memo": "Manevra"
+    },
+    {
+      "id": "traffic_15",
+      "sector": "traffic",
+      "icon": "🅿️",
+      "en": "car park",
+      "tr": "otopark",
+      "memo": "UK terim"
+    },
+    {
+      "id": "traffic_16",
+      "sector": "traffic",
+      "icon": "🎫",
+      "en": "parking ticket",
+      "tr": "park cezası",
+      "memo": "Uyarı"
+    },
+    {
+      "id": "traffic_17",
+      "sector": "traffic",
+      "icon": "🔧",
+      "en": "breakdown",
+      "tr": "arıza / yolda kalma",
+      "memo": "Araç"
+    },
+    {
+      "id": "traffic_18",
+      "sector": "traffic",
+      "icon": "🛞",
+      "en": "flat tyre",
+      "tr": "patlak lastik",
+      "memo": "UK yazımı"
+    },
+    {
+      "id": "traffic_19",
+      "sector": "traffic",
+      "icon": "🪪",
+      "en": "driving licence",
+      "tr": "ehliyet",
+      "memo": "UK yazımı"
+    },
+    {
+      "id": "traffic_20",
+      "sector": "traffic",
+      "icon": "🛡️",
+      "en": "insurance",
+      "tr": "sigorta",
+      "memo": "Zorunlu"
+    },
+    {
+      "id": "traffic_21",
+      "sector": "traffic",
+      "icon": "🧾",
+      "en": "MOT test",
+      "tr": "araç muayenesi",
+      "memo": "UK yıllık"
+    },
+    {
+      "id": "traffic_22",
+      "sector": "traffic",
+      "icon": "🧭",
+      "en": "sat nav",
+      "tr": "navigasyon",
+      "memo": "Cihaz"
+    },
+    {
+      "id": "traffic_23",
+      "sector": "traffic",
+      "icon": "↗️",
+      "en": "slip road",
+      "tr": "katılım / çıkış yolu",
+      "memo": "Otoyol"
+    },
+    {
+      "id": "traffic_24",
+      "sector": "traffic",
+      "icon": "🌉",
+      "en": "toll bridge",
+      "tr": "ücretli köprü",
+      "memo": "Geçiş"
+    },
+    {
+      "id": "traffic_25",
+      "sector": "traffic",
+      "icon": "🚧",
+      "en": "diversion",
+      "tr": "saptırma / alternatif yol",
+      "memo": "Yol"
+    },
+    {
+      "id": "traffic_26",
+      "sector": "traffic",
+      "icon": "🔦",
+      "en": "headlights",
+      "tr": "farlar",
+      "memo": "Gece"
+    },
+    {
+      "id": "traffic_27",
+      "sector": "traffic",
+      "icon": "🌧️",
+      "en": "windscreen wipers",
+      "tr": "silecekler",
+      "memo": "Yağmur"
+    },
+    {
+      "id": "traffic_28",
+      "sector": "traffic",
+      "icon": "🛑",
+      "en": "junction",
+      "tr": "kavşak / bağlantı",
+      "memo": "Yol"
+    },
+    {
+      "id": "traffic_29",
+      "sector": "traffic",
+      "icon": "🚶",
+      "en": "pavement",
+      "tr": "kaldırım",
+      "memo": "UK terim"
+    },
+    {
+      "id": "traffic_30",
+      "sector": "traffic",
+      "icon": "🚲",
+      "en": "cycle lane",
+      "tr": "bisiklet yolu",
+      "memo": "Şerit"
+    },
+    {
+      "id": "housing_01",
+      "sector": "housing",
+      "icon": "🏢",
+      "en": "flat",
+      "tr": "daire",
+      "memo": "UK kira"
+    },
+    {
+      "id": "housing_02",
+      "sector": "housing",
+      "icon": "🧾",
+      "en": "council tax",
+      "tr": "belediye vergisi",
+      "memo": "Aylık"
+    },
+    {
+      "id": "housing_03",
+      "sector": "housing",
+      "icon": "🔑",
+      "en": "landlord",
+      "tr": "ev sahibi",
+      "memo": "Kira"
+    },
+    {
+      "id": "housing_04",
+      "sector": "housing",
+      "icon": "📜",
+      "en": "tenancy agreement",
+      "tr": "kira sözleşmesi",
+      "memo": "Resmi"
+    },
+    {
+      "id": "housing_05",
+      "sector": "housing",
+      "icon": "💰",
+      "en": "deposit",
+      "tr": "depozito",
+      "memo": "Güvence"
+    },
+    {
+      "id": "housing_06",
+      "sector": "housing",
+      "icon": "⚡",
+      "en": "utility bills",
+      "tr": "fatura giderleri",
+      "memo": "Ev"
+    },
+    {
+      "id": "housing_07",
+      "sector": "housing",
+      "icon": "🚮",
+      "en": "bin collection",
+      "tr": "çöp toplama günü",
+      "memo": "Belediye"
+    },
+    {
+      "id": "housing_08",
+      "sector": "housing",
+      "icon": "🌡️",
+      "en": "central heating",
+      "tr": "merkezi ısıtma",
+      "memo": "Isınma"
+    },
+    {
+      "id": "housing_09",
+      "sector": "housing",
+      "icon": "🔥",
+      "en": "boiler",
+      "tr": "kombi / kazan",
+      "memo": "Isınma"
+    },
+    {
+      "id": "housing_10",
+      "sector": "housing",
+      "icon": "🔌",
+      "en": "socket",
+      "tr": "priz",
+      "memo": "Elektrik"
+    },
+    {
+      "id": "housing_11",
+      "sector": "housing",
+      "icon": "🚰",
+      "en": "tap",
+      "tr": "musluk",
+      "memo": "Su"
+    },
+    {
+      "id": "housing_12",
+      "sector": "housing",
+      "icon": "🚿",
+      "en": "shower",
+      "tr": "duş",
+      "memo": "Banyo"
+    },
+    {
+      "id": "housing_13",
+      "sector": "housing",
+      "icon": "🛋️",
+      "en": "furnished",
+      "tr": "eşyalı",
+      "memo": "Kira"
+    },
+    {
+      "id": "housing_14",
+      "sector": "housing",
+      "icon": "📦",
+      "en": "unfurnished",
+      "tr": "eşyasız",
+      "memo": "Kira"
+    },
+    {
+      "id": "housing_15",
+      "sector": "housing",
+      "icon": "📋",
+      "en": "inventory",
+      "tr": "demirbaş listesi",
+      "memo": "Giriş/çıkış"
+    },
+    {
+      "id": "housing_16",
+      "sector": "housing",
+      "icon": "🏢",
+      "en": "estate agent",
+      "tr": "emlakçı",
+      "memo": "Kira"
+    },
+    {
+      "id": "housing_17",
+      "sector": "housing",
+      "icon": "🧾",
+      "en": "rent",
+      "tr": "kira bedeli",
+      "memo": "Aylık"
+    },
+    {
+      "id": "housing_18",
+      "sector": "housing",
+      "icon": "🔧",
+      "en": "maintenance",
+      "tr": "bakım / onarım",
+      "memo": "Ev"
+    },
+    {
+      "id": "housing_19",
+      "sector": "housing",
+      "icon": "🐛",
+      "en": "damp",
+      "tr": "rutubet / nem",
+      "memo": "Sorun"
+    },
+    {
+      "id": "housing_20",
+      "sector": "housing",
+      "icon": "🪟",
+      "en": "double glazing",
+      "tr": "çift cam",
+      "memo": "Yalıtım"
+    },
+    {
+      "id": "housing_21",
+      "sector": "housing",
+      "icon": "🪜",
+      "en": "loft",
+      "tr": "çatı katı",
+      "memo": "Ev"
+    },
+    {
+      "id": "housing_22",
+      "sector": "housing",
+      "icon": "🌿",
+      "en": "garden",
+      "tr": "bahçe",
+      "memo": "Dış mekan"
+    },
+    {
+      "id": "housing_23",
+      "sector": "housing",
+      "icon": "📬",
+      "en": "letterbox",
+      "tr": "posta kutusu",
+      "memo": "Kapı"
+    },
+    {
+      "id": "housing_24",
+      "sector": "housing",
+      "icon": "🔔",
+      "en": "doorbell",
+      "tr": "kapı zili",
+      "memo": "Giriş"
+    },
+    {
+      "id": "housing_25",
+      "sector": "housing",
+      "icon": "🔒",
+      "en": "locksmith",
+      "tr": "çilingir",
+      "memo": "Acil"
+    },
+    {
+      "id": "housing_26",
+      "sector": "housing",
+      "icon": "📄",
+      "en": "reference",
+      "tr": "referans / kefil",
+      "memo": "Başvuru"
+    },
+    {
+      "id": "housing_27",
+      "sector": "housing",
+      "icon": "🧾",
+      "en": "meter reading",
+      "tr": "sayaç okuma",
+      "memo": "Fatura"
+    },
+    {
+      "id": "housing_28",
+      "sector": "housing",
+      "icon": "💡",
+      "en": "energy tariff",
+      "tr": "enerji tarifesi",
+      "memo": "Elektrik/gaz"
+    },
+    {
+      "id": "housing_29",
+      "sector": "housing",
+      "icon": "🗑️",
+      "en": "recycling bin",
+      "tr": "geri dönüşüm kutusu",
+      "memo": "Çöp"
+    },
+    {
+      "id": "housing_30",
+      "sector": "housing",
+      "icon": "🤝",
+      "en": "notice period",
+      "tr": "fesih / ihbar süresi",
+      "memo": "Kira"
+    },
+    {
+      "id": "health_01",
+      "sector": "health",
+      "icon": "💊",
+      "en": "chemist",
+      "tr": "eczane",
+      "memo": "UK terim"
+    },
+    {
+      "id": "health_02",
+      "sector": "health",
+      "icon": "🩺",
+      "en": "GP surgery",
+      "tr": "aile hekimi kliniği",
+      "memo": "NHS"
+    },
+    {
+      "id": "health_03",
+      "sector": "health",
+      "icon": "📄",
+      "en": "prescription",
+      "tr": "reçete",
+      "memo": "İlaç"
+    },
+    {
+      "id": "health_04",
+      "sector": "health",
+      "icon": "🤒",
+      "en": "sore throat",
+      "tr": "boğaz ağrısı",
+      "memo": "Şikayet"
+    },
+    {
+      "id": "health_05",
+      "sector": "health",
+      "icon": "🚑",
+      "en": "A&E",
+      "tr": "acil servis",
+      "memo": "Hastane"
+    },
+    {
+      "id": "health_06",
+      "sector": "health",
+      "icon": "🩹",
+      "en": "painkillers",
+      "tr": "ağrı kesici",
+      "memo": "İlaç"
+    },
+    {
+      "id": "health_07",
+      "sector": "health",
+      "icon": "🌡️",
+      "en": "fever",
+      "tr": "ateş",
+      "memo": "Belirti"
+    },
+    {
+      "id": "health_08",
+      "sector": "health",
+      "icon": "🤧",
+      "en": "cough",
+      "tr": "öksürük",
+      "memo": "Belirti"
+    },
+    {
+      "id": "health_09",
+      "sector": "health",
+      "icon": "🤕",
+      "en": "headache",
+      "tr": "baş ağrısı",
+      "memo": "Belirti"
+    },
+    {
+      "id": "health_10",
+      "sector": "health",
+      "icon": "🤢",
+      "en": "nausea",
+      "tr": "mide bulantısı",
+      "memo": "Belirti"
+    },
+    {
+      "id": "health_11",
+      "sector": "health",
+      "icon": "🩺",
+      "en": "blood pressure",
+      "tr": "tansiyon",
+      "memo": "Ölçüm"
+    },
+    {
+      "id": "health_12",
+      "sector": "health",
+      "icon": "🧪",
+      "en": "blood test",
+      "tr": "kan tahlili",
+      "memo": "Tetkik"
+    },
+    {
+      "id": "health_13",
+      "sector": "health",
+      "icon": "🗓️",
+      "en": "appointment",
+      "tr": "randevu",
+      "memo": "Klinik"
+    },
+    {
+      "id": "health_14",
+      "sector": "health",
+      "icon": "🪪",
+      "en": "NHS number",
+      "tr": "NHS numarası",
+      "memo": "UK sağlık"
+    },
+    {
+      "id": "health_15",
+      "sector": "health",
+      "icon": "🦷",
+      "en": "dentist",
+      "tr": "diş hekimi",
+      "memo": "Ağız"
+    },
+    {
+      "id": "health_16",
+      "sector": "health",
+      "icon": "👁️",
+      "en": "optician",
+      "tr": "gözlükçü / göz doktoru",
+      "memo": "Göz"
+    },
+    {
+      "id": "health_17",
+      "sector": "health",
+      "icon": "💉",
+      "en": "vaccine",
+      "tr": "aşı",
+      "memo": "Koruma"
+    },
+    {
+      "id": "health_18",
+      "sector": "health",
+      "icon": "🧴",
+      "en": "ointment",
+      "tr": "merhem / krem",
+      "memo": "İlaç"
+    },
+    {
+      "id": "health_19",
+      "sector": "health",
+      "icon": "🤒",
+      "en": "flu",
+      "tr": "grip",
+      "memo": "Hastalık"
+    },
+    {
+      "id": "health_20",
+      "sector": "health",
+      "icon": "🌿",
+      "en": "allergy",
+      "tr": "alerji",
+      "memo": "Tepki"
+    },
+    {
+      "id": "health_21",
+      "sector": "health",
+      "icon": "💤",
+      "en": "insomnia",
+      "tr": "uykusuzluk",
+      "memo": "Uyku"
+    },
+    {
+      "id": "health_22",
+      "sector": "health",
+      "icon": "🧘",
+      "en": "dizzy",
+      "tr": "baş dönmesi",
+      "memo": "Belirti"
+    },
+    {
+      "id": "health_23",
+      "sector": "health",
+      "icon": "🩹",
+      "en": "sprain",
+      "tr": "burkulma",
+      "memo": "Ortopedi"
+    },
+    {
+      "id": "health_24",
+      "sector": "health",
+      "icon": "📋",
+      "en": "sick note",
+      "tr": "rapor / fit note",
+      "memo": "İş"
+    },
+    {
+      "id": "health_25",
+      "sector": "health",
+      "icon": "📞",
+      "en": "NHS 111",
+      "tr": "acil olmayan sağlık hattı",
+      "memo": "UK"
+    },
+    {
+      "id": "health_26",
+      "sector": "health",
+      "icon": "🏥",
+      "en": "ward",
+      "tr": "servis / koğuş",
+      "memo": "Hastane"
+    },
+    {
+      "id": "health_27",
+      "sector": "health",
+      "icon": "💊",
+      "en": "dosage",
+      "tr": "doz",
+      "memo": "Kullanım"
+    },
+    {
+      "id": "health_28",
+      "sector": "health",
+      "icon": "🥗",
+      "en": "hydration",
+      "tr": "sıvı alımı",
+      "memo": "Bakım"
+    },
+    {
+      "id": "health_29",
+      "sector": "health",
+      "icon": "🫁",
+      "en": "shortness of breath",
+      "tr": "nefes darlığı",
+      "memo": "Acil"
+    },
+    {
+      "id": "health_30",
+      "sector": "health",
+      "icon": "🤝",
+      "en": "register",
+      "tr": "kayıt olmak",
+      "memo": "GP"
+    },
+    {
+      "id": "finance_01",
+      "sector": "finance",
+      "icon": "🏦",
+      "en": "direct debit",
+      "tr": "otomatik ödeme",
+      "memo": "Fatura"
+    },
+    {
+      "id": "finance_02",
+      "sector": "finance",
+      "icon": "💳",
+      "en": "current account",
+      "tr": "vadesiz hesap",
+      "memo": "Banka"
+    },
+    {
+      "id": "finance_03",
+      "sector": "finance",
+      "icon": "💸",
+      "en": "bank transfer",
+      "tr": "havale / EFT",
+      "memo": "Transfer"
+    },
+    {
+      "id": "finance_04",
+      "sector": "finance",
+      "icon": "🔢",
+      "en": "sort code",
+      "tr": "şube kodu",
+      "memo": "UK banka"
+    },
+    {
+      "id": "finance_05",
+      "sector": "finance",
+      "icon": "📉",
+      "en": "overdraft",
+      "tr": "ek hesap / eksi bakiye",
+      "memo": "Limit"
+    },
+    {
+      "id": "finance_06",
+      "sector": "finance",
+      "icon": "📄",
+      "en": "bank statement",
+      "tr": "hesap özeti",
+      "memo": "Belge"
+    },
+    {
+      "id": "finance_07",
+      "sector": "finance",
+      "icon": "💰",
+      "en": "savings account",
+      "tr": "birikim hesabı",
+      "memo": "Tasarruf"
+    },
+    {
+      "id": "finance_08",
+      "sector": "finance",
+      "icon": "💳",
+      "en": "debit card",
+      "tr": "banka kartı",
+      "memo": "Ödeme"
+    },
+    {
+      "id": "finance_09",
+      "sector": "finance",
+      "icon": "💳",
+      "en": "credit card",
+      "tr": "kredi kartı",
+      "memo": "Kart"
+    },
+    {
+      "id": "finance_10",
+      "sector": "finance",
+      "icon": "🔢",
+      "en": "account number",
+      "tr": "hesap numarası",
+      "memo": "Banka"
+    },
+    {
+      "id": "finance_11",
+      "sector": "finance",
+      "icon": "🌍",
+      "en": "IBAN / SWIFT",
+      "tr": "uluslararası transfer kodu",
+      "memo": "Yurt dışı"
+    },
+    {
+      "id": "finance_12",
+      "sector": "finance",
+      "icon": "🧾",
+      "en": "standing order",
+      "tr": "düzenli talimat",
+      "memo": "Ödeme"
+    },
+    {
+      "id": "finance_13",
+      "sector": "finance",
+      "icon": "📉",
+      "en": "interest rate",
+      "tr": "faiz oranı",
+      "memo": "Finans"
+    },
+    {
+      "id": "finance_14",
+      "sector": "finance",
+      "icon": "🧾",
+      "en": "income tax",
+      "tr": "gelir vergisi",
+      "memo": "Vergi"
+    },
+    {
+      "id": "finance_15",
+      "sector": "finance",
+      "icon": "🪪",
+      "en": "National Insurance",
+      "tr": "ulusal sigorta numarası",
+      "memo": "UK"
+    },
+    {
+      "id": "finance_16",
+      "sector": "finance",
+      "icon": "💼",
+      "en": "payslip",
+      "tr": "maaş bordrosu",
+      "memo": "Gelir"
+    },
+    {
+      "id": "finance_17",
+      "sector": "finance",
+      "icon": "💵",
+      "en": "exchange rate",
+      "tr": "döviz kuru",
+      "memo": "Kur"
+    },
+    {
+      "id": "finance_18",
+      "sector": "finance",
+      "icon": "🏦",
+      "en": "cash machine",
+      "tr": "ATM",
+      "memo": "UK: cashpoint"
+    },
+    {
+      "id": "finance_19",
+      "sector": "finance",
+      "icon": "🧾",
+      "en": "invoice",
+      "tr": "fatura",
+      "memo": "Ticari"
+    },
+    {
+      "id": "finance_20",
+      "sector": "finance",
+      "icon": "💳",
+      "en": "PIN",
+      "tr": "şifre",
+      "memo": "Güvenlik"
+    },
+    {
+      "id": "finance_21",
+      "sector": "finance",
+      "icon": "🔒",
+      "en": "fraud alert",
+      "tr": "dolandırıcılık uyarısı",
+      "memo": "Güvenlik"
+    },
+    {
+      "id": "finance_22",
+      "sector": "finance",
+      "icon": "⏳",
+      "en": "pending",
+      "tr": "beklemede",
+      "memo": "İşlem"
+    },
+    {
+      "id": "finance_23",
+      "sector": "finance",
+      "icon": "✅",
+      "en": "cleared",
+      "tr": "hesaba geçti",
+      "memo": "İşlem"
+    },
+    {
+      "id": "finance_24",
+      "sector": "finance",
+      "icon": "📉",
+      "en": "fee",
+      "tr": "komisyon / ücret",
+      "memo": "Masraf"
+    },
+    {
+      "id": "finance_25",
+      "sector": "finance",
+      "icon": "💰",
+      "en": "balance",
+      "tr": "bakiye",
+      "memo": "Hesap"
+    },
+    {
+      "id": "finance_26",
+      "sector": "finance",
+      "icon": "📄",
+      "en": "proof of address",
+      "tr": "adres kanıtı",
+      "memo": "KYC"
+    },
+    {
+      "id": "finance_27",
+      "sector": "finance",
+      "icon": "🧾",
+      "en": "tax return",
+      "tr": "vergi beyannamesi",
+      "memo": "Yıllık"
+    },
+    {
+      "id": "finance_28",
+      "sector": "finance",
+      "icon": "💳",
+      "en": "contactless limit",
+      "tr": "temassız limiti",
+      "memo": "Kart"
+    },
+    {
+      "id": "finance_29",
+      "sector": "finance",
+      "icon": "📈",
+      "en": "budget",
+      "tr": "bütçe",
+      "memo": "Plan"
+    },
+    {
+      "id": "finance_30",
+      "sector": "finance",
+      "icon": "🤝",
+      "en": "refund",
+      "tr": "iade",
+      "memo": "İşlem"
+    }
+  ]
+}
